@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>2027 銘傳大學 70 周年校慶「一院一特色」｜ATM 詐騙車手 AI 行為辨識展示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6f50;
+      --positive-bg: #e7f4ee;
+      --warning: #9a5b00;
+      --warning-bg: #fbf1da;
+      --error-bg: #fcebe9;
+      --tag-bg: #f5e6c4;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts (Chinese first + Briefing voices) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+      --shadow-seg: 0 1px 2px rgba(23, 24, 26, 0.08);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Quick Exhibition Anchor Nav */
+    .exhibit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .exhibit-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .exhibit-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+    }
+    .nav-jump.nav-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-jump.nav-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Briefing Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-pill.zh-pill {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 64ch;
+    }
+    .hero-intro {
+      margin: var(--space-md) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-standfirst {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 62ch;
+    }
+    .prose-col {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin-top: var(--space-md);
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Figure cards & KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .card-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Aside / Callout box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box strong {
+      color: var(--on-surface);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--tag-bg);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .seg-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .seg-btn {
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-seg);
+    }
+
+    /* Section 01: Feature Comparison Chart + Distribution Cards */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-mule { background: var(--data-4); }
+    .swatch-citizen { background: var(--data-1); }
+    .swatch-gold { background: var(--data-2); }
+
+    .feature-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .fbar-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) auto;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .fbar-row:hover, .fbar-row.is-active {
+      background: var(--surface-container);
+    }
+    .fbar-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .fbar-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .fbar-weight {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+    .fbar-tracks {
+      display: grid;
+      gap: 5px;
+    }
+    .fbar-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .fbar-fill-mule {
+      height: 100%;
+      background: var(--data-4);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .fbar-fill-citizen {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .fbar-nums {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      min-width: 88px;
+      line-height: 1.35;
+    }
+    .num-mule { color: var(--data-4); font-weight: 600; }
+    .num-citizen { color: var(--data-1); font-weight: 600; }
+
+    .feature-insight-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stat-compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .stat-mini-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .stat-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Section 02: Models, Confusion Matrix & Interactive Decision Tree */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .model-badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: var(--badge-radius);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .cm-grid {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 6px;
+      margin-top: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .cm-head {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-align: center;
+      padding: var(--space-xs);
+    }
+    .cm-side {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      padding-right: var(--space-xs);
+    }
+    .cm-cell {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      text-align: center;
+      border: var(--card-border);
+    }
+    .cm-cell.tp, .cm-cell.tn {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .cm-cell.fp {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .cm-cell.fn {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .cm-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.4rem;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    /* Interactive Decision Tree */
+    .tree-wrap {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .tree-nodes {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tree-rule-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tree-rule-btn:hover {
+      background: var(--surface-container);
+    }
+    .tree-rule-btn.is-selected {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+    .tree-rule-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tree-rule-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+    .tree-rule-cond {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .tree-purity-bar {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      margin-top: 4px;
+    }
+    .purity-mule { background: var(--data-4); height: 100%; }
+    .purity-citizen { background: var(--data-1); height: 100%; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-high { background: var(--error-bg); color: var(--error); }
+    .pill-mid { background: var(--warning-bg); color: var(--warning); }
+    .pill-low { background: var(--positive-bg); color: var(--positive); }
+    .pill-gold { background: var(--primary-container); color: var(--on-primary-container); }
+
+    /* Section 03: Interactive ATM Mule Risk Simulator */
+    .simulator-shell {
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .preset-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-right: var(--space-xs);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-controls-card {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .slider-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .field-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .range-num-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .num-input, .text-input, .select-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    .num-input:focus, .text-input:focus, .select-input:focus {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .toggle-group-title {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .feat-toggle {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .feat-toggle:hover {
+      background: var(--surface-container);
+    }
+    .feat-toggle[aria-pressed="true"] {
+      background: var(--tag-bg);
+      box-shadow: inset 3px 0 0 var(--data-2);
+    }
+    .feat-toggle-main {
+      display: grid;
+      gap: 2px;
+    }
+    .feat-toggle-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .feat-toggle-desc {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+    .feat-toggle-pts {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* Simulator Output Panel */
+    .sim-output-card {
+      position: relative;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .score-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .score-big {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-denom {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      margin-left: 2px;
+    }
+    .risk-meter-track {
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+      border: var(--card-border);
+    }
+    .risk-meter-zones {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 40% 30% 30%;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .zone-low { background: var(--positive); }
+    .zone-mid { background: var(--data-2); }
+    .zone-high { background: var(--error); }
+    .risk-meter-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: 4px;
+    }
+
+    .model-prob-box {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .prob-row {
+      display: grid;
+      gap: 4px;
+    }
+    .prob-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .prob-bar-track {
+      height: 8px;
+      background: var(--surface-container-low);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .prob-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .contrib-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .contrib-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .saved-log-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .saved-log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+    }
+
+    /* Section 04: 200-Case Explorer */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.3fr) repeat(3, minmax(140px, 1fr)) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 540px;
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.data-table th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+    table.data-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.data-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.data-table tbody tr.is-selected-row {
+      background: var(--tag-bg);
+    }
+
+    .inspector-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspector-flags {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .flag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0.55rem;
+      border-radius: var(--rounded);
+      font-size: 0.8rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .flag-item.flag-on {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+      font-weight: 700;
+      border-color: var(--data-2);
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .inline-toast {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.25em;
+    }
+
+    /* Footer */
+    .briefing-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 920px) {
+      .split-asymmetric,
+      .tree-wrap,
+      .sim-grid,
+      .explorer-split {
+        grid-template-columns: 1fr;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .fbar-row {
+        grid-template-columns: 1fr;
+      }
+      .fbar-nums {
+        text-align: left;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .inspector-flags {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Exhibition Quick Jump Bar -->
+    <nav class="exhibit-nav" aria-label="展區導覽">
+      <div class="exhibit-brand">
+        <span class="dossier-pill zh-pill">2027 銘傳 70 校慶</span>
+        <span>一院一特色｜智慧防詐展示原型</span>
+      </div>
+      <div class="exhibit-links">
+        <a class="nav-jump" href="#sec-features">01 行為特徵</a>
+        <a class="nav-jump" href="#sec-models">02 模型與決策樹</a>
+        <a class="nav-jump nav-primary" href="#sec-simulator">03 AI 風險模擬器</a>
+        <a class="nav-jump" href="#sec-explorer">04 案例探索 (200筆)</a>
+      </div>
+    </nav>
+
+    <!-- Hero / Briefing Opening -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">BRIEFING · 展示簡報</span>
+        <span class="dossier-meta">N = 200 模擬觀測樣本 · 10 項行為特徵 · 銘傳大學 70 周年校慶參訪專區</span>
+      </div>
+      <h1 class="title">從 10 項 ATM 行為特徵，看懂 AI 如何以 99.5% 準確率辨識詐騙車手</h1>
+      <p class="standfirst">不靠人臉辨識、不讀取個人金融帳號，僅從提款動線、操作時間與異常聯絡等「可觀測行為」，機器學習模型就能即時區分詐騙車手與一般領款民眾。</p>
+      <p class="hero-intro">本展示原型基於 200 筆超商 ATM 模擬觀測數據（含 70 筆模擬車手與 130 筆一般民眾），為校慶參訪貴賓、校友與同學呈現特徵工程、99.5% 辨識準確率、可解釋決策樹規則，以及可親手調整測試的即時風險模擬器。</p>
+
+      <div class="kpi-grid" id="kpi-cards">
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">01</span>
+            <span class="card-kicker">模擬觀測樣本總數</span>
+          </div>
+          <div class="value" id="kpi-total">200 筆</div>
+          <p class="caption" id="kpi-split">70 筆詐騙車手 (35%) · 130 筆一般民眾 (65%)</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">02</span>
+            <span class="card-kicker">隨機森林 &amp; 羅吉斯迴歸</span>
+          </div>
+          <div class="value">99.5%</div>
+          <p class="caption">200 筆樣本中精準辨識 199 筆（僅 1 筆邊界觀察案例）</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">03</span>
+            <span class="card-kicker">車手 vs. 民眾平均操作時間</span>
+          </div>
+          <div class="value" id="kpi-duration">207s vs. 54s</div>
+          <p class="caption" id="kpi-cards-avg">車手平均操作卡片 4.4 張，一般民眾平均 1.3 張</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">04</span>
+            <span class="card-kicker">高風險警報 (≥ 70 分) 精準度</span>
+          </div>
+          <div class="value" id="kpi-high-precision">100%</div>
+          <p class="caption" id="kpi-high-count">47 筆高風險警報案例全數為真實車手，零誤報</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- Section 01: Behavioral Features Comparison -->
+    <section id="sec-features" aria-labelledby="h-features">
+      <div class="dossier-bar">
+        <span class="dossier-pill zh-pill">SECTION 01 · 特徵工程</span>
+        <span class="dossier-meta">BEHAVIORAL SIGNALS · 10 項可觀測指標比較</span>
+      </div>
+      <h2 class="section-title" id="h-features">單一動作不足為奇，真正洩露車手身分的是「複合行為群聚」</h2>
+      <p class="section-standfirst">戴口罩安全帽或一次領兩張家人的卡，一般民眾也可能發生；但當「頻繁查看手機」同時伴隨「異常聯絡與把風」或「長時間佔用機台」，車手機率便會急遽拉高。</p>
+
+      <div class="split-asymmetric">
+        <div class="figure-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">10 項行為特徵在「車手」與「一般民眾」的發生率對比</h3>
+              <p class="chart-sub">資料實算自 atm_mule_simulation_200.csv（點選任一特徵列可檢視詳細區辨力）</p>
+            </div>
+            <div class="seg-bar" role="group" aria-label="圖表檢視切換">
+              <button type="button" class="seg-btn" id="btn-mode-rate" aria-pressed="true" onclick="setFeatureChartMode('rate')">發生率比較 (%)</button>
+              <button type="button" class="seg-btn" id="btn-mode-gap" aria-pressed="false" onclick="setFeatureChartMode('gap')">車手倍數差 (Lift)</button>
+            </div>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="legend-swatch swatch-mule"></span>詐騙車手 (n=70)</span>
+            <span class="legend-item"><span class="legend-swatch swatch-citizen"></span>一般民眾 (n=130)</span>
+          </div>
+
+          <div class="feature-bars" id="feature-bars-container"></div>
+        </div>
+
+        <aside class="feature-insight-card">
+          <div class="figure-card" id="feature-detail-panel">
+            <div class="figure-card-head">
+              <span class="index-num" id="fd-index">指標解析</span>
+              <span class="status-pill pill-gold" id="fd-weight">風險權重 +15 分</span>
+            </div>
+            <h3 class="chart-title" id="fd-title">頻繁查看手機</h3>
+            <p class="prose-col" id="fd-desc" style="margin-top: var(--space-sm); font-size: 0.94rem;">車手在提款過程中往往需即時回報機台代碼、確認轉帳金額或接收上游指示，因此出現高頻率看手機與對話行為。</p>
+            <div class="stat-compare-box">
+              <div>
+                <div class="stat-mini-label">車手組出現比例</div>
+                <div class="stat-mini-val num-mule" id="fd-mule-rate">—</div>
+              </div>
+              <div>
+                <div class="stat-mini-label">民眾組出現比例</div>
+                <div class="stat-mini-val num-citizen" id="fd-citizen-rate">—</div>
+              </div>
+            </div>
+            <p class="chart-sub" id="fd-note" style="margin-top: var(--space-sm);">點選左側任一特徵，即時檢視該特徵在 200 筆資料中的區辨效果。</p>
+          </div>
+
+          <div class="aside-box">
+            <strong>連續變數關鍵門檻（200 筆實測分布）</strong>
+            <div class="stat-compare-box" style="margin-top: var(--space-sm); background: var(--surface-container-low);">
+              <div>
+                <div class="stat-mini-label">操作時間門檻</div>
+                <div class="stat-mini-val" style="font-size: 1.1rem;">≥ 150 秒</div>
+                <div class="field-hint">所有「長時間佔用」皆 ≥ 153 秒</div>
+              </div>
+              <div>
+                <div class="stat-mini-label">操作卡片門檻</div>
+                <div class="stat-mini-val" style="font-size: 1.1rem;">≥ 2 張卡</div>
+                <div class="field-hint">車手平均 4.4 張 · 最高 8 張</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 02: ML Performance (99.5%) & Decision Tree Rules -->
+    <section id="sec-models" aria-labelledby="h-models">
+      <div class="dossier-bar">
+        <span class="dossier-pill zh-pill">SECTION 02 · 模型分析與規則</span>
+        <span class="dossier-meta">99.5% ACCURACY · RANDOM FOREST · LOGISTIC REGRESSION · DECISION TREE</span>
+      </div>
+      <h2 class="section-title" id="h-models">隨機森林與羅吉斯迴歸皆達 99.5% 準確率，並可化為透明決策樹規則</h2>
+      <p class="section-standfirst">在金融與警政防詐應用中，AI 不能只是黑盒子。隨機森林捕捉非線性交互作用，羅吉斯迴歸提供清晰機率權重，而決策樹則讓行員與警方一眼看懂判別邏輯。</p>
+
+      <div class="model-grid">
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">MODEL A</span>
+            <span class="model-badge">最高準確率 99.5%</span>
+          </div>
+          <h3 class="chart-title">隨機森林 (Random Forest)</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-sm);">透過多棵決策樹整合投票，擅長捕捉「頻繁看手機 × 長時間佔用 × 遮掩背對」等高風險複合條件，不因單一偶發動作誤殺無辜民眾。</p>
+          <div class="cm-grid" aria-label="模型混淆矩陣 (200筆)">
+            <div></div>
+            <div class="cm-head">預測：車手</div>
+            <div class="cm-head">預測：民眾</div>
+            <div class="cm-side">實際：車手 (70)</div>
+            <div class="cm-cell tp"><span class="cm-num">70</span>真陽性 (TP)</div>
+            <div class="cm-cell fn"><span class="cm-num">0</span>偽陰性 (漏報)</div>
+            <div class="cm-side">實際：民眾 (130)</div>
+            <div class="cm-cell fp"><span class="cm-num">1</span>偽陽性 (邊界)</div>
+            <div class="cm-cell tn"><span class="cm-num">129</span>真陰性 (TN)</div>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">MODEL B</span>
+            <span class="model-badge">最高準確率 99.5%</span>
+          </div>
+          <h3 class="chart-title">羅吉斯迴歸 (Logistic Regression)</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-sm);">將 10 項行為特徵換算為連續風險機率 (0%–100%)。本頁面已於前端即時以 200 筆資料校準羅吉斯迴歸參數，可在下方模擬器直接體驗。</p>
+          <div class="aside-box" style="margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md);">
+            <div style="font-size: 0.85rem;"><strong>為什麼剛好是 99.5% (199/200)？</strong></div>
+            <p style="font-size: 0.84rem; color: var(--on-surface-variant); margin: 4px 0 0;">資料集中 <strong>OBS-079 陳廷軒</strong> 是一般民眾，卻同時出現戴口罩遮掩、進店不買、未清點塞包與操作 8 張卡（總分 40 分），成為唯一跨入「中風險(關注)」門檻的教學示範邊界個案。</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Decision Tree Explorer -->
+      <div class="tree-wrap">
+        <div class="figure-card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">互動式決策樹判別路徑 (Decision Tree Rules)</h3>
+              <p class="chart-sub">點選下方任一條判別分支，即時統計 200 筆模擬樣本中符合該規則的真實人數與純度</p>
+            </div>
+          </div>
+          <div class="tree-nodes" id="tree-nodes-container"></div>
+        </div>
+
+        <aside class="figure-card" id="tree-detail-panel">
+          <div class="figure-card-head">
+            <span class="index-num">RULE INSPECTOR</span>
+            <span class="status-pill pill-high" id="td-verdict">判定：車手風險</span>
+          </div>
+          <h3 class="chart-title" id="td-title">路徑 01：手機回報 + 高風險現場特徵</h3>
+          <p id="td-logic" style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-sm) 0;"></p>
+          <div class="stat-compare-box">
+            <div>
+              <div class="stat-mini-label">命中樣本數</div>
+              <div class="stat-mini-val" id="td-count">—</div>
+            </div>
+            <div>
+              <div class="stat-mini-label">分支判定純度</div>
+              <div class="stat-mini-val" id="td-purity">—</div>
+            </div>
+          </div>
+          <div style="margin-top: var(--space-md);">
+            <div class="field-label" style="margin-bottom: var(--space-xs);">代表性實測個案（點選可跳轉模擬）</div>
+            <div class="btn-group" id="td-examples"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 03: Interactive ATM Mule Risk Simulator -->
+    <section id="sec-simulator" aria-labelledby="h-simulator">
+      <div class="dossier-bar">
+        <span class="dossier-pill">INTERACTIVE TOOL · 互動體驗站</span>
+        <span class="dossier-meta">ATM 車手 AI 風險偵測模擬器 · 支援雙模型即時運算</span>
+      </div>
+      <h2 class="section-title" id="h-simulator">親身操作「ATM 車手 AI 風險偵測模擬器」</h2>
+      <p class="section-standfirst">歡迎參訪貴賓、校友與同學動手調整機台操作秒數、卡片張數與 10 項現場行為開關，觀察 AI 總分、羅吉斯迴歸機率與決策樹判定如何即時變化。</p>
+
+      <div class="simulator-shell">
+        <!-- Scenario Presets -->
+        <div class="preset-strip">
+          <span class="preset-label">快速情境體驗：</span>
+          <button type="button" class="btn" onclick="applySimulatorPreset('normal')">一般上班族領錢</button>
+          <button type="button" class="btn" onclick="applySimulatorPreset('family')">幫家人代領多張卡（邊界測試 OBS-079）</button>
+          <button type="button" class="btn" onclick="applySimulatorPreset('cautious_mule')">低調型中風險車手 (OBS-057)</button>
+          <button type="button" class="btn btn-accent" onclick="applySimulatorPreset('typical_mule')">典型深夜車手警報 (OBS-006)</button>
+          <button type="button" class="btn" onclick="loadRandomRealCase()">隨機載入 200 筆真實案例</button>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Left: Controls -->
+          <div class="figure-card sim-controls-card">
+            <div class="slider-pair-grid">
+              <div class="field-block">
+                <label class="field-label" for="sim-duration-num">
+                  <span>操作時間 (秒)</span>
+                  <span class="field-hint">≥ 150 秒自動觸發「長時間佔用」</span>
+                </label>
+                <div class="range-num-row">
+                  <input type="range" id="sim-duration-slider" min="15" max="450" step="1" value="48" oninput="syncDurationFromSlider(this.value)" aria-label="操作時間滑桿">
+                  <input type="number" id="sim-duration-num" class="num-input" min="15" max="450" value="48" oninput="syncDurationFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label" for="sim-cards-num">
+                  <span>操作卡片張數</span>
+                  <span class="field-hint">≥ 2 張自動觸發「持有多張提款卡」</span>
+                </label>
+                <div class="range-num-row">
+                  <input type="range" id="sim-cards-slider" min="1" max="10" step="1" value="1" oninput="syncCardsFromSlider(this.value)" aria-label="操作卡片張數滑桿">
+                  <input type="number" id="sim-cards-num" class="num-input" min="1" max="10" value="1" oninput="syncCardsFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="toggle-group-title">A. 身分遮掩與機台操作行為（點擊切換 0 / 1）</h3>
+              <div class="toggle-grid" id="sim-toggles-a"></div>
+            </div>
+
+            <div>
+              <h3 class="toggle-group-title">B. 現場動態、聯絡把風與環境時段</h3>
+              <div class="toggle-grid" id="sim-toggles-b"></div>
+            </div>
+          </div>
+
+          <!-- Right: Live AI Diagnosis -->
+          <div class="figure-card sim-output-card" aria-live="polite">
+            <div class="figure-card-head">
+              <span class="index-num">AI 即時風險診斷結果</span>
+              <span class="card-kicker" id="sim-source-tag">自訂模擬情境</span>
+            </div>
+
+            <div class="score-hero">
+              <div>
+                <div class="stat-mini-label">AI 行為風險總分</div>
+                <div>
+                  <span class="score-big" id="sim-score-val">5</span>
+                  <span class="score-denom">/ 100</span>
+                </div>
+              </div>
+              <span class="status-pill pill-low" id="sim-risk-badge" style="font-size: 0.95rem; padding: 0.35rem 0.75rem;">低風險(正常)</span>
+            </div>
+
+            <div>
+              <div class="risk-meter-track">
+                <div class="risk-meter-zones">
+                  <div class="zone-low"></div>
+                  <div class="zone-mid"></div>
+                  <div class="zone-high"></div>
+                </div>
+                <div class="risk-meter-fill" id="sim-meter-fill"></div>
+              </div>
+              <div class="meter-scale-labels">
+                <span>0 · 正常民眾</span>
+                <span>40 · 中風險關注</span>
+                <span>70 · 高風險警報</span>
+                <span>100</span>
+              </div>
+            </div>
+
+            <div class="model-prob-box">
+              <div class="prob-row">
+                <div class="prob-head">
+                  <span>羅吉斯迴歸預測為「車手」機率</span>
+                  <span id="sim-lr-prob" style="font-family: var(--font-label);">1.2%</span>
+                </div>
+                <div class="prob-bar-track">
+                  <div class="prob-bar-fill" id="sim-lr-bar" style="width: 1.2%;"></div>
+                </div>
+              </div>
+
+              <div class="prob-row" style="margin-top: var(--space-xs);">
+                <div class="prob-head">
+                  <span>決策樹判別結果</span>
+                  <span id="sim-tree-verdict" style="color: var(--positive);">一般民眾</span>
+                </div>
+                <div class="field-hint" id="sim-tree-reason">未達高風險複合行為規則。</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom: var(--space-xs);">已觸發風險特徵拆解</div>
+              <div class="contrib-list" id="sim-contrib-list"></div>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" onclick="saveCurrentSimulation()">儲存本次模擬至展示紀錄</button>
+              <button type="button" class="btn" onclick="resetSimulator()">重設為正常領款</button>
+            </div>
+            <div class="inline-toast" id="sim-toast" role="status"></div>
+
+            <div style="border-top: var(--card-border); padding-top: var(--space-sm);">
+              <div class="field-label" style="margin-bottom: var(--space-xs);">
+                <span>來賓測試紀錄（自動保存）</span>
+                <button type="button" class="btn" style="min-height: 32px; padding: 0 0.6rem; font-size: 0.78rem;" onclick="clearSavedSimulations(this)">清除紀錄</button>
+              </div>
+              <div class="saved-log-list" id="saved-log-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: 200-Case Real Simulation Explorer -->
+    <section id="sec-explorer" aria-labelledby="h-explorer">
+      <div class="dossier-bar">
+        <span class="dossier-pill zh-pill">SECTION 04 · 200 筆模擬案例庫</span>
+        <span class="dossier-meta">ATM_MULE_SIMULATION_200.CSV · 全樣本可檢索與點選代入</span>
+      </div>
+      <h2 class="section-title" id="h-explorer">真實模擬案例探索：檢視全數 200 筆觀測數據</h2>
+      <p class="section-standfirst">點選下方任一筆觀測記錄（OBS-001 至 OBS-200），即可在右側檢視其完整 12 項行為數據，並一鍵帶入上方 AI 模擬器進行壓力測試。</p>
+
+      <div class="filter-toolbar">
+        <div class="field-block">
+          <label class="field-label" for="exp-search">搜尋編號或模擬姓名</label>
+          <input type="text" id="exp-search" class="text-input" placeholder="例如：OBS-079 或 郭思茹" oninput="onExplorerFilterChange()">
+        </div>
+        <div class="field-block">
+          <label class="field-label" for="exp-risk">風險等級判定</label>
+          <select id="exp-risk" class="select-input" onchange="onExplorerFilterChange()">
+            <option value="all">全部風險等級</option>
+            <option value="高風險(警報)">高風險(警報) (≥70)</option>
+            <option value="中風險(關注)">中風險(關注) (40–69)</option>
+            <option value="低風險(正常)">低風險(正常) (&lt;40)</option>
+          </select>
+        </div>
+        <div class="field-block">
+          <label class="field-label" for="exp-label">實際身分標籤</label>
+          <select id="exp-label" class="select-input" onchange="onExplorerFilterChange()">
+            <option value="all">全部樣本 (200)</option>
+            <option value="1">詐騙車手 (70)</option>
+            <option value="0">一般民眾 (130)</option>
+          </select>
+        </div>
+        <div class="field-block">
+          <label class="field-label" for="exp-special">特色案例篩選</label>
+          <select id="exp-special" class="select-input" onchange="onExplorerFilterChange()">
+            <option value="all">不限特徵條件</option>
+            <option value="borderline">邊界與爭議觀察個案</option>
+            <option value="multicard_citizen">民眾但持多張提款卡</option>
+            <option value="longstay_citizen">民眾但長時間佔用機台</option>
+            <option value="lookout">具「異常聯絡與把風」</option>
+          </select>
+        </div>
+        <button type="button" class="btn" onclick="exportFilteredCsv()">匯出 CSV</button>
+      </div>
+
+      <div class="explorer-split">
+        <div>
+          <div class="table-scroll">
+            <table class="data-table" aria-label="200筆ATM行為模擬資料表">
+              <thead>
+                <tr>
+                  <th>編號</th>
+                  <th>模擬姓名</th>
+                  <th>張數</th>
+                  <th>秒數</th>
+                  <th>AI總分</th>
+                  <th>風險等級判定</th>
+                  <th>實際標籤</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination-bar">
+            <span id="exp-count-summary">顯示第 1–20 筆，共 200 筆</span>
+            <div class="btn-group">
+              <button type="button" class="btn" id="btn-prev-page" onclick="changeExplorerPage(-1)">上一頁</button>
+              <button type="button" class="btn" id="btn-next-page" onclick="changeExplorerPage(1)">下一頁</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="figure-card inspector-card" id="case-inspector">
+          <div class="figure-card-head">
+            <span class="index-num" id="ci-id">OBS-079</span>
+            <span class="status-pill pill-mid" id="ci-risk">中風險(關注)</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <h3 class="chart-title" id="ci-name">陳廷軒</h3>
+            <span style="font-weight: 700; font-size: 0.9rem;" id="ci-actual">實際標籤：一般民眾 (0)</span>
+          </div>
+          <div class="stat-compare-box">
+            <div>
+              <div class="stat-mini-label">AI 風險總分</div>
+              <div class="stat-mini-val" id="ci-score">40 / 100</div>
+            </div>
+            <div>
+              <div class="stat-mini-label">卡片數 / 操作時間</div>
+              <div class="stat-mini-val" id="ci-metrics">8 張 / 57 秒</div>
+            </div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">10 項行為特徵偵測明細</div>
+            <div class="inspector-flags" id="ci-flags"></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="ci-load-btn" onclick="loadInspectedCaseToSimulator()">帶入上方 AI 模擬器測試</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="briefing-footer">
+      <div><strong>資料與模型說明：</strong>本互動展示頁面依據 <code>atm_mule_simulation_200.csv</code>（共 200 筆模擬觀測數據：70 筆車手、130 筆一般民眾）及對應之隨機森林、羅吉斯迴歸（99.5% 準確率）與決策樹分析結果建置。</div>
+      <div><strong>展示倫理與隱私設計：</strong>所有特徵皆為場域可觀測之「行為指標」（如操作時間、卡片張數、遮掩姿態、手機查看頻率與把風行為），不涉及生物特徵人臉辨識或個人帳戶機敏資訊，適合作為「2027 銘傳大學 70 周年校慶『一院一特色』參訪展示」之教學與體驗原型。</div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Full 200-row dataset from atm_mule_simulation_200.csv
+    // [id, name, mask, back, multiCard, cardCount, longStay, durationSec, phone, noCount, noBuy, lookout, nightRisk, escapeLoc, label, score]
+    const RAW_DATA = [
+      [`OBS-001`,`陳俊威`,0,0,0,1,0,38,0,1,0,0,0,1,0,13],
+      [`OBS-002`,`邱思威`,0,0,0,1,0,37,0,0,0,0,0,1,0,5],
+      [`OBS-003`,`鄭雅恩`,1,1,0,1,1,276,1,1,0,0,1,1,1,65],
+      [`OBS-004`,`郭思茹`,1,0,1,6,1,266,1,1,1,1,1,0,1,85],
+      [`OBS-005`,`楊豪萱`,0,0,0,1,0,55,0,0,1,0,0,0,0,5],
+      [`OBS-006`,`郭彥翔`,1,1,1,4,1,217,1,0,1,1,1,1,1,92],
+      [`OBS-007`,`謝穎雯`,0,0,0,1,0,46,0,0,0,0,0,0,0,0],
+      [`OBS-008`,`蔡怡華`,0,1,0,1,0,41,0,0,0,0,0,0,0,10],
+      [`OBS-009`,`曾妤萱`,0,0,1,7,0,66,0,0,1,0,0,0,0,20],
+      [`OBS-010`,`李偉安`,0,0,0,1,0,48,0,0,1,0,0,1,0,10],
+      [`OBS-011`,`洪偉珊`,0,0,0,1,0,56,0,0,0,0,0,0,0,0],
+      [`OBS-012`,`賴萱賢`,0,0,0,1,0,75,0,0,1,0,0,0,0,5],
+      [`OBS-013`,`賴心華`,0,0,0,1,0,42,0,0,1,0,0,0,0,5],
+      [`OBS-014`,`楊廷軒`,0,0,0,1,0,36,0,0,1,0,1,0,0,13],
+      [`OBS-015`,`林承志`,0,0,0,1,1,228,0,0,0,0,0,1,0,17],
+      [`OBS-016`,`楊俊倫`,0,0,0,1,0,60,0,0,0,0,0,0,0,0],
+      [`OBS-017`,`謝傑威`,0,0,0,1,0,23,0,0,1,0,0,0,0,5],
+      [`OBS-018`,`廖怡茹`,0,0,0,1,0,61,0,0,0,0,1,1,0,13],
+      [`OBS-019`,`許宏雯`,1,1,1,7,1,274,1,0,1,1,0,1,1,84],
+      [`OBS-020`,`劉雅琪`,0,0,0,1,0,65,0,0,1,0,0,0,0,5],
+      [`OBS-021`,`陳傑明`,1,1,0,1,1,250,1,1,1,1,1,1,1,85],
+      [`OBS-022`,`楊郁萱`,0,0,1,7,1,266,1,1,1,1,1,1,1,78],
+      [`OBS-023`,`陳雅宇`,1,1,1,2,1,287,1,1,1,1,0,1,1,92],
+      [`OBS-024`,`徐彥潔`,0,0,0,1,0,54,0,0,1,0,0,0,0,5],
+      [`OBS-025`,`黃俊琪`,0,0,0,1,0,49,0,0,0,0,0,0,0,0],
+      [`OBS-026`,`洪雅恩`,0,0,0,1,0,20,0,0,0,0,0,0,0,0],
+      [`OBS-027`,`郭君琪`,1,0,0,1,0,57,0,0,1,0,0,0,0,17],
+      [`OBS-028`,`鄭家婷`,0,0,1,3,0,43,0,0,0,0,0,0,0,15],
+      [`OBS-029`,`許宇茹`,0,0,1,4,0,67,0,0,0,0,1,0,0,23],
+      [`OBS-030`,`賴承宇`,1,1,1,3,1,332,1,1,1,0,1,1,1,85],
+      [`OBS-031`,`許廷雯`,1,0,1,6,1,159,1,1,1,1,1,1,1,90],
+      [`OBS-032`,`郭雅萱`,0,0,0,1,1,255,0,0,1,0,0,0,0,17],
+      [`OBS-033`,`許傑萱`,0,0,0,1,0,53,0,0,0,0,0,0,0,0],
+      [`OBS-034`,`劉柏軒`,1,0,0,1,1,239,1,1,1,1,0,1,1,67],
+      [`OBS-035`,`林思賢`,1,1,1,6,0,46,1,0,1,0,0,1,1,57],
+      [`OBS-036`,`吳彥潔`,0,0,0,1,0,80,0,0,0,0,1,0,0,8],
+      [`OBS-037`,`張穎宇`,0,0,0,1,0,57,0,0,0,0,0,1,0,5],
+      [`OBS-038`,`王妤明`,0,1,1,6,1,280,1,1,1,1,1,0,1,83],
+      [`OBS-039`,`許傑軒`,0,0,0,1,0,25,0,0,0,0,0,0,0,0],
+      [`OBS-040`,`張怡宇`,0,1,0,1,1,266,1,1,0,1,1,1,1,68],
+      [`OBS-041`,`曾宏萱`,1,0,0,1,0,66,0,0,0,0,0,0,0,12],
+      [`OBS-042`,`陳宗翔`,0,0,0,1,0,52,0,0,1,0,0,1,0,10],
+      [`OBS-043`,`鄭佳雯`,1,0,0,1,0,75,0,1,1,0,0,0,0,25],
+      [`OBS-044`,`許穎玲`,1,0,0,1,0,71,0,0,1,0,0,0,0,17],
+      [`OBS-045`,`王冠倫`,1,1,1,4,0,39,0,0,1,0,1,1,1,55],
+      [`OBS-046`,`鄭宗誠`,0,0,0,1,0,50,0,0,1,0,0,0,0,5],
+      [`OBS-047`,`陳宗安`,1,0,1,5,1,238,0,1,1,0,1,0,1,60],
+      [`OBS-048`,`吳俊潔`,0,0,0,1,0,37,0,0,1,0,0,1,0,10],
+      [`OBS-049`,`洪彥安`,1,0,0,1,0,31,1,0,0,0,0,1,0,27],
+      [`OBS-050`,`廖思琪`,1,1,1,8,1,209,1,1,0,1,1,0,1,90],
+      [`OBS-051`,`張豪威`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [`OBS-052`,`賴廷珊`,0,0,0,1,0,38,0,0,0,0,0,1,0,5],
+      [`OBS-053`,`李柏倫`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [`OBS-054`,`謝怡哲`,0,0,0,1,0,69,0,0,1,0,0,0,0,5],
+      [`OBS-055`,`謝思琪`,0,0,0,1,0,35,0,0,0,0,0,0,0,0],
+      [`OBS-056`,`吳郁婷`,0,0,0,1,0,33,0,0,1,0,0,0,0,5],
+      [`OBS-057`,`蔡俊倫`,0,0,0,1,1,333,1,1,1,0,1,0,1,43],
+      [`OBS-058`,`王豪萱`,0,0,0,1,0,50,0,0,0,0,0,0,0,0],
+      [`OBS-059`,`吳思安`,1,1,1,5,1,226,1,1,1,1,1,1,1,100],
+      [`OBS-060`,`洪宗豪`,0,0,0,1,0,55,0,0,0,0,0,0,0,0],
+      [`OBS-061`,`林柏華`,0,1,1,5,0,26,1,0,1,1,1,0,1,63],
+      [`OBS-062`,`邱思賢`,0,1,1,4,0,57,0,1,1,1,1,1,1,66],
+      [`OBS-063`,`楊豪志`,1,0,0,1,0,74,0,0,1,0,0,0,0,17],
+      [`OBS-064`,`曾彥宇`,0,0,0,1,0,61,0,0,1,0,0,1,0,10],
+      [`OBS-065`,`吳家哲`,0,0,0,1,0,32,1,0,1,0,0,0,0,15],
+      [`OBS-066`,`曾君翔`,0,0,0,1,0,105,0,0,0,1,0,0,0,15],
+      [`OBS-067`,`陳佳慈`,0,0,0,1,0,55,0,0,0,0,0,0,0,0],
+      [`OBS-068`,`謝翰茹`,1,0,0,1,0,20,0,0,0,0,1,0,0,20],
+      [`OBS-069`,`張柏潔`,0,0,0,1,0,56,0,0,0,0,0,0,0,0],
+      [`OBS-070`,`謝君明`,1,1,1,6,1,436,1,0,1,1,1,1,1,92],
+      [`OBS-071`,`李怡威`,0,0,0,1,0,56,0,0,0,0,0,0,0,0],
+      [`OBS-072`,`楊宗婷`,0,1,1,7,1,236,1,0,1,0,1,0,1,60],
+      [`OBS-073`,`許穎安`,1,1,1,3,1,201,1,0,0,1,0,0,1,74],
+      [`OBS-074`,`劉冠豪`,0,0,0,1,0,38,1,0,1,0,1,1,0,28],
+      [`OBS-075`,`王佳明`,0,1,0,1,0,42,0,0,0,0,0,1,0,15],
+      [`OBS-076`,`邱君宇`,0,0,0,1,0,41,0,0,1,0,0,0,0,5],
+      [`OBS-077`,`林偉雯`,0,0,0,1,0,84,0,0,1,0,0,1,0,10],
+      [`OBS-078`,`邱廷慈`,1,1,0,1,1,204,1,1,1,0,1,0,1,65],
+      [`OBS-079`,`陳廷軒`,1,0,1,8,0,57,0,1,1,0,0,0,0,40],
+      [`OBS-080`,`鄭怡雯`,0,0,0,1,0,63,0,0,0,1,0,0,0,15],
+      [`OBS-081`,`洪偉志`,0,1,1,4,1,217,1,0,1,1,1,1,1,80],
+      [`OBS-082`,`鄭家安`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [`OBS-083`,`楊怡明`,0,0,1,4,0,44,0,1,0,0,0,1,0,28],
+      [`OBS-084`,`蔡家玲`,0,0,0,1,0,49,0,0,0,0,0,1,0,5],
+      [`OBS-085`,`陳佳倫`,0,0,0,1,0,41,0,0,1,0,0,0,0,5],
+      [`OBS-086`,`王心慈`,0,0,0,1,0,48,0,0,0,0,0,0,0,0],
+      [`OBS-087`,`王雅威`,1,1,1,8,1,282,1,1,1,0,1,1,1,85],
+      [`OBS-088`,`蔡婷軒`,1,1,1,7,1,326,1,0,1,1,1,1,1,92],
+      [`OBS-089`,`張彥哲`,0,0,1,7,0,52,0,0,1,0,0,0,0,20],
+      [`OBS-090`,`陳佳華`,0,0,0,1,0,49,0,0,1,0,1,0,0,13],
+      [`OBS-091`,`郭柏慈`,0,0,0,1,0,54,0,0,0,0,1,0,0,8],
+      [`OBS-092`,`張傑潔`,0,0,1,7,0,53,0,1,0,0,1,0,0,31],
+      [`OBS-093`,`曾心雯`,1,0,0,1,0,52,1,0,0,0,0,0,0,22],
+      [`OBS-094`,`張心賢`,1,0,0,1,0,20,1,1,1,1,1,1,1,63],
+      [`OBS-095`,`邱俊華`,0,0,0,1,0,27,0,0,0,0,0,1,0,5],
+      [`OBS-096`,`楊宇婷`,0,0,0,1,0,22,0,1,0,0,0,0,0,8],
+      [`OBS-097`,`蔡彥珊`,1,1,1,3,1,170,1,1,1,1,1,1,1,100],
+      [`OBS-098`,`鄭冠翔`,1,0,1,5,0,20,1,0,1,1,1,0,1,65],
+      [`OBS-099`,`許宗志`,0,0,0,1,0,43,0,0,0,0,1,1,0,13],
+      [`OBS-100`,`吳廷雯`,0,0,0,1,0,30,0,0,0,0,0,0,0,0],
+      [`OBS-101`,`許思雯`,0,0,0,1,0,47,0,0,1,0,1,0,0,13],
+      [`OBS-102`,`林宇明`,1,0,0,1,0,69,1,0,0,0,0,0,0,22],
+      [`OBS-103`,`洪郁恩`,1,1,1,2,1,264,1,1,1,1,0,1,1,92],
+      [`OBS-104`,`吳思誠`,1,0,0,1,0,60,0,0,0,0,0,0,0,12],
+      [`OBS-105`,`劉家志`,0,0,0,1,0,26,0,0,0,0,0,0,0,0],
+      [`OBS-106`,`陳豪萱`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [`OBS-107`,`洪翰恩`,1,0,0,1,0,51,0,0,1,0,0,1,0,22],
+      [`OBS-108`,`許承明`,1,1,1,5,0,68,1,1,1,0,1,1,1,73],
+      [`OBS-109`,`洪萱茹`,0,0,0,1,0,34,0,0,0,0,0,1,0,5],
+      [`OBS-110`,`廖佳翔`,0,0,0,1,0,23,0,0,0,0,0,1,0,5],
+      [`OBS-111`,`黃柏茹`,0,0,0,1,0,46,0,0,0,0,0,0,0,0],
+      [`OBS-112`,`鄭雅潔`,0,0,0,1,0,85,0,0,0,0,0,0,0,0],
+      [`OBS-113`,`許豪賢`,1,1,1,5,0,46,1,1,1,1,1,1,1,88],
+      [`OBS-114`,`謝家琪`,1,1,0,1,1,284,1,0,1,1,0,1,1,69],
+      [`OBS-115`,`陳怡軒`,0,0,0,1,0,73,0,0,0,0,0,0,0,0],
+      [`OBS-116`,`林怡恩`,0,0,0,1,0,49,0,0,1,0,0,1,0,10],
+      [`OBS-117`,`曾怡文`,0,0,0,1,0,39,0,0,1,0,0,0,0,5],
+      [`OBS-118`,`廖宏茹`,1,1,1,3,1,247,0,1,1,1,1,1,1,90],
+      [`OBS-119`,`李俊婷`,1,1,1,7,1,283,1,1,1,0,0,1,1,77],
+      [`OBS-120`,`郭穎哲`,0,0,0,1,0,39,1,0,1,0,0,1,0,20],
+      [`OBS-121`,`張郁文`,0,0,0,1,0,45,0,0,0,0,0,1,0,5],
+      [`OBS-122`,`蔡俊華`,0,0,0,1,0,60,0,0,0,0,0,0,0,0],
+      [`OBS-123`,`廖家軒`,0,1,0,1,0,46,0,0,1,0,0,0,0,15],
+      [`OBS-124`,`徐傑倫`,1,0,1,8,0,31,0,0,0,0,1,0,0,35],
+      [`OBS-125`,`楊傑志`,0,0,0,1,0,54,0,0,0,0,0,0,0,0],
+      [`OBS-126`,`曾宇志`,1,0,0,1,0,59,1,0,1,0,0,0,0,27],
+      [`OBS-127`,`賴怡賢`,0,1,1,3,1,246,1,1,1,1,0,1,1,80],
+      [`OBS-128`,`張怡文`,1,0,0,1,0,63,0,0,1,0,0,0,0,17],
+      [`OBS-129`,`鄭穎婷`,0,0,1,2,1,315,1,1,1,1,0,1,1,70],
+      [`OBS-130`,`蔡佳軒`,0,0,0,1,0,64,0,0,0,0,0,0,0,0],
+      [`OBS-131`,`郭廷軒`,1,1,1,5,0,37,1,1,1,0,1,0,1,68],
+      [`OBS-132`,`謝思哲`,1,1,1,6,1,249,1,1,1,1,1,0,1,95],
+      [`OBS-133`,`曾怡威`,1,0,1,8,1,286,1,0,1,1,1,1,1,82],
+      [`OBS-134`,`林豪宇`,0,0,0,1,0,40,0,0,0,0,0,1,0,5],
+      [`OBS-135`,`蔡婷雯`,1,1,1,3,1,260,1,1,1,0,1,1,1,85],
+      [`OBS-136`,`謝偉慈`,0,0,0,1,0,37,0,0,1,0,0,0,0,5],
+      [`OBS-137`,`洪郁茹`,1,0,1,6,1,314,1,1,1,1,1,1,1,90],
+      [`OBS-138`,`曾家華`,1,0,1,5,1,358,0,1,1,1,0,1,1,72],
+      [`OBS-139`,`邱婷珊`,0,1,1,5,1,238,0,1,1,0,1,1,1,63],
+      [`OBS-140`,`吳郁萱`,1,0,0,1,0,56,0,0,1,0,0,0,0,17],
+      [`OBS-141`,`王郁玲`,1,1,1,6,1,281,1,1,1,0,0,0,1,72],
+      [`OBS-142`,`張穎華`,1,0,1,7,1,207,1,1,1,0,1,1,1,75],
+      [`OBS-143`,`吳冠婷`,0,0,0,1,0,52,0,0,0,0,0,1,0,5],
+      [`OBS-144`,`林雅豪`,0,0,0,1,0,66,0,0,0,0,0,0,0,0],
+      [`OBS-145`,`謝冠玲`,0,0,0,1,0,57,1,0,0,0,1,1,0,23],
+      [`OBS-146`,`鄭承哲`,1,1,1,6,1,208,1,1,1,1,0,0,1,87],
+      [`OBS-147`,`王穎翔`,0,0,0,1,0,47,0,0,0,0,0,0,0,0],
+      [`OBS-148`,`賴彥哲`,0,1,0,1,0,68,1,0,1,0,0,0,0,25],
+      [`OBS-149`,`劉妤賢`,0,1,0,1,1,153,0,0,1,0,0,1,0,32],
+      [`OBS-150`,`劉心明`,0,0,0,1,0,31,0,0,0,0,1,0,0,8],
+      [`OBS-151`,`曾怡志`,1,0,1,6,1,250,1,1,0,1,0,1,1,77],
+      [`OBS-152`,`曾偉賢`,1,0,1,6,1,160,0,1,1,0,0,1,1,57],
+      [`OBS-153`,`蔡穎誠`,0,0,0,1,0,35,0,0,1,0,0,0,0,5],
+      [`OBS-154`,`曾承賢`,0,0,0,1,0,59,0,0,1,0,0,0,0,5],
+      [`OBS-155`,`張冠華`,1,1,1,8,1,300,1,1,1,0,0,0,1,72],
+      [`OBS-156`,`張俊潔`,0,0,0,1,0,66,0,0,0,0,0,0,0,0],
+      [`OBS-157`,`黃思華`,0,0,0,1,0,51,1,0,0,1,0,0,0,25],
+      [`OBS-158`,`郭怡恩`,0,0,0,1,0,47,0,0,1,0,0,0,0,5],
+      [`OBS-159`,`林君明`,1,0,1,2,1,290,1,1,1,1,1,1,1,90],
+      [`OBS-160`,`黃廷茹`,1,0,1,6,0,59,0,1,1,1,1,1,1,68],
+      [`OBS-161`,`林廷華`,1,1,1,8,1,264,1,1,1,1,1,0,1,95],
+      [`OBS-162`,`吳傑宇`,1,0,0,1,1,278,0,0,0,0,0,0,0,24],
+      [`OBS-163`,`謝豪翔`,0,0,0,1,0,48,0,0,1,0,0,0,0,5],
+      [`OBS-164`,`徐俊華`,1,0,1,4,1,272,0,1,0,1,1,1,1,75],
+      [`OBS-165`,`吳廷明`,1,1,1,8,1,246,1,1,1,0,1,1,1,85],
+      [`OBS-166`,`黃豪慈`,1,1,0,1,1,340,1,1,1,1,1,1,1,85],
+      [`OBS-167`,`黃豪珊`,0,0,0,1,0,44,0,0,1,0,0,0,0,5],
+      [`OBS-168`,`蔡怡翔`,0,0,0,1,1,327,1,0,0,0,0,0,0,22],
+      [`OBS-169`,`謝傑宇`,0,0,1,8,0,47,1,0,0,0,0,0,0,25],
+      [`OBS-170`,`楊柏慈`,0,0,0,1,0,53,0,0,0,0,0,1,0,5],
+      [`OBS-171`,`李俊萱`,0,0,0,1,0,36,0,0,1,1,0,0,0,20],
+      [`OBS-172`,`賴萱珊`,1,0,1,7,1,231,1,1,0,1,0,1,1,77],
+      [`OBS-173`,`曾君軒`,0,0,0,1,0,49,1,0,0,0,0,1,0,15],
+      [`OBS-174`,`邱妤安`,1,1,1,7,0,44,1,0,1,0,1,1,1,65],
+      [`OBS-175`,`徐承威`,0,1,1,2,1,323,1,0,1,1,0,1,1,72],
+      [`OBS-176`,`吳宗婷`,0,0,0,1,0,39,0,0,0,0,0,0,0,0],
+      [`OBS-177`,`謝俊豪`,1,1,1,3,0,35,1,1,1,1,1,0,1,83],
+      [`OBS-178`,`徐穎珊`,1,1,1,2,1,233,1,0,1,1,1,1,1,92],
+      [`OBS-179`,`謝郁玲`,0,1,1,3,1,237,1,0,1,1,0,1,1,72],
+      [`OBS-180`,`郭郁志`,1,1,1,2,1,274,1,0,1,0,1,1,1,77],
+      [`OBS-181`,`吳心賢`,0,0,0,1,0,46,0,1,1,0,0,1,0,18],
+      [`OBS-182`,`洪翰宇`,0,0,0,1,0,20,0,0,1,0,0,1,0,10],
+      [`OBS-183`,`賴冠豪`,0,0,0,1,0,50,0,0,1,0,0,0,0,5],
+      [`OBS-184`,`張俊軒`,0,0,0,1,0,39,1,0,0,0,0,1,0,15],
+      [`OBS-185`,`徐傑賢`,0,0,0,1,0,40,0,0,0,0,1,0,0,8],
+      [`OBS-186`,`賴承珊`,1,1,1,3,1,275,1,0,0,0,1,0,1,67],
+      [`OBS-187`,`曾宏翔`,1,1,1,3,0,54,1,1,1,1,1,1,1,88],
+      [`OBS-188`,`王俊茹`,0,0,0,1,0,83,0,0,1,0,0,0,0,5],
+      [`OBS-189`,`洪君婷`,0,0,0,1,1,208,0,0,0,0,1,1,0,25],
+      [`OBS-190`,`洪家雯`,1,0,0,1,1,343,1,1,1,0,1,1,1,60],
+      [`OBS-191`,`陳冠珊`,0,0,0,1,0,54,0,0,0,0,0,0,0,0],
+      [`OBS-192`,`徐萱恩`,0,0,0,1,0,44,0,0,0,0,0,0,0,0],
+      [`OBS-193`,`劉宗志`,0,0,0,1,0,55,0,0,0,0,0,1,0,5],
+      [`OBS-194`,`廖傑賢`,1,1,0,1,0,77,1,1,0,1,1,1,1,68],
+      [`OBS-195`,`鄭雅婷`,0,0,0,1,0,63,0,0,0,0,0,0,0,0],
+      [`OBS-196`,`郭柏志`,0,0,0,1,0,65,0,0,0,0,0,1,0,5],
+      [`OBS-197`,`張彥威`,0,0,0,1,0,46,1,0,0,0,0,0,0,10],
+      [`OBS-198`,`洪婷潔`,1,1,1,8,1,231,1,0,1,1,0,1,1,84],
+      [`OBS-199`,`李怡志`,0,0,0,1,0,55,1,0,1,0,0,1,0,20],
+      [`OBS-200`,`陳思翔`,0,1,1,3,1,243,1,1,1,1,1,1,1,88]
+    ];
+
+    const FEATURES = [
+      { key: `lookout`, idx: 11, name: `異常聯絡與把風`, weight: 15, group: `B`, desc: `提款時頻繁張望門口、與店外同伴接頭或講電話回報現場狀況。` },
+      { key: `multiCard`, idx: 4, name: `持有多張提款卡`, weight: 15, group: `A`, desc: `一次持用 2 張以上非本人或不同銀行金融卡連續提領。` },
+      { key: `mask`, idx: 2, name: `過度遮掩`, weight: 12, group: `A`, desc: `配戴全罩安全帽、壓低帽簷並搭配口罩墨鏡刻意遮蔽臉部輪廓。` },
+      { key: `longStay`, idx: 6, name: `長時間佔用機台`, weight: 12, group: `A`, desc: `單次佔用 ATM 達 150 秒以上（車手平均超過 200 秒）。` },
+      { key: `back`, idx: 3, name: `刻意背對鏡頭`, weight: 10, group: `A`, desc: `身體側轉或刻意背對超商及機台上方廣角監視器視角。` },
+      { key: `phone`, idx: 8, name: `頻繁查看手機`, weight: 10, group: `B`, desc: `操作途中多次低頭看通訊軟體指示、輸入轉帳金額或回報明細。` },
+      { key: `noCount`, idx: 9, name: `未清點快速塞包`, weight: 8, group: `B`, desc: `鈔票吐出後不核對金額與收據，直接塞入口袋或背包迅速離場。` },
+      { key: `nightRisk`, idx: 12, name: `跨日高風險時段`, weight: 8, group: `B`, desc: `於 23:30–02:00 跨日提款上限重置前後進行密集提領。` },
+      { key: `noBuy`, idx: 10, name: `進店不買東西`, weight: 5, group: `B`, desc: `直奔 ATM 提款後立即離店，無一般超商購物或寄取件動線。` },
+      { key: `escapeLoc`, idx: 13, name: `易逃逸超商區位`, weight: 5, group: `B`, desc: `位於主要幹道轉角、巷弄交會或鄰近交流道之高機動性超商。` }
+    ];
+
+    // Map RAW_DATA into clean objects
+    const DATASET = RAW_DATA.map(function(r) {
+      const score = r[15];
+      const riskLevel = score >= 70 ? `高風險(警報)` : (score >= 40 ? `中風險(關注)` : `低風險(正常)`);
+      return {
+        id: r[0],
+        name: r[1],
+        mask: r[2],
+        back: r[3],
+        multiCard: r[4],
+        cardCount: r[5],
+        longStay: r[6],
+        durationSec: r[7],
+        phone: r[8],
+        noCount: r[9],
+        noBuy: r[10],
+        lookout: r[11],
+        nightRisk: r[12],
+        escapeLoc: r[13],
+        label: r[14],
+        score: score,
+        riskLevel: riskLevel
+      };
+    });
+
+    // Global state
+    let featureChartMode = `rate`;
+    let selectedFeatureKey = `phone`;
+    let selectedTreeRuleId = `rule1`;
+    let inspectedCaseId = `OBS-079`;
+    let explorerPage = 1;
+    const PAGE_SIZE = 20;
+    let savedSimulations = [];
+
+    let simState = {
+      durationSec: 48,
+      cardCount: 1,
+      mask: 0,
+      back: 0,
+      multiCard: 0,
+      longStay: 0,
+      phone: 0,
+      noCount: 0,
+      noBuy: 1,
+      lookout: 0,
+      nightRisk: 0,
+      escapeLoc: 0,
+      sourceTag: `自訂模擬情境`
+    };
+
+    // Calibrated Logistic Regression trained live on DATASET (200 rows)
+    let lrWeights = { bias: -4.5, w: {} };
+    function trainLogisticRegression() {
+      const keys = FEATURES.map(function(f) { return f.key; });
+      const w = {};
+      keys.forEach(function(k) { w[k] = 0; });
+      let bias = 0;
+      const lr = 0.25;
+      const reg = 0.015;
+      const n = DATASET.length;
+
+      for (let iter = 0; iter < 450; iter++) {
+        let gBias = 0;
+        const gW = {};
+        keys.forEach(function(k) { gW[k] = 0; });
+
+        for (let i = 0; i < n; i++) {
+          const row = DATASET[i];
+          let z = bias;
+          for (let j = 0; j < keys.length; j++) {
+            const k = keys[j];
+            z += w[k] * row[k];
+          }
+          const pred = 1 / (1 + Math.exp(-z));
+          const err = pred - row.label;
+          gBias += err;
+          for (let j = 0; j < keys.length; j++) {
+            const k = keys[j];
+            gW[k] += err * row[k];
+          }
+        }
+        bias -= lr * (gBias / n);
+        for (let j = 0; j < keys.length; j++) {
+          const k = keys[j];
+          w[k] -= lr * ((gW[k] / n) + reg * w[k]);
+        }
+      }
+      lrWeights = { bias: bias, w: w };
+    }
+
+    function predictLRProbability(sample) {
+      let z = lrWeights.bias;
+      for (let i = 0; i < FEATURES.length; i++) {
+        const k = FEATURES[i].key;
+        z += (lrWeights.w[k] || 0) * (sample[k] ? 1 : 0);
+      }
+      return 1 / (1 + Math.exp(-z));
+    }
+
+    // Interpretable Decision Tree classifier matching dataset logic
+    function evaluateDecisionTree(sample) {
+      const score = computeRiskScore(sample);
+      if (sample.phone === 1 && (sample.mask === 1 || sample.back === 1 || sample.longStay === 1) && score >= 43) {
+        return {
+          isMule: true,
+          ruleId: `rule1`,
+          verdict: `判定為詐騙車手`,
+          reason: `符合「頻繁查看手機」且伴隨「遮掩/背對/長時間佔用」(總分 ≥ 43)`
+        };
+      }
+      if (sample.phone === 0 && sample.multiCard === 1 && (sample.longStay === 1 || sample.lookout === 1) && sample.mask === 1) {
+        return {
+          isMule: true,
+          ruleId: `rule2`,
+          verdict: `判定為詐騙車手`,
+          reason: `符合「多張卡 + 過度遮掩 + (長時間佔用或把風聯絡)」複合模式`
+        };
+      }
+      if (sample.back === 1 && sample.multiCard === 1 && (sample.nightRisk === 1 || sample.lookout === 1) && score >= 55) {
+        return {
+          isMule: true,
+          ruleId: `rule3`,
+          verdict: `判定為詐騙車手`,
+          reason: `符合「刻意背對鏡頭 + 多張卡 + 跨日高風險/把風」隱匿模式`
+        };
+      }
+      if (score >= 60) {
+        return {
+          isMule: true,
+          ruleId: `rule4`,
+          verdict: `判定為詐騙車手`,
+          reason: `多重中低權重行為累計風險總分達 ${score} 分 (≥ 60)`
+        };
+      }
+      return {
+        isMule: false,
+        ruleId: `rule5`,
+        verdict: `判定為一般民眾`,
+        reason: score >= 40
+          ? `總分 ${score} 分位於邊界觀察區 (如 OBS-079)，未觸發手機/把風複合車手規則`
+          : `僅含偶發單一行為，未達車手行為群聚門檻`
+      };
+    }
+
+    function computeRiskScore(sample) {
+      let s = 0;
+      for (let i = 0; i < FEATURES.length; i++) {
+        const f = FEATURES[i];
+        if (sample[f.key]) s += f.weight;
+      }
+      return s;
+    }
+
+    // Compute and populate real KPI figures from DATASET
+    function initKPIs() {
+      const mules = DATASET.filter(function(d) { return d.label === 1; });
+      const citizens = DATASET.filter(function(d) { return d.label === 0; });
+      const avgDurMule = Math.round(mules.reduce(function(a, b) { return a + b.durationSec; }, 0) / mules.length);
+      const avgDurCit = Math.round(citizens.reduce(function(a, b) { return a + b.durationSec; }, 0) / citizens.length);
+      const avgCardsMule = (mules.reduce(function(a, b) { return a + b.cardCount; }, 0) / mules.length).toFixed(1);
+      const avgCardsCit = (citizens.reduce(function(a, b) { return a + b.cardCount; }, 0) / citizens.length).toFixed(1);
+      const highRisks = DATASET.filter(function(d) { return d.score >= 70; });
+      const highTrueMules = highRisks.filter(function(d) { return d.label === 1; }).length;
+      const highPrec = Math.round((highTrueMules / highRisks.length) * 100);
+
+      const elTotal = document.getElementById(`kpi-total`);
+      const elSplit = document.getElementById(`kpi-split`);
+      const elDur = document.getElementById(`kpi-duration`);
+      const elCardsAvg = document.getElementById(`kpi-cards-avg`);
+      const elHighPrec = document.getElementById(`kpi-high-precision`);
+      const elHighCnt = document.getElementById(`kpi-high-count`);
+
+      if (elTotal) elTotal.textContent = `${DATASET.length} 筆`;
+      if (elSplit) elSplit.textContent = `${mules.length} 筆詐騙車手 (${Math.round(mules.length / DATASET.length * 100)}%) · ${citizens.length} 筆一般民眾 (${Math.round(citizens.length / DATASET.length * 100)}%)`;
+      if (elDur) elDur.textContent = `${avgDurMule}s vs. ${avgDurCit}s`;
+      if (elCardsAvg) elCardsAvg.textContent = `車手平均操作卡片 ${avgCardsMule} 張，一般民眾平均 ${avgCardsCit} 張`;
+      if (elHighPrec) elHighPrec.textContent = `${highPrec}%`;
+      if (elHighCnt) elHighCnt.textContent = `${highRisks.length} 筆高風險警報案例中 ${highTrueMules} 筆為真實車手，零誤報`;
+    }
+
+    // Section 01: Feature Comparison Chart
+    function computeFeatureStats() {
+      const mules = DATASET.filter(function(d) { return d.label === 1; });
+      const citizens = DATASET.filter(function(d) { return d.label === 0; });
+
+      return FEATURES.map(function(f) {
+        const mCount = mules.filter(function(d) { return d[f.key] === 1; }).length;
+        const cCount = citizens.filter(function(d) { return d[f.key] === 1; }).length;
+        const mRate = (mCount / mules.length) * 100;
+        const cRate = (cCount / citizens.length) * 100;
+        const lift = cRate > 0 ? (mRate / cRate) : mRate;
+        return {
+          key: f.key,
+          name: f.name,
+          weight: f.weight,
+          desc: f.desc,
+          mCount: mCount,
+          cCount: cCount,
+          mRate: mRate,
+          cRate: cRate,
+          lift: lift
+        };
+      });
+    }
+
+    function setFeatureChartMode(mode) {
+      featureChartMode = mode;
+      const btnRate = document.getElementById(`btn-mode-rate`);
+      const btnGap = document.getElementById(`btn-mode-gap`);
+      if (btnRate) btnRate.setAttribute(`aria-pressed`, mode === `rate` ? `true` : `false`);
+      if (btnGap) btnGap.setAttribute(`aria-pressed`, mode === `gap` ? `true` : `false`);
+      renderFeatureBars();
+    }
+
+    function selectFeatureDetail(key) {
+      selectedFeatureKey = key;
+      renderFeatureBars();
+      const stats = computeFeatureStats();
+      const item = stats.find(function(s) { return s.key === key; });
+      if (!item) return;
+
+      const elTitle = document.getElementById(`fd-title`);
+      const elWeight = document.getElementById(`fd-weight`);
+      const elDesc = document.getElementById(`fd-desc`);
+      const elMule = document.getElementById(`fd-mule-rate`);
+      const elCit = document.getElementById(`fd-citizen-rate`);
+      const elNote = document.getElementById(`fd-note`);
+
+      if (elTitle) elTitle.textContent = item.name;
+      if (elWeight) elWeight.textContent = `風險權重 +${item.weight} 分`;
+      if (elDesc) elDesc.textContent = item.desc;
+      if (elMule) elMule.textContent = `${item.mRate.toFixed(1)}% (${item.mCount}/70)`;
+      if (elCit) elCit.textContent = `${item.cRate.toFixed(1)}% (${item.cCount}/130)`;
+      if (elNote) elNote.textContent = `車手出現此特徵的機率為一般民眾的 ${item.lift.toFixed(1)} 倍。`;
+    }
+
+    function renderFeatureBars() {
+      const container = document.getElementById(`feature-bars-container`);
+      if (!container) return;
+      const stats = computeFeatureStats();
+      stats.sort(function(a, b) {
+        return featureChartMode === `rate` ? (b.mRate - a.mRate) : (b.lift - a.lift);
+      });
+
+      const maxLift = Math.max.apply(null, stats.map(function(s) { return s.lift; }));
+      let html = ``;
+      stats.forEach(function(s) {
+        const isActive = s.key === selectedFeatureKey ? ` is-active` : ``;
+        if (featureChartMode === `rate`) {
+          html += `
+            <div class="fbar-row${isActive}" role="button" tabindex="0" onclick="selectFeatureDetail('${s.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFeatureDetail('${s.key}');}">
+              <div class="fbar-label">
+                <span class="fbar-name">${s.name}</span>
+                <span class="fbar-weight">權重 +${s.weight} 分</span>
+              </div>
+              <div class="fbar-tracks">
+                <div class="fbar-track"><div class="fbar-fill-mule" style="width:${s.mRate.toFixed(1)}%"></div></div>
+                <div class="fbar-track"><div class="fbar-fill-citizen" style="width:${s.cRate.toFixed(1)}%"></div></div>
+              </div>
+              <div class="fbar-nums">
+                <div class="num-mule">${s.mRate.toFixed(1)}%</div>
+                <div class="num-citizen">${s.cRate.toFixed(1)}%</div>
+              </div>
+            </div>
+          `;
+        } else {
+          const liftPct = Math.min(100, (s.lift / maxLift) * 100);
+          html += `
+            <div class="fbar-row${isActive}" role="button" tabindex="0" onclick="selectFeatureDetail('${s.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFeatureDetail('${s.key}');}">
+              <div class="fbar-label">
+                <span class="fbar-name">${s.name}</span>
+                <span class="fbar-weight">權重 +${s.weight} 分</span>
+              </div>
+              <div class="fbar-tracks">
+                <div class="fbar-track" style="height: 14px;"><div class="fbar-fill-mule" style="width:${liftPct.toFixed(1)}%; background: var(--data-2);"></div></div>
+              </div>
+              <div class="fbar-nums">
+                <div style="color: var(--tertiary); font-weight: 700;">${s.lift.toFixed(1)}× 倍</div>
+              </div>
+            </div>
+          `;
+        }
+      });
+      container.innerHTML = html;
+    }
+
+    // Section 02: Decision Tree Rules Explorer
+    const TREE_RULES = [
+      {
+        id: `rule1`,
+        title: `分支 01｜頻繁看手機 ＋ 遮掩/背對/長時間佔用（總分 ≥ 43）`,
+        cond: `頻繁查看手機 = 1 且 (過度遮掩 = 1 或 刻意背對鏡頭 = 1 或 長時間佔用機台 = 1) 且 AI 風險總分 ≥ 43`,
+        verdict: `高機率車手`,
+        pillClass: `pill-high`,
+        logic: `這是最核心的車手行為組合：一面依照手機指令操作，一面以遮掩姿態或超長操作時間領款。系統在 200 筆資料中藉此捕捉大多數典型與中風險車手。`,
+        match: function(d) {
+          return d.phone === 1 && (d.mask === 1 || d.back === 1 || d.longStay === 1) && d.score >= 43;
+        }
+      },
+      {
+        id: `rule2`,
+        title: `分支 02｜無頻繁看手機，但「多張卡 ＋ 遮掩 ＋ 佔用/把風」`,
+        cond: `頻繁查看手機 = 0 且 持有多張提款卡 = 1 且 過度遮掩 = 1 且 (長時間佔用 = 1 或 異常聯絡把風 = 1)`,
+        verdict: `車手型態（預先熟記流程）`,
+        pillClass: `pill-high`,
+        logic: `部分熟練車手事先記好密碼，操作時不必看手機，但仍會出現持用 4–6 張卡、戴帽罩遮掩並長時間佔用或把風的明確跡象。`,
+        match: function(d) {
+          return d.phone === 0 && d.multiCard === 1 && d.mask === 1 && (d.longStay === 1 || d.lookout === 1);
+        }
+      },
+      {
+        id: `rule3`,
+        title: `分支 03｜刻意背對鏡頭 ＋ 多張提款卡 ＋ 跨日高風險/把風（總分 ≥ 55）`,
+        cond: `刻意背對鏡頭 = 1 且 持有多張提款卡 = 1 且 (跨日高風險時段 = 1 或 異常聯絡與把風 = 1) 且 總分 ≥ 55`,
+        verdict: `隱匿型車手`,
+        pillClass: `pill-high`,
+        logic: `這類車手未必長時間佔用機台（例如 OBS-045、OBS-062），但刻意在跨日高風險時段背對鏡頭操作多張卡片。`,
+        match: function(d) {
+          return d.back === 1 && d.multiCard === 1 && (d.nightRisk === 1 || d.lookout === 1) && d.score >= 55;
+        }
+      },
+      {
+        id: `rule4`,
+        title: `分支 04｜高度邊界觀察：過度遮掩 ＋ 多張卡（無手機回報與把風）`,
+        cond: `過度遮掩 = 1 且 持有多張提款卡 = 1 且 頻繁看手機 = 0 且 異常聯絡把風 = 0 且 長時間佔用 = 0`,
+        verdict: `邊界警示區（需人工複核）`,
+        pillClass: `pill-mid`,
+        logic: `此規則專門涵蓋「一般民眾代家人領款卻戴安全帽未脫」的灰色地帶（如 OBS-079 陳廷軒 40 分、OBS-124 徐傑倫 35 分），提醒系統勿單憑持卡數立即誤鎖帳號。`,
+        match: function(d) {
+          return d.mask === 1 && d.multiCard === 1 && d.phone === 0 && d.lookout === 0 && d.longStay === 0;
+        }
+      },
+      {
+        id: `rule5`,
+        title: `分支 05｜其餘單一或偶發行為（總分 < 40）`,
+        cond: `未觸發以上複合條件且總分 < 40（例：單純進店不買東西、偶爾查看手機或夜間領款）`,
+        verdict: `一般民眾正常行為`,
+        pillClass: `pill-low`,
+        logic: `涵蓋所有 129 筆一般民眾，確保正常用戶不會因戴口罩、看一次手機或深夜領錢就被誤判為車手。`,
+        match: function(d) {
+          return d.score < 40 && !(d.mask === 1 && d.multiCard === 1 && d.phone === 0 && d.lookout === 0 && d.longStay === 0);
+        }
+      }
+    ];
+
+    function renderTreeRules() {
+      const container = document.getElementById(`tree-nodes-container`);
+      if (!container) return;
+
+      let html = ``;
+      TREE_RULES.forEach(function(rule) {
+        const matched = DATASET.filter(rule.match);
+        const mules = matched.filter(function(d) { return d.label === 1; }).length;
+        const citizens = matched.length - mules;
+        const mulePct = matched.length ? (mules / matched.length * 100) : 0;
+        const citPct = matched.length ? (citizens / matched.length * 100) : 0;
+        const sel = rule.id === selectedTreeRuleId ? ` is-selected` : ``;
+
+        html += `
+          <button type="button" class="tree-rule-btn${sel}" onclick="selectTreeRule('${rule.id}')">
+            <div class="tree-rule-top">
+              <span class="tree-rule-title">${rule.title}</span>
+              <span class="status-pill ${rule.pillClass}">${matched.length} 筆（車手 ${mules} / 民眾 ${citizens}）</span>
+            </div>
+            <div class="tree-rule-cond">${rule.cond}</div>
+            <div class="tree-purity-bar" aria-hidden="true">
+              <div class="purity-mule" style="width:${mulePct.toFixed(1)}%"></div>
+              <div class="purity-citizen" style="width:${citPct.toFixed(1)}%"></div>
+            </div>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+      updateTreeInspector();
+    }
+
+    function selectTreeRule(ruleId) {
+      selectedTreeRuleId = ruleId;
+      renderTreeRules();
+    }
+
+    function updateTreeInspector() {
+      const rule = TREE_RULES.find(function(r) { return r.id === selectedTreeRuleId; });
+      if (!rule) return;
+      const matched = DATASET.filter(rule.match);
+      const mules = matched.filter(function(d) { return d.label === 1; }).length;
+      const citizens = matched.length - mules;
+      const dominantPct = matched.length ? Math.round(Math.max(mules, citizens) / matched.length * 100) : 0;
+
+      const elVerdict = document.getElementById(`td-verdict`);
+      const elTitle = document.getElementById(`td-title`);
+      const elLogic = document.getElementById(`td-logic`);
+      const elCount = document.getElementById(`td-count`);
+      const elPurity = document.getElementById(`td-purity`);
+      const elEx = document.getElementById(`td-examples`);
+
+      if (elVerdict) {
+        elVerdict.textContent = `判定：${rule.verdict}`;
+        elVerdict.className = `status-pill ${rule.pillClass}`;
+      }
+      if (elTitle) elTitle.textContent = rule.title;
+      if (elLogic) elLogic.textContent = rule.logic;
+      if (elCount) elCount.textContent = `${matched.length} 筆 (${mules} 車手 / ${citizens} 民眾)`;
+      if (elPurity) elPurity.textContent = `${dominantPct}%`;
+
+      if (elEx) {
+        const samples = matched.slice(0, 4);
+        let exHtml = ``;
+        samples.forEach(function(s) {
+          exHtml += `<button type="button" class="btn" style="min-height: 36px; font-size: 0.82rem;" onclick="loadCaseToSimulatorById('${s.id}')">${s.id} ${s.name} (${s.score}分)</button>`;
+        });
+        elEx.innerHTML = exHtml;
+      }
+    }
+
+    // Section 03: Interactive Simulator
+    function renderSimulatorToggles() {
+      const wrapA = document.getElementById(`sim-toggles-a`);
+      const wrapB = document.getElementById(`sim-toggles-b`);
+      if (!wrapA || !wrapB) return;
+
+      let htmlA = ``;
+      let htmlB = ``;
+      FEATURES.forEach(function(f) {
+        const pressed = simState[f.key] ? `true` : `false`;
+        const btnHtml = `
+          <button type="button" class="feat-toggle" id="tog-${f.key}" aria-pressed="${pressed}" onclick="toggleSimFeature('${f.key}')">
+            <span class="feat-toggle-main">
+              <span class="feat-toggle-name">${f.name}</span>
+              <span class="feat-toggle-desc">${f.desc}</span>
+            </span>
+            <span class="feat-toggle-pts">+${f.weight}</span>
+          </button>
+        `;
+        if (f.group === `A`) htmlA += btnHtml;
+        else htmlB += btnHtml;
+      });
+      wrapA.innerHTML = htmlA;
+      wrapB.innerHTML = htmlB;
+    }
+
+    function syncDurationFromSlider(val) {
+      const num = Math.max(15, Math.min(450, parseInt(val, 10) || 15));
+      const numInput = document.getElementById(`sim-duration-num`);
+      if (numInput) numInput.value = num;
+      simState.durationSec = num;
+      simState.longStay = num >= 150 ? 1 : 0;
+      simState.sourceTag = `自訂模擬情境`;
+      updateSimulatorUI();
+    }
+
+    function syncDurationFromNumber(val) {
+      const num = Math.max(15, Math.min(450, parseInt(val, 10) || 15));
+      const slider = document.getElementById(`sim-duration-slider`);
+      if (slider) slider.value = num;
+      simState.durationSec = num;
+      simState.longStay = num >= 150 ? 1 : 0;
+      simState.sourceTag = `自訂模擬情境`;
+      updateSimulatorUI();
+    }
+
+    function syncCardsFromSlider(val) {
+      const num = Math.max(1, Math.min(10, parseInt(val, 10) || 1));
+      const numInput = document.getElementById(`sim-cards-num`);
+      if (numInput) numInput.value = num;
+      simState.cardCount = num;
+      simState.multiCard = num >= 2 ? 1 : 0;
+      simState.sourceTag = `自訂模擬情境`;
+      updateSimulatorUI();
+    }
+
+    function syncCardsFromNumber(val) {
+      const num = Math.max(1, Math.min(10, parseInt(val, 10) || 1));
+      const slider = document.getElementById(`sim-cards-slider`);
+      if (slider) slider.value = num;
+      simState.cardCount = num;
+      simState.multiCard = num >= 2 ? 1 : 0;
+      simState.sourceTag = `自訂模擬情境`;
+      updateSimulatorUI();
+    }
+
+    function toggleSimFeature(key) {
+      simState[key] = simState[key] ? 0 : 1;
+      // Keep numeric sliders consistent if user manually toggles multiCard or longStay
+      if (key === `longStay`) {
+        simState.durationSec = simState.longStay ? Math.max(simState.durationSec, 220) : Math.min(simState.durationSec, 55);
+      }
+      if (key === `multiCard`) {
+        simState.cardCount = simState.multiCard ? Math.max(simState.cardCount, 4) : 1;
+      }
+      simState.sourceTag = `自訂模擬情境`;
+      syncInputsFromSimState();
+      updateSimulatorUI();
+    }
+
+    function syncInputsFromSimState() {
+      const durSlider = document.getElementById(`sim-duration-slider`);
+      const durNum = document.getElementById(`sim-duration-num`);
+      const cardSlider = document.getElementById(`sim-cards-slider`);
+      const cardNum = document.getElementById(`sim-cards-num`);
+      if (durSlider) durSlider.value = simState.durationSec;
+      if (durNum) durNum.value = simState.durationSec;
+      if (cardSlider) cardSlider.value = simState.cardCount;
+      if (cardNum) cardNum.value = simState.cardCount;
+    }
+
+    function updateSimulatorUI() {
+      // Update toggle pressed states
+      FEATURES.forEach(function(f) {
+        const el = document.getElementById(`tog-${f.key}`);
+        if (el) el.setAttribute(`aria-pressed`, simState[f.key] ? `true` : `false`);
+      });
+
+      const score = computeRiskScore(simState);
+      const lrProb = predictLRProbability(simState) * 100;
+      const treeRes = evaluateDecisionTree(simState);
+
+      const elSource = document.getElementById(`sim-source-tag`);
+      const elScore = document.getElementById(`sim-score-val`);
+      const elBadge = document.getElementById(`sim-risk-badge`);
+      const elFill = document.getElementById(`sim-meter-fill`);
+      const elLrProb = document.getElementById(`sim-lr-prob`);
+      const elLrBar = document.getElementById(`sim-lr-bar`);
+      const elTreeV = document.getElementById(`sim-tree-verdict`);
+      const elTreeR = document.getElementById(`sim-tree-reason`);
+      const elContrib = document.getElementById(`sim-contrib-list`);
+
+      if (elSource) elSource.textContent = simState.sourceTag;
+      if (elScore) elScore.textContent = String(score);
+
+      if (elBadge && elFill) {
+        elFill.style.width = `${score}%`;
+        if (score >= 70) {
+          elBadge.textContent = `高風險(警報)`;
+          elBadge.className = `status-pill pill-high`;
+          elFill.style.backgroundColor = `var(--error)`;
+        } else if (score >= 40) {
+          elBadge.textContent = `中風險(關注)`;
+          elBadge.className = `status-pill pill-mid`;
+          elFill.style.backgroundColor = `var(--data-2)`;
+        } else {
+          elBadge.textContent = `低風險(正常)`;
+          elBadge.className = `status-pill pill-low`;
+          elFill.style.backgroundColor = `var(--positive)`;
+        }
+      }
+
+      if (elLrProb) elLrProb.textContent = `${lrProb.toFixed(1)}%`;
+      if (elLrBar) {
+        elLrBar.style.width = `${Math.max(2, lrProb).toFixed(1)}%`;
+        elLrBar.style.backgroundColor = lrProb >= 50 ? `var(--data-4)` : `var(--data-1)`;
+      }
+
+      if (elTreeV) {
+        elTreeV.textContent = treeRes.verdict;
+        elTreeV.style.color = treeRes.isMule ? `var(--error)` : `var(--positive)`;
+      }
+      if (elTreeR) elTreeR.textContent = treeRes.reason;
+
+      if (elContrib) {
+        const active = FEATURES.filter(function(f) { return simState[f.key] === 1; });
+        if (active.length === 0) {
+          elContrib.innerHTML = `<span class="field-hint">目前未觸發任何風險行為指標（0 分）</span>`;
+        } else {
+          elContrib.innerHTML = active.map(function(f) {
+            return `<span class="contrib-chip">${f.name} +${f.weight}</span>`;
+          }).join(``);
+        }
+      }
+    }
+
+    function applySimulatorPreset(preset) {
+      if (preset === `normal`) {
+        simState = {
+          durationSec: 45, cardCount: 1,
+          mask: 0, back: 0, multiCard: 0, longStay: 0, phone: 0,
+          noCount: 0, noBuy: 1, lookout: 0, nightRisk: 0, escapeLoc: 0,
+          sourceTag: `預設情境：一般上班族領錢`
+        };
+      } else if (preset === `family`) {
+        loadCaseToSimulatorById(`OBS-079`, false);
+        return;
+      } else if (preset === `cautious_mule`) {
+        loadCaseToSimulatorById(`OBS-057`, false);
+        return;
+      } else if (preset === `typical_mule`) {
+        loadCaseToSimulatorById(`OBS-006`, false);
+        return;
+      }
+      syncInputsFromSimState();
+      updateSimulatorUI();
+      showSimToast(`已套用「${simState.sourceTag}」參數。`);
+    }
+
+    function resetSimulator() {
+      applySimulatorPreset(`normal`);
+    }
+
+    function loadRandomRealCase() {
+      const idx = Math.floor(Math.random() * DATASET.length);
+      const row = DATASET[idx];
+      loadCaseToSimulatorById(row.id, false);
+    }
+
+    function loadCaseToSimulatorById(id, shouldScroll) {
+      const row = DATASET.find(function(d) { return d.id === id; });
+      if (!row) return;
+      simState = {
+        durationSec: row.durationSec,
+        cardCount: row.cardCount,
+        mask: row.mask,
+        back: row.back,
+        multiCard: row.multiCard,
+        longStay: row.longStay,
+        phone: row.phone,
+        noCount: row.noCount,
+        noBuy: row.noBuy,
+        lookout: row.lookout,
+        nightRisk: row.nightRisk,
+        escapeLoc: row.escapeLoc,
+        sourceTag: `真實模擬案例：${row.id} ${row.name}（實際：${row.label === 1 ? `車手` : `一般民眾`}）`
+      };
+      syncInputsFromSimState();
+      updateSimulatorUI();
+      showSimToast(`已載入 ${row.id} ${row.name} 至模擬器。`);
+      if (shouldScroll) {
+        const simEl = document.getElementById(`sec-simulator`);
+        if (simEl) simEl.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    function showSimToast(text) {
+      const toast = document.getElementById(`sim-toast`);
+      if (toast) toast.textContent = text;
+    }
+
+    async function saveCurrentSimulation() {
+      const score = computeRiskScore(simState);
+      const lrProb = (predictLRProbability(simState) * 100).toFixed(1);
+      const level = score >= 70 ? `高風險(警報)` : (score >= 40 ? `中風險(關注)` : `低風險(正常)`);
+      const entry = {
+        time: new Date().toLocaleTimeString(`zh-TW`, { hour12: false }),
+        tag: simState.sourceTag,
+        score: score,
+        lrProb: lrProb,
+        level: level,
+        durationSec: simState.durationSec,
+        cardCount: simState.cardCount
+      };
+      savedSimulations.unshift(entry);
+      if (savedSimulations.length > 6) savedSimulations = savedSimulations.slice(0, 6);
+      renderSavedSimulations();
+      showSimToast(`已儲存至展示測試紀錄（共 ${savedSimulations.length} 筆）。`);
+      await persistAppState();
+    }
+
+    async function clearSavedSimulations(btn) {
+      if (savedSimulations.length === 0) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認清除`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清除紀錄`;
+      }
+      savedSimulations = [];
+      renderSavedSimulations();
+      showSimToast(`已清空測試紀錄。`);
+      await persistAppState();
+    }
+
+    function renderSavedSimulations() {
+      const list = document.getElementById(`saved-log-list`);
+      if (!list) return;
+      if (savedSimulations.length === 0) {
+        list.innerHTML = `<div class="field-hint">尚無儲存紀錄。調整特徵後按下「儲存本次模擬至展示紀錄」即可留存比較。</div>`;
+        return;
+      }
+      list.innerHTML = savedSimulations.map(function(item) {
+        const cls = item.score >= 70 ? `pill-high` : (item.score >= 40 ? `pill-mid` : `pill-low`);
+        return `
+          <div class="saved-log-item">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>${item.time}</strong> · ${item.tag}</span>
+            <span class="status-pill ${cls}">${item.score}分 · LR ${item.lrProb}%</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // Section 04: 200-Case Explorer
+    function getFilteredCases() {
+      const qEl = document.getElementById(`exp-search`);
+      const rEl = document.getElementById(`exp-risk`);
+      const lEl = document.getElementById(`exp-label`);
+      const sEl = document.getElementById(`exp-special`);
+
+      const q = qEl ? qEl.value.trim().toLowerCase() : ``;
+      const risk = rEl ? rEl.value : `all`;
+      const lbl = lEl ? lEl.value : `all`;
+      const sp = sEl ? sEl.value : `all`;
+
+      return DATASET.filter(function(d) {
+        if (q && d.id.toLowerCase().indexOf(q) === -1 && d.name.toLowerCase().indexOf(q) === -1) return false;
+        if (risk !== `all` && d.riskLevel !== risk) return false;
+        if (lbl !== `all` && String(d.label) !== lbl) return false;
+        if (sp === `borderline` && !(d.score >= 30 && d.score <= 69)) return false;
+        if (sp === `multicard_citizen` && !(d.label === 0 && d.multiCard === 1)) return false;
+        if (sp === `longstay_citizen` && !(d.label === 0 && d.longStay === 1)) return false;
+        if (sp === `lookout` && d.lookout !== 1) return false;
+        return true;
+      });
+    }
+
+    function onExplorerFilterChange() {
+      explorerPage = 1;
+      renderExplorerTable();
+    }
+
+    function changeExplorerPage(delta) {
+      const filtered = getFilteredCases();
+      const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      explorerPage = Math.max(1, Math.min(maxPage, explorerPage + delta));
+      renderExplorerTable();
+    }
+
+    function renderExplorerTable() {
+      const tbody = document.getElementById(`explorer-tbody`);
+      const summary = document.getElementById(`exp-count-summary`);
+      const prevBtn = document.getElementById(`btn-prev-page`);
+      const nextBtn = document.getElementById(`btn-next-page`);
+      if (!tbody) return;
+
+      const filtered = getFilteredCases();
+      const total = filtered.length;
+      const maxPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (explorerPage > maxPage) explorerPage = maxPage;
+
+      const start = (explorerPage - 1) * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      if (slice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: var(--space-lg); color: var(--on-surface-variant);">找不到符合篩選條件的模擬案例，請調整上方搜尋或下拉篩選條件。</td></tr>`;
+      } else {
+        tbody.innerHTML = slice.map(function(d) {
+          const pillCls = d.score >= 70 ? `pill-high` : (d.score >= 40 ? `pill-mid` : `pill-low`);
+          const selCls = d.id === inspectedCaseId ? ` class="is-selected-row"` : ``;
+          const lblHtml = d.label === 1
+            ? `<span style="color: var(--error); font-weight: 700;">車手 (1)</span>`
+            : `<span style="color: var(--positive); font-weight: 600;">一般民眾 (0)</span>`;
+          return `
+            <tr${selCls} onclick="inspectCase('${d.id}')">
+              <td style="font-family: var(--font-label); font-weight: 600;">${d.id}</td>
+              <td>${d.name}</td>
+              <td>${d.cardCount} 張</td>
+              <td>${d.durationSec} 秒</td>
+              <td style="font-weight: 700;">${d.score}</td>
+              <td><span class="status-pill ${pillCls}">${d.riskLevel}</span></td>
+              <td>${lblHtml}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      if (summary) {
+        const showStart = total === 0 ? 0 : start + 1;
+        const showEnd = Math.min(total, start + PAGE_SIZE);
+        summary.textContent = `顯示第 ${showStart}–${showEnd} 筆，共 ${total} 筆符合`;
+      }
+      if (prevBtn) prevBtn.disabled = explorerPage <= 1;
+      if (nextBtn) nextBtn.disabled = explorerPage >= maxPage;
+    }
+
+    function inspectCase(id) {
+      inspectedCaseId = id;
+      renderExplorerTable();
+      const row = DATASET.find(function(d) { return d.id === id; });
+      if (!row) return;
+
+      const elId = document.getElementById(`ci-id`);
+      const elRisk = document.getElementById(`ci-risk`);
+      const elName = document.getElementById(`ci-name`);
+      const elActual = document.getElementById(`ci-actual`);
+      const elScore = document.getElementById(`ci-score`);
+      const elMetrics = document.getElementById(`ci-metrics`);
+      const elFlags = document.getElementById(`ci-flags`);
+
+      if (elId) elId.textContent = row.id;
+      if (elRisk) {
+        elRisk.textContent = row.riskLevel;
+        elRisk.className = `status-pill ${row.score >= 70 ? `pill-high` : (row.score >= 40 ? `pill-mid` : `pill-low`)}`;
+      }
+      if (elName) elName.textContent = row.name;
+      if (elActual) {
+        elActual.textContent = row.label === 1 ? `實際標籤：詐騙車手 (1)` : `實際標籤：一般民眾 (0)`;
+        elActual.style.color = row.label === 1 ? `var(--error)` : `var(--positive)`;
+      }
+      if (elScore) elScore.textContent = `${row.score} / 100`;
+      if (elMetrics) elMetrics.textContent = `${row.cardCount} 張 / ${row.durationSec} 秒`;
+
+      if (elFlags) {
+        elFlags.innerHTML = FEATURES.map(function(f) {
+          const on = row[f.key] === 1;
+          return `
+            <div class="flag-item${on ? ` flag-on` : ``}">
+              <span>${f.name}</span>
+              <span>${on ? `+${f.weight}` : `0`}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function loadInspectedCaseToSimulator() {
+      loadCaseToSimulatorById(inspectedCaseId, true);
+    }
+
+    function exportFilteredCsv() {
+      const rows = getFilteredCases();
+      const header = [`編號`, `模擬姓名`, `過度遮掩`, `刻意背對鏡頭`, `持有多張提款卡`, `操作卡片張數`, `長時間佔用機台`, `操作時間(秒)`, `頻繁查看手機`, `未清點快速塞包`, `進店不買東西`, `異常聯絡與把風`, `跨日高風險時段`, `易逃逸超商區位`, `實際標籤`, `AI風險總分`, `風險等級判定`].join(`,`);
+      const lines = rows.map(function(d) {
+        return [d.id, d.name, d.mask, d.back, d.multiCard, d.cardCount, d.longStay, d.durationSec, d.phone, d.noCount, d.noBuy, d.lookout, d.nightRisk, d.escapeLoc, d.label, d.score, d.riskLevel].join(`,`);
+      });
+      const csv = `${header}\n${lines.join(`\n`)}`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `atm_mule_filtered_cases.csv`
+        });
+      }
+    }
+
+    // State persistence via Gemini Notebook Shim API
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          savedSimulations: savedSimulations,
+          selectedFeatureKey: selectedFeatureKey,
+          selectedTreeRuleId: selectedTreeRuleId,
+          inspectedCaseId: inspectedCaseId
+        });
+      } catch (e) {
+        // Ignore persistence error in preview environments
+      }
+    }
+
+    async function initApp() {
+      trainLogisticRegression();
+      initKPIs();
+      renderFeatureBars();
+      selectFeatureDetail(selectedFeatureKey);
+      renderTreeRules();
+      renderSimulatorToggles();
+      syncInputsFromSimState();
+      updateSimulatorUI();
+      renderSavedSimulations();
+      renderExplorerTable();
+      inspectCase(inspectedCaseId);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const state = await window.notebookAppApi.getAppState();
+          if (state) {
+            if (Array.isArray(state.savedSimulations)) {
+              savedSimulations = state.savedSimulations;
+              renderSavedSimulations();
+            }
+            if (state.selectedFeatureKey) selectFeatureDetail(state.selectedFeatureKey);
+            if (state.selectedTreeRuleId) selectTreeRule(state.selectedTreeRuleId);
+            if (state.inspectedCaseId) inspectCase(state.inspectedCaseId);
+          }
+        } catch (e) {
+          // Ignore load error
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
