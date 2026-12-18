@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="briefing">
-  <title>銘傳大學 70 周年校慶「一院一特色」｜公共事務與行政管理學系 CPTED 智慧校園安全簡報</title>
+  <title>2027 銘傳大學 70 周年校慶「一院一特色」｜公共事務與行政管理學系・ATM 詐騙車手 AI 行為辨識互動展示</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
@@ -28,6 +25,7 @@
 
       --outline: #17181a;
       --outline-variant: #dedad0;
+      --outline-secondary: #c8c4b8;
 
       --primary: #17181a;
       --on-primary: #faf9f5;
@@ -38,42 +36,50 @@
       --error: #b42318;
       --on-error: #ffffff;
 
+      /* Data series */
       --data-1: #1f4e5f;
       --data-2: #d99000;
       --data-3: #2b6e52;
       --data-4: #b84a39;
       --data-context: #c4bfb2;
 
-      /* Non-Latin typography pairing */
+      /* Semantic & tint tokens */
+      --positive: #2b6e52;
+      --warning: #9a6500;
+      --focus: #1f4e5f;
+
+      --tint-gold-bg: #f5e6c4;
+      --tint-slate-bg: #e7f0f3;
+      --tint-positive-bg: #e7f3ec;
+      --tint-warning-bg: #fbf1d8;
+      --tint-error-bg: #fbeae8;
+      --surface-hover: #f6f4ee;
+      --ink-soft: #2e3034;
+
+      /* Fonts (Non-Latin TC listed first per design_foundation) */
       --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
       --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
       --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
 
+      /* Shape */
       --rounded: 0.25rem;
       --rounded-lg: 0.375rem;
       --rounded-full: 0.25rem;
+      --badge-radius: 2px;
 
+      /* Style effects */
       --section-rule: 1.5px solid var(--outline);
       --card-border: 1px solid var(--outline-variant);
-      --badge-radius: 2px;
       --heading-tracking: -0.02em;
-      --label-tracking: 0.08em;
+      --label-tracking: 0.06em;
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+      --card-active-ring: 0 0 0 2px var(--secondary);
 
-      /* 3. Shared tokens */
-      --positive: #2b6e52;
-      --positive-bg: #e7f3ed;
-      --warning: #b45309;
-      --warning-bg: #fef3c7;
-      --error-bg: #fee4e2;
-      --tag-bg: #f5e6c4;
-      --grid-line: rgba(31, 78, 95, 0.09);
-      --focus: #1f4e5f;
-
-      /* Type scale - Narrative */
-      --display-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.25rem);
-      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
-      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
-      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 3rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
       --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
 
       /* Spacing scale */
@@ -93,23 +99,29 @@
       --dur-long: 420ms;
     }
 
+    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
       padding: 0;
-      background: var(--background);
+      background-color: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
       line-height: 1.65;
+      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
     header { position: static !important; }
-    button, input, select, textarea { font-family: inherit; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
 
     :focus-visible {
-      outline: 3px solid var(--focus);
+      outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
@@ -118,41 +130,35 @@
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-2xl);
       padding: var(--space-xl) var(--space-lg) var(--space-3xl);
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       overflow: hidden;
     }
     .page-grid * { min-width: 0; }
 
-    /* Briefing signature dossier bar */
+    /* Briefing Dossier Header & Section Bars */
     .dossier-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
+      gap: var(--space-sm) var(--space-md);
       border-bottom: var(--section-rule);
       padding-bottom: var(--space-sm);
       margin-bottom: var(--space-md);
     }
-    .dossier-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
     .dossier-pill {
-      background: var(--primary-container);
+      background-color: var(--primary-container);
       color: var(--on-primary-container);
       font-family: var(--font-body);
       font-weight: 700;
       font-size: 0.75rem;
       letter-spacing: 0.04em;
-      padding: 0.2rem 0.55rem;
+      padding: var(--space-xs) var(--space-sm);
       border-radius: var(--badge-radius);
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
+      white-space: nowrap;
     }
     .dossier-meta {
       font-family: var(--font-label);
@@ -162,152 +168,224 @@
     }
 
     /* Typography */
-    .hero-title {
+    h1.title {
       font-family: var(--font-headline);
-      font-weight: 700;
       font-size: var(--display-size);
-      line-height: 1.15;
+      font-weight: 700;
+      line-height: 1.18;
       letter-spacing: var(--heading-tracking);
+      margin: 0;
       color: var(--on-surface);
-      margin: 0 0 var(--space-sm);
     }
-    .hero-dept {
+    .dept-kicker {
       display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
       color: var(--secondary);
-      border-bottom: 3px solid var(--primary-container);
-      padding-bottom: 2px;
+      background-color: var(--tint-slate-bg);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
     }
     .standfirst {
       font-family: var(--font-body);
-      font-weight: 600;
       font-size: var(--subhead-size);
-      line-height: 1.5;
+      font-weight: 600;
+      line-height: 1.45;
       color: var(--secondary);
+      margin: var(--space-sm) 0 var(--space-md);
+      max-width: 62ch;
+    }
+    .lead-prose {
+      max-width: 66ch;
+      color: var(--on-surface);
       margin: 0 0 var(--space-md);
-      max-width: 68ch;
     }
-    .prose {
-      max-width: 65ch;
-      color: var(--on-surface);
-      margin: 0;
+    .lead-prose + .lead-prose {
+      margin-top: calc(-1 * var(--space-xs));
     }
-    h2.section-title {
+
+    h2.section-heading {
       font-family: var(--font-headline);
-      font-weight: 700;
       font-size: var(--headline-size);
-      line-height: 1.22;
+      font-weight: 700;
+      line-height: 1.25;
       letter-spacing: var(--heading-tracking);
-      margin: 0 0 var(--space-xs);
+      margin: 0 0 var(--space-sm);
       color: var(--on-surface);
     }
-    h3.card-title {
+    h3.card-heading {
       font-family: var(--font-headline);
+      font-size: var(--subhead-size);
       font-weight: 700;
-      font-size: 1.15rem;
       line-height: 1.3;
       margin: 0 0 var(--space-xs);
       color: var(--on-surface);
     }
+    .section-deck {
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+    }
 
-    /* Hero section layout */
-    .hero-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: var(--space-xl);
-      align-items: start;
-      margin-top: var(--space-md);
-    }
-    .hero-actions {
+    /* Jump navigation strip */
+    .jump-nav {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
-      margin-top: var(--space-lg);
-    }
-    .toc-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      margin-top: var(--space-lg);
-      padding-top: var(--space-md);
+      margin: var(--space-md) 0 var(--space-xl);
+      padding: var(--space-sm) 0;
       border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
     }
-    .toc-link {
+    .jump-link {
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--secondary);
-      text-decoration: none;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      background: var(--surface-container);
       min-height: 44px;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .toc-link:hover { background: var(--surface-container-high); }
-
-    /* Cards & Figures */
-    .figure-card {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-    .kpi-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      display: block;
-      margin-bottom: var(--space-xs);
-    }
-    .kpi-value {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: clamp(1.65rem, 1.35rem + 1vw, 2.25rem);
-      line-height: 1.1;
-      font-variant-numeric: lining-nums tabular-nums;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
       color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
-    .kpi-note {
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-      margin-top: var(--space-xs);
-    }
-    .kpi-accent { color: var(--error); }
-    .kpi-teal { color: var(--secondary); }
-    .kpi-amber { color: var(--tertiary); }
-
-    /* Warm stone sidebar / callout */
-    .aside-box {
-      background: var(--surface-container);
-      border-top: var(--section-rule);
-      padding: var(--space-md) var(--space-lg);
-      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
-    }
-
-    /* Department Feature Grid */
-    .dept-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-md);
+    .jump-link:hover {
+      background-color: var(--surface-container);
+      color: var(--secondary);
     }
     .index-num {
       font-family: var(--font-label);
       font-weight: 600;
       font-size: var(--label-size);
       color: var(--secondary);
-      background: var(--surface-container);
-      padding: 0.15rem 0.45rem;
-      border-radius: var(--badge-radius);
-      display: inline-block;
-      margin-bottom: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Figure cards & KPIs */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0 0;
+    }
+    .kpi-value.accent-slate { color: var(--secondary); }
+    .kpi-value.accent-pine { color: var(--positive); }
+    .kpi-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Aside / methodology box */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Asymmetric split layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tags / Pills */
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.1875rem var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--tint-gold-bg);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+    .tag-chip.slate {
+      background-color: var(--tint-slate-bg);
+      color: var(--secondary);
+    }
+    .tag-chip.positive {
+      background-color: var(--tint-positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip.warning {
+      background-color: var(--tint-warning-bg);
+      color: var(--warning);
+    }
+    .tag-chip.danger {
+      background-color: var(--tint-error-bg);
+      color: var(--error);
+    }
+    .tag-chip.neutral {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
     }
 
     /* Buttons */
@@ -317,300 +395,380 @@
       justify-content: center;
       gap: var(--space-xs);
       min-height: 44px;
-      padding: 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded);
       font-weight: 600;
       font-size: 0.9375rem;
       cursor: pointer;
       border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
       text-decoration: none;
-      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
     }
     .btn-primary {
-      background: var(--primary);
+      background-color: var(--primary);
       color: var(--on-primary);
     }
-    .btn-primary:hover { background: var(--secondary); }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--ink-soft);
+    }
     .btn-secondary {
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border-color: var(--outline-variant);
-    }
-    .btn-secondary:hover { background: var(--surface-container-high); }
-    .btn-gold {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-    .btn-gold:hover { background: var(--data-2); color: var(--on-primary); }
-    .btn:active { transform: translateY(1px); }
-
-    /* Filter Bar */
-    .controls-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap: var(--space-md);
-      align-items: end;
-      background: var(--surface-container);
-      border-top: var(--section-rule);
-      padding: var(--space-md) var(--space-lg);
-      margin-bottom: var(--space-lg);
-    }
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
+      background-color: var(--surface-container-low);
+      border-color: var(--outline-secondary);
       color: var(--on-surface);
     }
-    .field-select, .field-input {
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-accent {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--primary);
+    }
+    .btn-sm {
       min-height: 44px;
-      padding: 0.5rem 2rem 0.5rem 0.75rem;
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      font-size: 0.9375rem;
-      width: 100%;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
     }
-    .field-input { padding-right: 0.75rem; }
 
-    /* Explorer Split Layout */
-    .explorer-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: stretch;
-    }
-    #campus-map {
-      height: 460px;
-      min-height: 460px;
-      border-radius: var(--rounded);
-      border: var(--card-border);
-      background-color: var(--background);
-      background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 32px 32px;
-      z-index: 1;
-    }
-    .map-caption {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      margin-top: var(--space-sm);
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-    }
-    .legend-row {
+    /* Section 01: Feature comparison list */
+    .feature-legend {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-md);
-      align-items: center;
+      margin-bottom: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
     }
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.8125rem;
-      color: var(--on-surface);
+      gap: var(--space-xs);
+      font-weight: 600;
     }
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
       display: inline-block;
     }
+    .legend-swatch.mule { background-color: var(--data-4); }
+    .legend-swatch.citizen { background-color: var(--data-1); }
 
-    /* Zone Cards Grid */
-    .zone-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
+    .feature-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
-    .zone-card {
+    .feature-row-btn {
+      width: 100%;
       text-align: left;
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
       cursor: pointer;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.6fr) auto;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      min-height: 48px;
       transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-      min-height: 44px;
     }
-    .zone-card:hover { background: var(--surface-container); }
-    .zone-card.active {
-      background: var(--surface-container-low);
-      box-shadow: inset 0 0 0 2px var(--secondary);
+    .feature-row-btn:hover {
+      background-color: var(--surface-hover);
     }
-    .zone-code {
+    .feature-row-btn.is-active {
+      background-color: var(--tint-slate-bg);
+      box-shadow: var(--card-active-ring);
+    }
+    .feat-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .feat-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .feat-weight {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+    .feat-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bar-track-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .bar-track {
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill-mule {
+      height: 100%;
+      background-color: var(--data-4);
+      border-radius: 2px;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill-citizen {
+      height: 100%;
+      background-color: var(--data-1);
+      border-radius: 2px;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-pct {
       font-family: var(--font-label);
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--secondary);
-    }
-    .zone-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin: 2px 0 var(--space-xs);
-      color: var(--on-surface);
-      line-height: 1.35;
-    }
-    .zone-score-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-xs);
-    }
-    .zone-score {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.35rem;
+      text-align: right;
       font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
     }
-
-    /* Status Badges */
-    .risk-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.15rem 0.45rem;
+    .feat-lift {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
       border-radius: var(--rounded);
-      font-size: 0.75rem;
-      font-weight: 700;
-      font-family: var(--font-body);
-    }
-    .risk-high { background: var(--error-bg); color: var(--error); }
-    .risk-mid { background: var(--warning-bg); color: var(--warning); }
-    .risk-low { background: var(--positive-bg); color: var(--positive); }
-    .chip-gold {
-      background: var(--tag-bg);
-      color: var(--tertiary);
-      padding: 0.15rem 0.5rem;
-      border-radius: var(--rounded);
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    /* Charts */
-    .chart-box {
-      position: relative;
-      min-height: 310px;
-      height: 310px;
-      width: 100%;
+    /* Inspector panel */
+    .inspector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
     }
-    .chart-box-tall {
-      position: relative;
-      min-height: 370px;
-      height: 370px;
-      width: 100%;
-    }
-
-    /* Factor Analysis Split */
-    .factors-split {
+    .stat-pair-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
     }
-    .factor-list {
+    .mini-stat {
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .mini-stat-label {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mini-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .mini-stat-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scatter plot */
+    .scatter-wrap {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+    }
+    .scatter-svg {
+      width: 100%;
+      height: 270px;
+      display: block;
+      overflow: visible;
+    }
+    .scatter-dot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .scatter-dot:hover {
+      stroke: var(--on-surface);
+      stroke-width: 2px;
+    }
+    .scatter-caption {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section 02: Confusion Matrix & Tree Rules */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: 0.9rem;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .matrix-table thead th {
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .matrix-cell-tp {
+      background-color: var(--tint-positive-bg);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .matrix-cell-fp {
+      background-color: var(--tint-warning-bg);
+      color: var(--warning);
+      font-weight: 700;
+    }
+    .matrix-cell-fn {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .rule-list {
       display: flex;
       flex-direction: column;
       gap: var(--space-sm);
     }
-    .factor-item {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-sm) var(--space-md);
-      cursor: pointer;
+    .rule-btn {
+      width: 100%;
       text-align: left;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .factor-item:hover { background: var(--surface-container); }
-    .factor-item.active {
-      box-shadow: inset 3px 0 0 var(--primary-container), inset 0 0 0 1px var(--secondary);
-      background: var(--surface-container-low);
-    }
-    .factor-head {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .rule-btn:hover { background-color: var(--surface-hover); }
+    .rule-btn.is-active {
+      background-color: var(--tint-slate-bg);
+      box-shadow: var(--card-active-ring);
+    }
+    .rule-btn-head {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .rule-btn-title {
       font-weight: 700;
       font-size: 0.95rem;
+      color: var(--on-surface);
     }
-    .factor-lift {
+    .rule-btn-cond {
       font-family: var(--font-label);
-      font-size: 0.85rem;
-      color: var(--error);
-      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
     }
-    .factor-bar-track {
-      height: 6px;
-      background: var(--surface-container-high);
-      border-radius: 3px;
-      margin-top: var(--space-xs);
-      overflow: hidden;
-    }
-    .factor-bar-fill {
-      height: 100%;
-      background: var(--data-1);
-      border-radius: 3px;
-    }
-
-    /* Simulator Section */
-    .sim-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-    .toggle-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    .sample-chips-row {
+      display: flex;
+      flex-wrap: wrap;
       gap: var(--space-sm);
       margin-top: var(--space-sm);
     }
-    .check-card {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      border: var(--card-border);
-      border-radius: var(--rounded);
-      background: var(--surface-container-low);
-      cursor: pointer;
+    .case-jump-btn {
       min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-secondary);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
       transition: background-color var(--dur-micro) var(--ease-out);
     }
-    .check-card:hover { background: var(--surface-container); }
-    .check-card input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 3px;
-      accent-color: var(--secondary);
-      flex-shrink: 0;
+    .case-jump-btn:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
     }
-    .check-title {
+
+    /* Section 03: Simulator */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+    }
+    .preset-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-right: var(--space-xs);
+    }
+
+    .slider-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .slider-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .control-label {
+      display: block;
       font-weight: 700;
       font-size: 0.9rem;
-      display: block;
       color: var(--on-surface);
+      margin-bottom: var(--space-xs);
     }
-    .check-desc {
-      font-size: 0.8rem;
-      color: var(--on-surface-variant);
+    .control-hint {
       display: block;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
     }
-    .slider-row {
+    .slider-pair {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 86px;
+      grid-template-columns: minmax(0, 1fr) 82px;
       gap: var(--space-sm);
       align-items: center;
     }
@@ -620,133 +778,408 @@
       min-height: 44px;
       cursor: pointer;
     }
-
-    /* Simulator Result Gauge Panel */
-    .sim-result-panel {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-top: 3px solid var(--secondary);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-    }
-    .score-compare {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-      margin: var(--space-md) 0;
-      padding: var(--space-md);
-      background: var(--surface-container);
+    .num-input, .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-secondary);
       border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
     }
-    .score-big {
-      font-family: var(--font-headline);
-      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.05;
+    .num-input {
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-align: center;
       font-variant-numeric: tabular-nums;
     }
-    .delta-banner {
+    .select-input {
+      padding-right: var(--space-lg);
+    }
+
+    .toggle-group-title {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toggle-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .toggle-card:hover {
+      background-color: var(--surface-hover);
+    }
+    .toggle-card.is-on {
+      background-color: var(--tint-warning-bg);
+      box-shadow: 0 0 0 2px var(--data-2);
+    }
+    .toggle-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      background: var(--positive-bg);
-      color: var(--positive);
-      font-weight: 700;
-      margin-bottom: var(--space-md);
+      gap: var(--space-xs);
     }
-    .delta-banner.neutral {
-      background: var(--surface-container);
+    .toggle-card-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .toggle-card-pts {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .toggle-card.is-on .toggle-card-pts {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .toggle-card-desc {
+      font-size: 0.78rem;
+      line-height: 1.45;
       color: var(--on-surface-variant);
     }
 
-    /* Saved scenarios list */
-    .saved-list {
+    /* Diagnostic output panel */
+    .diag-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
       display: flex;
       flex-direction: column;
-      gap: var(--space-sm);
-      margin-top: var(--space-md);
+      gap: var(--space-md);
     }
-    .saved-item {
+    .diag-score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .diag-score-num {
+      font-family: var(--font-headline);
+      font-size: clamp(2.4rem, 2rem + 1.5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .diag-score-denom {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+    }
+    .gauge-track {
+      position: relative;
+      height: 14px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .gauge-fill {
+      height: 100%;
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .gauge-fill.tier-low { background-color: var(--data-3); }
+    .gauge-fill.tier-mid { background-color: var(--data-2); }
+    .gauge-fill.tier-high { background-color: var(--data-4); }
+
+    .gauge-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .prob-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .prob-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .prob-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .prob-track {
+      height: 8px;
+      background-color: var(--surface-container-low);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .active-chips-wrap {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .diag-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container);
-      border-radius: var(--rounded);
-      border-left: 4px solid var(--primary-container);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .inline-status {
+      font-size: 0.85rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.2em;
     }
 
-    /* Data Table (Progressive disclosure) */
-    .table-wrap {
-      overflow-x: auto;
+    /* Saved guest test log */
+    .log-panel {
+      margin-top: var(--space-lg);
+      background-color: var(--surface-container-low);
       border: var(--card-border);
       border-radius: var(--rounded-lg);
-      background: var(--surface-container-low);
-      margin-top: var(--space-md);
+      padding: var(--space-lg);
     }
-    table.cpted-table {
+    .log-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .log-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .log-item {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .log-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .log-empty {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Section 04: 200-case Explorer */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .table-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table.cases-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.875rem;
     }
-    table.cpted-table th {
+    .cases-table thead th {
+      background-color: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-sm);
       text-align: left;
       font-family: var(--font-label);
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.7rem 0.75rem;
-      background: var(--surface-container);
-      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
       white-space: nowrap;
     }
-    table.cpted-table td {
-      padding: 0.6rem 0.75rem;
+    .cases-table tbody tr {
       border-bottom: 1px solid var(--outline-variant);
-      font-variant-numeric: tabular-nums;
-      vertical-align: middle;
-    }
-    table.cpted-table tr:hover td {
-      background: var(--background);
-    }
-    details.methodology {
-      background: var(--surface-container);
-      border-top: var(--section-rule);
-      padding: var(--space-md) var(--space-lg);
-      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
-    }
-    details.methodology summary {
-      font-weight: 700;
       cursor: pointer;
-      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .cases-table tbody tr:hover {
+      background-color: var(--surface-hover);
+    }
+    .cases-table tbody tr.is-selected {
+      background-color: var(--tint-slate-bg);
+    }
+    .cases-table td {
+      padding: var(--space-sm) var(--space-sm);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .cases-table td.num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .pagination-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.85rem;
+    }
+    .page-btns {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
-    .status-msg {
-      font-size: 0.875rem;
-      color: var(--secondary);
-      font-weight: 600;
-      min-height: 1.4em;
-      margin-top: var(--space-xs);
+    .detail-features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .detail-feat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .detail-feat-item.is-hit {
+      background-color: var(--tint-warning-bg);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .feature-row-btn {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .detail-features-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
     }
 
     @media (max-width: 900px) {
-      .hero-layout, .explorer-split, .factors-split, .sim-grid {
-        grid-template-columns: 1fr;
+      .split-layout,
+      .split-layout-equal,
+      .split-layout-explorer,
+      .site-footer {
+        grid-template-columns: minmax(0, 1fr);
       }
-      #campus-map { height: 360px; min-height: 360px; }
     }
+
     @media (max-width: 640px) {
-      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
-      .kpi-grid, .score-compare { grid-template-columns: 1fr; }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card, .diag-panel, .log-panel {
+        padding: var(--space-md);
+      }
+      .stat-pair-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -757,1415 +1190,1731 @@
   </style>
 </head>
 <body>
-  <main class="page-grid">
+  <div class="page-grid">
 
-    <!-- HERO SECTION -->
+    <!-- OPENING BRIEFING HEADER -->
     <header>
       <div class="dossier-bar">
-        <div class="dossier-left">
-          <span class="dossier-pill">2027 銘傳大學 70 周年校慶｜一院一特色校友參訪</span>
-          <span class="dossier-meta">桃園龜山校區・CPTED × AI 治理實證簡報</span>
-        </div>
-        <span class="dossier-meta">樣本數 N = 300 筆實地觀測</span>
+        <span class="dossier-pill">BRIEFING · 展示簡報</span>
+        <span class="dossier-meta">N = 200 模擬觀測樣本 · 10 項行為特徵 · 2027 銘傳大學 70 周年校慶「一院一特色」參訪專區</span>
       </div>
 
-      <div class="hero-layout">
-        <div>
-          <h1 class="hero-title">
-            <span class="hero-dept">銘傳大學公共事務與行政管理學系</span><br>
-            以 AI 空間治理與 CPTED 守護龜山校區夜歸安全
-          </h1>
-          <p class="standfirst">
-            結合「透過環境設計預防犯罪（CPTED）」理論與機器學習風險建模，將龜山校區周邊 5 大熱點、300 筆現場觀測轉化為可精準落地的校園安全政策。
-          </p>
-          <p class="prose">
-            歡迎各位系友重返龜山校區！面對山坡地形、校外租屋密集區與德明路通勤車流交織的環境挑戰，公共事務與行政管理學系師生將公共安全治理與數據科學結合，建立校園周邊風險儀表板與改造試算模型，讓每一分治理預算都精準投入最關鍵的死角。
-          </p>
+      <span class="dept-kicker">銘傳大學 公共事務與行政管理學系｜智慧治安與 AI 數據決策展示原型</span>
+      <h1 class="title">公共事務與行政管理學系：ATM 詐騙車手 AI 行為辨識展示</h1>
+      <p class="standfirst">從 10 項可觀測 ATM 現場行為，看懂 AI 如何不靠人臉辨識、以 99.5% 準確率即時區分詐騙車手與一般領款民眾</p>
 
-          <div class="hero-actions">
-            <a href="#sec-explorer" class="btn btn-primary">
-              <i data-lucide="map-pin" width="18" height="18" aria-hidden="true"></i>
-              探索五大熱點風險地圖
-            </a>
-            <a href="#sec-simulator" class="btn btn-gold">
-              <i data-lucide="sliders-horizontal" width="18" height="18" aria-hidden="true"></i>
-              開啟 CPTED 改造試算器
-            </a>
+      <p class="lead-prose">
+        面對高機動性的超商提款車手，傳統治安防線常受限於個資隱私規範與龐大人力調度。本展示由<strong>公共事務與行政管理學系</strong>結合公共治理倫理與機器學習實務建置：系統<strong>不採用生物特徵人臉辨識、不讀取個人金融帳號</strong>，僅根據提款動線、機台佔用秒數、持卡張數與現場通訊聯絡等 10 項「可觀測行為」，即時計算風險分數與預警機率。
+      </p>
+      <p class="lead-prose">
+        全頁基於 200 筆超商 ATM 模擬觀測數據（含 70 筆模擬車手與 130 筆一般民眾），為 2027 銘傳大學 70 周年校慶參訪貴賓、校友與師生呈現特徵工程、雙模型辨識結果、透明決策樹執法規則，以及可親手調校測試的即時 AI 風險模擬器。
+      </p>
+
+      <nav class="jump-nav" aria-label="展區快速導覽">
+        <a class="jump-link" href="#sec-features"><span class="index-num">01</span> 行為特徵對比</a>
+        <a class="jump-link" href="#sec-models"><span class="index-num">02</span> 模型與決策樹規則</a>
+        <a class="jump-link" href="#sec-simulator"><span class="index-num">03</span> AI 風險偵測模擬器</a>
+        <a class="jump-link" href="#sec-explorer"><span class="index-num">04</span> 200 筆真實案例庫</a>
+      </nav>
+
+      <!-- 4 KPI Cards -->
+      <section class="kpi-grid" aria-label="核心展示指標">
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">模擬觀測樣本總數</span>
+            <span class="index-num">01</span>
           </div>
+          <p class="kpi-value">200 筆</p>
+          <p class="kpi-sub">70 筆詐騙車手 (35%) · 130 筆一般民眾 (65%)</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">隨機森林 &amp; 羅吉斯迴歸</span>
+            <span class="index-num">02</span>
+          </div>
+          <p class="kpi-value accent-slate">99.5%</p>
+          <p class="kpi-sub">200 筆樣本精準辨識 199 筆（僅 1 筆邊界觀察案例）</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">車手 vs. 民眾平均操作</span>
+            <span class="index-num">03</span>
+          </div>
+          <p class="kpi-value" id="kpi-avg-time">220s vs. 59s</p>
+          <p class="kpi-sub" id="kpi-avg-cards">車手平均操作卡片 4.4 張 · 一般民眾平均 1.4 張</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">高風險警報 (≥ 70 分) 精準度</span>
+            <span class="index-num">04</span>
+          </div>
+          <p class="kpi-value accent-pine" id="kpi-high-precision">100%</p>
+          <p class="kpi-sub" id="kpi-high-sub">48 筆高風險警報案例中 48 筆為真實車手，零誤報</p>
+        </article>
+      </section>
+    </header>
 
-          <nav class="toc-nav" aria-label="章節導覽">
-            <a class="toc-link" href="#sec-dept">01 系所特色與治理實踐</a>
-            <a class="toc-link" href="#sec-explorer">02 五大點位時空風險探勘</a>
-            <a class="toc-link" href="#sec-factors">03 ML 關鍵致災因子解析</a>
-            <a class="toc-link" href="#sec-simulator">04 情境模擬與改造策略試算</a>
-          </nav>
+    <!-- SECTION 01: BEHAVIORAL SIGNALS -->
+    <section id="sec-features" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SECTION 01 · 特徵工程</span>
+        <span class="dossier-meta">BEHAVIORAL SIGNALS · 10 項可觀測行為指標對比</span>
+      </div>
+      <h2 class="section-heading">單一動作不足為奇，真正洩露車手身分的是「複合行為群聚」</h2>
+      <p class="section-deck">
+        戴安全帽口罩或幫家人一次領兩張卡，一般民眾也常發生；但當「頻繁查看手機」同時伴隨「異常聯絡與把風」或「長時間佔用機台」，風險便呈倍數躍升。點選下方任一指標，檢視其在 200 筆模擬資料中的區辨力。
+      </p>
+
+      <div class="split-layout">
+        <!-- Left: 10-feature interactive comparison chart -->
+        <div class="figure-card card-wrapper">
+          <h3 class="card-heading">10 項行為特徵在「車手」與「一般民眾」的發生率對比</h3>
+          <p class="kpi-sub" style="margin-bottom: var(--space-md);">資料實算自 atm_mule_simulation_200.csv（點選任一特徵列檢視詳細區辨力）</p>
+          <div class="feature-legend">
+            <span class="legend-item"><span class="legend-swatch mule"></span> 詐騙車手 (n = 70)</span>
+            <span class="legend-item"><span class="legend-swatch citizen"></span> 一般民眾 (n = 130)</span>
+          </div>
+          <div id="feature-bars-container" class="feature-rows" role="listbox" aria-label="10 項行為特徵比較"></div>
         </div>
 
-        <aside aria-label="龜山校區 300 筆觀測核心指標">
-          <div class="kpi-grid">
-            <div class="figure-card">
-              <span class="kpi-label">01｜實地環境觀測總數</span>
-              <div class="kpi-value" id="kpi-total">300</div>
-              <div class="kpi-note">涵蓋 Z01–Z05 五大校園周邊生活圈</div>
+        <!-- Right: Feature Inspector + Continuous Scatter -->
+        <div class="inspector-stack">
+          <article class="figure-card" aria-live="polite">
+            <div class="kpi-head">
+              <span class="tag-chip slate">指標區辨解析</span>
+              <span class="tag-chip" id="insp-feat-weight">風險權重 +10 分</span>
             </div>
-            <div class="figure-card">
-              <span class="kpi-label">02｜全區平均環境風險</span>
-              <div class="kpi-value kpi-teal" id="kpi-mean-score">--</div>
-              <div class="kpi-note">0–100 量尺（高於 65.0 列優先改造）</div>
+            <h3 class="card-heading" id="insp-feat-title" style="margin-top: var(--space-sm);">頻繁查看手機</h3>
+            <p id="insp-feat-desc" style="margin: var(--space-xs) 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+              操作途中多次低頭看通訊軟體指示、輸入轉帳金額或回報明細。
+            </p>
+            <div class="stat-pair-grid">
+              <div class="mini-stat">
+                <span class="mini-stat-label">車手組出現比例</span>
+                <span class="mini-stat-val" id="insp-feat-mule-pct">87.1%</span>
+                <span class="mini-stat-sub" id="insp-feat-mule-cnt">(61 / 70 筆)</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">民眾組出現比例</span>
+                <span class="mini-stat-val" id="insp-feat-cit-pct">12.3%</span>
+                <span class="mini-stat-sub" id="insp-feat-cit-cnt">(16 / 130 筆)</span>
+              </div>
             </div>
-            <div class="figure-card">
-              <span class="kpi-label">03｜高風險優先改造點位</span>
-              <div class="kpi-value kpi-accent" id="kpi-high-count">--</div>
-              <div class="kpi-note" id="kpi-high-share">佔比計算中…</div>
+            <p id="insp-feat-lift-note" style="margin: 0; font-weight: 600; color: var(--secondary); font-size: 0.9375rem;">
+              車手出現此特徵的機率為一般民眾的 7.1 倍。
+            </p>
+          </article>
+
+          <article class="figure-card">
+            <div class="kpi-head" style="margin-bottom: var(--space-xs);">
+              <h3 class="card-heading" style="margin: 0;">操作時間 × 卡片張數分布 (N=200)</h3>
+              <span class="tag-chip neutral">點選圓點可檢視個案</span>
             </div>
-            <div class="figure-card">
-              <span class="kpi-label">04｜深夜時段風險躍升</span>
-              <div class="kpi-value kpi-amber" id="kpi-night-lift">--</div>
-              <div class="kpi-note">相較日間時段（07:00–17:00）平均增幅</div>
+            <p class="kpi-sub" style="margin-bottom: var(--space-sm);">
+              關鍵門檻：操作時間 ≥ 150 秒（車手平均 220s）、操作卡片 ≥ 2 張（車手平均 4.4 張）
+            </p>
+            <div class="scatter-wrap">
+              <svg id="scatter-svg" class="scatter-svg" viewBox="0 0 460 250" role="img" aria-label="200 筆模擬樣本操作時間與卡片張數散佈圖"></svg>
+            </div>
+            <div class="scatter-caption">
+              <span>X 軸：操作時間（秒）｜虛線 = 150 秒門檻</span>
+              <span>Y 軸：卡片張數（1–8 張）｜虛線 = 2 張門檻</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: MODELS & DECISION TREE -->
+    <section id="sec-models" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SECTION 02 · 模型與治理規則</span>
+        <span class="dossier-meta">99.5% ACCURACY · RANDOM FOREST · LOGISTIC REGRESSION · DECISION TREE</span>
+      </div>
+      <h2 class="section-heading">隨機森林與羅吉斯迴歸皆達 99.5% 準確率，並可轉譯為透明決策樹</h2>
+      <p class="section-deck">
+        在警政與金融防詐實務中，公共行政要求「可課責、可解釋」的決策邏輯。AI 不能只是黑盒子：隨機森林捕捉非線性行為交互作用，羅吉斯迴歸提供連續風險機率，而決策樹則讓第一線行員與員警一眼看懂判別依據。
+      </p>
+
+      <div class="split-layout-equal" style="margin-bottom: var(--space-lg);">
+        <!-- Model A -->
+        <article class="figure-card">
+          <div class="kpi-head">
+            <span class="tag-chip slate">MODEL A · 隨機森林</span>
+            <span class="tag-chip positive">準確率 99.5%</span>
+          </div>
+          <h3 class="card-heading" style="margin-top: var(--space-sm);">隨機森林 (Random Forest) 混淆矩陣</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: var(--space-xs) 0;">
+            透過多棵決策樹整合投票，擅長捕捉「頻繁看手機 × 長時間佔用 × 遮掩背對」等複合條件，避免因單一偶發動作誤殺一般民眾。
+          </p>
+          <table class="matrix-table" aria-label="隨機森林混淆矩陣">
+            <thead>
+              <tr>
+                <th>實際 \ 預測</th>
+                <th>預測：車手</th>
+                <th>預測：一般民眾</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>實際：車手 (70)</th>
+                <td class="matrix-cell-tp">70 真陽性 (TP)</td>
+                <td class="matrix-cell-fn">0 偽陰性 (漏報)</td>
+              </tr>
+              <tr>
+                <th>實際：民眾 (130)</th>
+                <td class="matrix-cell-fp">1 偽陽性 (邊界)</td>
+                <td class="matrix-cell-tp">129 真陰性 (TN)</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Model B -->
+        <article class="figure-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <div class="kpi-head">
+              <span class="tag-chip slate">MODEL B · 羅吉斯迴歸</span>
+              <span class="tag-chip positive">準確率 99.5%</span>
+            </div>
+            <h3 class="card-heading" style="margin-top: var(--space-sm);">羅吉斯迴歸 (Logistic Regression) 機率校準</h3>
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: var(--space-xs) 0;">
+              將 10 項現場行為特徵與操作時間、卡片張數換算為連續風險機率 (0%–100%)。本頁面已於前端即時以 200 筆資料校準羅吉斯迴歸參數，您可在下方模擬器直接體驗機率變化。
+            </p>
+          </div>
+          <div class="aside-box">
+            <p class="aside-title">
+              <i data-lucide="alert-circle" width="16" height="16" aria-hidden="true"></i>
+              為什麼剛好是 99.5% (199 / 200)？
+            </p>
+            <p style="margin: 0 0 var(--space-sm); font-size: 0.9rem;">
+              資料集中 <strong>OBS-079 陳廷軒</strong> 是一般民眾，卻同時出現戴口罩遮掩、進店不買東西、未清點塞包與操作 8 張家人提款卡（總分 40 分），成為唯一跨入「中風險(關注)」門檻的教學示範邊界個案。
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCaseToSimulator(79)">
+              立即載入 OBS-079 陳廷軒至模擬器測試
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Decision Tree Rules -->
+      <div class="split-layout">
+        <div class="figure-card">
+          <h3 class="card-heading">互動式決策樹判別路徑 (Decision Tree Rules)</h3>
+          <p class="kpi-sub" style="margin-bottom: var(--space-md);">點選下方任一條判別分支，即時計算 200 筆模擬樣本中符合該規則的人數與純度</p>
+          <div id="tree-rules-list" class="rule-list" role="listbox" aria-label="決策樹判別規則"></div>
+        </div>
+
+        <aside class="figure-card" aria-live="polite">
+          <div class="kpi-head">
+            <span class="tag-chip slate">RULE INSPECTOR</span>
+            <span class="tag-chip danger" id="rule-verdict-badge">判定：高機率車手</span>
+          </div>
+          <h3 class="card-heading" id="rule-insp-title" style="margin-top: var(--space-sm);">分支 01｜頻繁看手機 ＋ 遮掩/背對/長時間佔用</h3>
+          <p id="rule-insp-desc" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: var(--space-xs) 0;">
+            這是最核心的車手行為組合：一面依照手機指令操作，一面以遮掩姿態或超長操作時間領款。系統藉此捕捉大多數典型與中風險車手。
+          </p>
+          <div class="stat-pair-grid">
+            <div class="mini-stat">
+              <span class="mini-stat-label">命中樣本數</span>
+              <span class="mini-stat-val" id="rule-insp-hits">61 筆</span>
+              <span class="mini-stat-sub" id="rule-insp-split">(61 車手 / 0 民眾)</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">分支判定純度</span>
+              <span class="mini-stat-val" id="rule-insp-purity">100%</span>
+              <span class="mini-stat-sub" id="rule-insp-note">零誤報核心規則</span>
             </div>
           </div>
-          <div class="aside-box" style="margin-top: var(--space-md);">
-            <strong style="display:block; margin-bottom:4px;">為什麼選在 70 周年校慶展示此專案？</strong>
-            <span style="font-size:0.875rem; color:var(--on-surface-variant);">
-              公共事務不只是紙上條文，更是跨領域的空間治理與決策科學。本系培育學生運用空間座標、自然監視評估與機器學習模型，回應師生最真實的夜歸與交通安全需求。
-            </span>
+          <div>
+            <span class="kpi-label">代表性實測個案（點選直接跳轉模擬）</span>
+            <div id="rule-sample-chips" class="sample-chips-row"></div>
           </div>
         </aside>
       </div>
-    </header>
+    </section>
 
-    <!-- SECTION 1: DEPARTMENT FEATURE -->
-    <section id="sec-dept" aria-labelledby="h-dept">
+    <!-- SECTION 03: INTERACTIVE AI RISK SIMULATOR -->
+    <section id="sec-simulator" class="reveal-section">
       <div class="dossier-bar">
-        <div class="dossier-left">
-          <span class="dossier-pill">01｜系所特色</span>
-          <span class="dossier-meta">銘傳大學公共事務與行政管理學系・一院一特色</span>
-        </div>
-        <span class="dossier-meta">CPTED 理論 × 機器學習決策</span>
+        <span class="dossier-pill">INTERACTIVE TOOL · 互動體驗站</span>
+        <span class="dossier-meta">ATM 車手 AI 風險偵測模擬器 · 支援雙模型即時運算</span>
+      </div>
+      <h2 class="section-heading">親身操作「ATM 車手 AI 風險偵測模擬器」</h2>
+      <p class="section-deck">
+        歡迎參訪貴賓、校友與同學動手調整機台操作秒數、卡片張數與 10 項現場行為開關，觀察 AI 行為總分、羅吉斯迴歸預測機率與決策樹判別路徑如何即時變化。
+      </p>
+
+      <!-- Preset scenarios -->
+      <div class="preset-bar">
+        <span class="preset-label">快速情境體驗：</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('normal')">一般上班族領錢</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadCaseToSimulator(79, false)">幫家人代領多張卡 (OBS-079)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadCaseToSimulator(57, false)">低調型中風險車手 (OBS-057)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadCaseToSimulator(6, false)">典型深夜車手警報 (OBS-006)</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="loadRandomCase()">
+          <i data-lucide="shuffle" width="15" height="15" aria-hidden="true"></i>
+          隨機載入 200 筆真實案例
+        </button>
       </div>
 
-      <h2 id="h-dept" class="section-title">銘傳大學公共事務與行政管理學系：從政策分析走向 AI 智慧治理</h2>
-      <p class="standfirst">面對複雜的城市與校園周邊環境，公共管理人才必須同時具備「法政制度理解」與「資料科學判讀」雙重能力。</p>
+      <div class="split-layout">
+        <!-- Left Controls -->
+        <div>
+          <div class="slider-controls-grid">
+            <div class="slider-card">
+              <label class="control-label" for="input-seconds-num">操作時間 (秒)</label>
+              <span class="control-hint">≥ 150 秒自動觸發「長時間佔用機台 (+12)」</span>
+              <div class="slider-pair">
+                <input type="range" id="slider-seconds" min="15" max="450" step="1" value="48" aria-label="操作時間滑桿" oninput="syncSecondsFromSlider(this.value)">
+                <input type="number" id="input-seconds-num" class="num-input" min="15" max="450" value="48" oninput="syncSecondsFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="slider-card">
+              <label class="control-label" for="input-cards-num">操作卡片張數 (張)</label>
+              <span class="control-hint">≥ 2 張自動觸發「持有多張提款卡 (+15)」</span>
+              <div class="slider-pair">
+                <input type="range" id="slider-cards" min="1" max="8" step="1" value="1" aria-label="操作卡片張數滑桿" oninput="syncCardsFromSlider(this.value)">
+                <input type="number" id="input-cards-num" class="num-input" min="1" max="8" value="1" oninput="syncCardsFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
 
-      <div class="dept-grid">
-        <article class="figure-card">
-          <span class="index-num">01 / CPTED 空間治理實務</span>
-          <h3 class="card-title">把犯罪預防寫進街道與坡道設計</h3>
-          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
-            透過「自然監視、動線控制、領域強化、環境維護」四大原則，系統性盤點龜山校區坡道死角、植栽遮蔽與租屋巷弄照明缺口，建立標準化田野量表。
-          </p>
-        </article>
-        <article class="figure-card">
-          <span class="index-num">02 / 機器學習風險歸因</span>
-          <h3 class="card-title">識別推升風險的複合環境因子</h3>
-          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
-            針對 300 筆空間座標與 10 項環境指標建立風險回歸與因子權重模型，量化「山坡死角 × 夜間低照度 × 人車交織」的交互放大效應。
-          </p>
-        </article>
-        <article class="figure-card">
-          <span class="index-num">03 / 循證預算與行政決策</span>
-          <h3 class="card-title">精準對接校方與地方政府資源</h3>
-          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
-            將模型產出轉譯為 4 類可執行的工程策略（智慧照明、動線分隔、盲區補齊、例行巡檢），協助校安中心與龜山區公所排定優先改善順序。
-          </p>
-        </article>
+          <h3 class="toggle-group-title">A. 身分遮掩與機台操作行為（點擊切換 0 / 1）</h3>
+          <div id="toggle-group-a" class="toggle-grid"></div>
+
+          <h3 class="toggle-group-title">B. 現場動態、聯絡把風與環境時段（點擊切換 0 / 1）</h3>
+          <div id="toggle-group-b" class="toggle-grid"></div>
+        </div>
+
+        <!-- Right Live Diagnostic Result -->
+        <aside class="diag-panel" aria-live="polite">
+          <div class="kpi-head">
+            <span class="tag-chip slate">AI 即時風險診斷結果</span>
+            <span class="tag-chip neutral" id="sim-context-badge">自訂模擬情境</span>
+          </div>
+
+          <div>
+            <span class="kpi-label">AI 行為風險總分</span>
+            <div class="diag-score-row" style="margin-top: var(--space-xs);">
+              <div>
+                <span class="diag-score-num" id="sim-total-score">5</span>
+                <span class="diag-score-denom"> / 100</span>
+              </div>
+              <span class="tag-chip positive" id="sim-risk-badge">低風險(正常)</span>
+            </div>
+            <div class="gauge-track" style="margin-top: var(--space-sm);">
+              <div id="sim-gauge-fill" class="gauge-fill tier-low" style="width: 5%;"></div>
+            </div>
+            <div class="gauge-ticks">
+              <span>0 · 正常民眾</span>
+              <span>40 · 中風險關注</span>
+              <span>70 · 高風險警報</span>
+              <span>100</span>
+            </div>
+          </div>
+
+          <div class="prob-box">
+            <div class="prob-row">
+              <span class="kpi-label">羅吉斯迴歸預測為「車手」機率</span>
+              <span class="prob-val" id="sim-lr-prob">3.1%</span>
+            </div>
+            <div class="prob-track">
+              <div id="sim-lr-fill" class="prob-fill" style="width: 3.1%;"></div>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+            <span class="kpi-label">決策樹判別結果</span>
+            <p id="sim-tree-verdict" style="font-weight: 700; margin: var(--space-xs) 0 2px; color: var(--positive);">
+              判定為一般民眾
+            </p>
+            <p id="sim-tree-reason" style="font-size: 0.85rem; color: var(--on-surface-variant); margin: 0;">
+              僅含偶發單一行為，未達車手行為群聚門檻。
+            </p>
+          </div>
+
+          <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+            <span class="kpi-label" style="display: block; margin-bottom: var(--space-xs);">已觸發風險特徵拆解</span>
+            <div id="sim-triggered-chips" class="active-chips-wrap"></div>
+          </div>
+
+          <div class="diag-actions">
+            <button type="button" class="btn btn-primary" onclick="saveCurrentSimulation()">
+              <i data-lucide="bookmark-plus" width="16" height="16" aria-hidden="true"></i>
+              儲存本次模擬至展示紀錄
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="applyPreset('normal')">重設為正常領款</button>
+          </div>
+          <div id="sim-status-msg" class="inline-status" aria-live="polite"></div>
+        </aside>
+      </div>
+
+      <!-- Saved Test Log (notebookAppApi State Persistence) -->
+      <div class="log-panel">
+        <div class="log-head">
+          <div>
+            <h3 class="card-heading" style="margin: 0;">來賓測試紀錄（自動保存）</h3>
+            <p class="kpi-sub" style="margin: 2px 0 0;">於此留存不同假設情境的模擬分數，方便參訪對照比較。</p>
+          </div>
+          <button type="button" id="btn-clear-logs" class="btn btn-secondary btn-sm" onclick="clearSavedLogs(this)" style="display: none;">
+            清除紀錄
+          </button>
+        </div>
+        <div id="saved-logs-container"></div>
       </div>
     </section>
 
-    <!-- SECTION 2: 5 ZONES & TIME/WEATHER EXPLORER -->
-    <section id="sec-explorer" aria-labelledby="h-explorer">
+    <!-- SECTION 04: 200-CASE EXPLORER -->
+    <section id="sec-explorer" class="reveal-section">
       <div class="dossier-bar">
-        <div class="dossier-left">
-          <span class="dossier-pill">02｜空間與時段探索</span>
-          <span class="dossier-meta">龜山校區周邊五大熱點 × 時段 × 天候動態篩選</span>
-        </div>
-        <span class="dossier-meta" id="explorer-count-badge">目前顯示：300 / 300 筆</span>
+        <span class="dossier-pill">SECTION 04 · 200 筆模擬案例庫</span>
+        <span class="dossier-meta">ATM_MULE_SIMULATION_200.CSV · 全樣本可檢索與點選代入</span>
       </div>
+      <h2 class="section-heading">真實模擬案例探索：檢視全數 200 筆觀測數據</h2>
+      <p class="section-deck">
+        點選下方任一筆觀測記錄（OBS-001 至 OBS-200），即可在右側檢視其完整 12 項行為數據，並一鍵帶入上方 AI 模擬器進行壓力測試或教學示範。
+      </p>
 
-      <h2 id="h-explorer" class="section-title">學生宿舍區與山坡步道交界風險最高，深夜與雨霧時段倍增</h2>
-      <p class="standfirst">點選下方五大生活圈卡片，或切換觀察時段與天候條件，檢視龜山校區周邊實地座標分布與即時風險統計。</p>
-
-      <!-- 5 Zone Cards -->
-      <div class="zone-cards" id="zone-cards-container" role="group" aria-label="五大點位快速切換"></div>
-
-      <!-- Filter Controls -->
-      <div class="controls-bar">
+      <div class="filter-toolbar">
         <div class="field-group">
-          <label class="field-label" for="filter-zone">熱點點位篩選</label>
-          <select class="field-select" id="filter-zone" onchange="applyExplorerFilters()">
-            <option value="ALL">全部五大點位 (Z01–Z05)</option>
-            <option value="Z03">Z03｜學生宿舍與校外租屋密集區</option>
-            <option value="Z02">Z02｜山坡步道與後側坡道交界</option>
-            <option value="Z05">Z05｜大同路通勤幹道與接駁動線</option>
-            <option value="Z01">Z01｜校門與德明路聯外路口</option>
-            <option value="Z04">Z04｜學區鄰近公園與開放廣場</option>
+          <label for="filter-search">搜尋編號或模擬姓名</label>
+          <input type="text" id="filter-search" class="text-input" placeholder="例如 OBS-079 或 陳廷軒" oninput="applyExplorerFilters()">
+        </div>
+        <div class="field-group">
+          <label for="filter-risk">風險等級判定</label>
+          <select id="filter-risk" class="select-input" onchange="applyExplorerFilters()">
+            <option value="all">全部風險等級</option>
+            <option value="high">高風險(警報) (≥70)</option>
+            <option value="mid">中風險(關注) (40–69)</option>
+            <option value="low">低風險(正常) (&lt;40)</option>
           </select>
         </div>
         <div class="field-group">
-          <label class="field-label" for="filter-time">觀察時段</label>
-          <select class="field-select" id="filter-time" onchange="applyExplorerFilters()">
-            <option value="ALL">全時段</option>
-            <option value="日間(07:00-17:00)">日間 (07:00–17:00)</option>
-            <option value="傍晚尖峰(17:00-20:00)">傍晚尖峰 (17:00–20:00)</option>
-            <option value="深夜時段(20:00-02:00)">深夜時段 (20:00–02:00)</option>
+          <label for="filter-label">實際身分標籤</label>
+          <select id="filter-label" class="select-input" onchange="applyExplorerFilters()">
+            <option value="all">全部樣本 (200)</option>
+            <option value="1">詐騙車手 (70)</option>
+            <option value="0">一般民眾 (130)</option>
           </select>
         </div>
         <div class="field-group">
-          <label class="field-label" for="filter-weather">天候與照度條件</label>
-          <select class="field-select" id="filter-weather" onchange="applyExplorerFilters()">
-            <option value="ALL">全天候條件</option>
-            <option value="晴朗/多雲">晴朗/多雲</option>
-            <option value="雨霧/濕滑">雨霧/濕滑</option>
-            <option value="夜間低照度">夜間低照度</option>
+          <label for="filter-special">特色案例篩選</label>
+          <select id="filter-special" class="select-input" onchange="applyExplorerFilters()">
+            <option value="none">不限特徵條件</option>
+            <option value="boundary">邊界與爭議觀察個案</option>
+            <option value="citizen_multicard">民眾但持多張提款卡</option>
+            <option value="citizen_longtime">民眾但長時間佔用機台</option>
+            <option value="has_lookout">具「異常聯絡與把風」</option>
           </select>
         </div>
         <div class="field-group">
-          <button type="button" class="btn btn-secondary" onclick="resetExplorerFilters()">
-            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
-            重設篩選條件
+          <label for="btn-export-csv">資料匯出</label>
+          <button type="button" id="btn-export-csv" class="btn btn-secondary" onclick="exportFilteredCsv()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            匯出 CSV
           </button>
         </div>
       </div>
 
-      <!-- Map + Time/Weather Chart Split -->
-      <div class="explorer-split">
-        <div class="figure-card">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-sm);">
-            <h3 class="card-title" style="margin:0;">龜山校區周邊 300 筆經緯度空間示意圖</h3>
-            <span class="dossier-meta">Lat 24.986–24.991 / Lon 121.339–121.344</span>
+      <div class="split-layout-explorer">
+        <!-- Left Table -->
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="cases-table" aria-label="200 筆模擬案例資料表">
+              <thead>
+                <tr>
+                  <th>編號</th>
+                  <th>模擬姓名</th>
+                  <th>張數</th>
+                  <th>秒數</th>
+                  <th>AI總分</th>
+                  <th>風險等級判定</th>
+                  <th>實際標籤</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-tbody"></tbody>
+            </table>
           </div>
-          <div id="campus-map" aria-label="龜山校區 CPTED 空間分布圖"></div>
-          <div class="map-caption">
-            <div class="legend-row">
-              <span class="legend-item"><span class="legend-dot" style="background:var(--data-4);"></span>高風險 (≥65)</span>
-              <span class="legend-item"><span class="legend-dot" style="background:var(--data-2);"></span>中風險 (40–64.9)</span>
-              <span class="legend-item"><span class="legend-dot" style="background:var(--data-3);"></span>低風險 (&lt;40)</span>
+          <div class="pagination-bar">
+            <span id="explorer-count-label">顯示第 1–15 筆，共 200 筆符合</span>
+            <div class="page-btns">
+              <button type="button" id="btn-prev-page" class="btn btn-secondary btn-sm" onclick="changeExplorerPage(-1)">上一頁</button>
+              <span id="explorer-page-info" class="index-num">1 / 14</span>
+              <button type="button" id="btn-next-page" class="btn btn-secondary btn-sm" onclick="changeExplorerPage(1)">下一頁</button>
             </div>
-            <span>採實地經緯度相對座標繪製・點擊圓點檢視觀測紀錄</span>
           </div>
         </div>
 
-        <div class="figure-card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <h3 class="card-title">時段與天候風險交叉對照</h3>
-            <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:0 0 var(--space-md);">
-              即時依據上方「點位篩選」重算不同時段與天候組合的平均 CPTED 環境風險分數。
-            </p>
-            <div class="chart-box">
-              <canvas id="timeWeatherChart" aria-label="時段與天候風險長條圖"></canvas>
-            </div>
+        <!-- Right Case Detail Inspector -->
+        <aside class="figure-card card-wrapper" aria-live="polite">
+          <div class="kpi-head">
+            <span class="index-num" id="detail-case-id">OBS-079</span>
+            <span class="tag-chip warning" id="detail-risk-tag">中風險(關注)</span>
           </div>
-          <div class="aside-box" style="margin-top:var(--space-md);" id="explorer-insight-box">
-            正在載入點位洞察…
-          </div>
-        </div>
-      </div>
-
-      <!-- Filtered Data Preview (Progressive Disclosure) -->
-      <details class="methodology" style="margin-top:var(--space-lg);">
-        <summary>
-          <span>檢視目前篩選條件下的觀測樣本明細（最多顯示前 15 筆高風險排序）</span>
-          <span class="chip-gold" id="table-count-pill">300 筆符合</span>
-        </summary>
-        <div class="table-wrap">
-          <table class="cpted-table">
-            <thead>
-              <tr>
-                <th>編號</th>
-                <th>點位區位</th>
-                <th>時段</th>
-                <th>天候</th>
-                <th>照度</th>
-                <th>交通衝突</th>
-                <th>風險分數</th>
-                <th>等級</th>
-                <th>建議 CPTED 策略</th>
-              </tr>
-            </thead>
-            <tbody id="sample-table-body"></tbody>
-          </table>
-        </div>
-      </details>
-    </section>
-
-    <!-- SECTION 3: KEY ENVIRONMENTAL FACTORS (ML INSIGHTS) -->
-    <section id="sec-factors" aria-labelledby="h-factors">
-      <div class="dossier-bar">
-        <div class="dossier-left">
-          <span class="dossier-pill">03｜ML 關鍵風險因子</span>
-          <span class="dossier-meta">300 筆資料統計歸因與因子效應分析</span>
-        </div>
-        <span class="dossier-meta">風險平均增幅 ΔScore 與關聯度</span>
-      </div>
-
-      <h2 id="h-factors" class="section-title">哪幾項環境缺陷最容易引爆高風險？「山坡死角」與「宿舍脆弱」居冠</h2>
-      <p class="standfirst">從 300 筆觀測進行變數風險歸因與隨機森林／多元線性特徵權重比對，點選右側任一環境因子，查看其對風險分數的實質推升幅度和空間熱區。</p>
-
-      <div class="factors-split">
-        <div class="figure-card">
-          <h3 class="card-title">環境缺失因子對 CPTED 風險分數之平均推升幅（Δ 分）</h3>
-          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:0 0 var(--space-md);">
-            比較「存在該項環境缺陷 (1)」與「無該項缺陷 (0)」的樣本平均風險差距，數值越大代表該缺陷對整體風險推升越劇烈。
+          <h3 class="card-heading" id="detail-case-name" style="margin-top: var(--space-xs);">陳廷軒</h3>
+          <p id="detail-actual-label" style="margin: 0 0 var(--space-sm); font-weight: 600; color: var(--secondary); font-size: 0.9375rem;">
+            實際標籤：一般民眾 (0)
           </p>
-          <div class="chart-box-tall">
-            <canvas id="factorsChart" aria-label="關鍵環境因子風險推升圖"></canvas>
-          </div>
-          <div class="aside-box" style="margin-top:var(--space-md);" id="factor-detail-box">
-            點選右側任一因子卡片，查看該因子在五大點位的發生率與治理建議。
-          </div>
-        </div>
 
-        <div class="factor-list" id="factor-list-container" role="group" aria-label="關鍵環境因子列表"></div>
+          <div class="stat-pair-grid">
+            <div class="mini-stat">
+              <span class="mini-stat-label">AI 風險總分</span>
+              <span class="mini-stat-val" id="detail-score">40 / 100</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">卡片數 / 操作時間</span>
+              <span class="mini-stat-val" id="detail-cards-sec" style="font-size: 1.15rem;">8 張 / 57 秒</span>
+            </div>
+          </div>
+
+          <span class="kpi-label">10 項行為特徵偵測明細</span>
+          <div id="detail-features-list" class="detail-features-grid"></div>
+
+          <button type="button" class="btn btn-primary" style="width: 100%; margin-top: var(--space-sm);" onclick="loadSelectedDetailToSim()">
+            <i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i>
+            帶入上方 AI 模擬器測試
+          </button>
+        </aside>
       </div>
     </section>
 
-    <!-- SECTION 4: INTERACTIVE CPTED SCENARIO SIMULATOR -->
-    <section id="sec-simulator" aria-labelledby="h-simulator">
-      <div class="dossier-bar">
-        <div class="dossier-left">
-          <span class="dossier-pill">04｜互動式情境模擬與改造試算</span>
-          <span class="dossier-meta">CPTED 政策介入成效推估器</span>
-        </div>
-        <span class="dossier-meta">即時運算・支援校友方案儲存與匯出</span>
-      </div>
-
-      <h2 id="h-simulator" class="section-title">如果我們今天著手改善校園周邊，風險能降低多少？</h2>
-      <p class="standfirst">選擇感興趣的校區點位與時段天候，模擬導入公共事務與行政管理學系建議的 CPTED 改造措施，即時試算環境風險分數與等級變化。</p>
-
-      <div class="sim-grid">
-        <!-- Left: Inputs -->
-        <div class="figure-card">
-          <h3 class="card-title">步驟一｜設定基準情境（點位 × 時段 × 天候）</h3>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:var(--space-md); margin-top:var(--space-sm);">
-            <div class="field-group">
-              <label class="field-label" for="sim-zone">目標點位</label>
-              <select class="field-select" id="sim-zone" onchange="updateSimulation()">
-                <option value="Z03">Z03｜學生宿舍與校外租屋密集區</option>
-                <option value="Z02">Z02｜山坡步道與後側坡道交界</option>
-                <option value="Z05">Z05｜大同路通勤幹道與接駁動線</option>
-                <option value="Z01">Z01｜校門與德明路聯外路口</option>
-                <option value="Z04">Z04｜學區鄰近公園與開放廣場</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="sim-time">情境時段</label>
-              <select class="field-select" id="sim-time" onchange="updateSimulation()">
-                <option value="深夜時段(20:00-02:00)">深夜時段 (20:00–02:00)</option>
-                <option value="傍晚尖峰(17:00-20:00)">傍晚尖峰 (17:00–20:00)</option>
-                <option value="日間(07:00-17:00)">日間 (07:00–17:00)</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="sim-weather">模擬天候</label>
-              <select class="field-select" id="sim-weather" onchange="updateSimulation()">
-                <option value="夜間低照度">夜間低照度</option>
-                <option value="雨霧/濕滑">雨霧/濕滑</option>
-                <option value="晴朗/多雲">晴朗/多雲</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="margin-top:var(--space-lg);">
-            <label class="field-label" for="sim-lux-slider">環境照度強化目標（目前基準照度將自動帶入，可微調 10–100）</label>
-            <div class="slider-row">
-              <input type="range" id="sim-lux-slider" min="10" max="100" value="75" oninput="syncLuxFromSlider(this.value)">
-              <input type="number" id="sim-lux-num" class="field-input" min="10" max="100" value="75" oninput="syncLuxFromNumber(this.value)" aria-label="目標環境照度數值">
-            </div>
-          </div>
-
-          <div style="margin-top:var(--space-lg);">
-            <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">步驟二｜勾選 CPTED 治理與工程改造策略</span>
-            <div class="toggle-list">
-              <label class="check-card">
-                <input type="checkbox" id="strat-lighting" onchange="updateSimulation()">
-                <span>
-                  <span class="check-title">智慧照明與坡道廣角鏡</span>
-                  <span class="check-desc">消弭山坡／坡道死角，並修剪遮蔽植栽</span>
-                </span>
-              </label>
-              <label class="check-card">
-                <input type="checkbox" id="strat-traffic" onchange="updateSimulation()">
-                <span>
-                  <span class="check-title">人車動線分隔與臨停淨空</span>
-                  <span class="check-desc">降低人車交織衝突並劃設紅線／減速標線</span>
-                </span>
-              </label>
-              <label class="check-card">
-                <input type="checkbox" id="strat-cctv" onchange="updateSimulation()">
-                <span>
-                  <span class="check-title">補齊監視盲區與緊急通報點</span>
-                  <span class="check-desc">增設 AI 監視器與一鍵求救對講樁</span>
-                </span>
-              </label>
-              <label class="check-card">
-                <input type="checkbox" id="strat-dorm" onchange="updateSimulation()">
-                <span>
-                  <span class="check-title">宿舍夜歸聯防與自然監視</span>
-                  <span class="check-desc">推動愛心商店亮燈、校警巡簽與租屋安全認證</span>
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-lg);">
-            <button type="button" class="btn btn-secondary" onclick="applyBestPreset()">套用最佳全套改造</button>
-            <button type="button" class="btn btn-secondary" onclick="clearStrategies()">清除所有改造</button>
-          </div>
-        </div>
-
-        <!-- Right: Live Simulation Output -->
-        <div class="sim-result-panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
-            <span class="kpi-label" style="margin:0;">CPTED 風險試算結果</span>
-            <span class="chip-gold" id="sim-sample-basis">依據 0 筆相近情境實測推估</span>
-          </div>
-
-          <div class="score-compare">
-            <div>
-              <span class="kpi-label">現況基準風險</span>
-              <div class="score-big" id="sim-base-score">--</div>
-              <div style="margin-top:var(--space-xs);" id="sim-base-badge"></div>
-            </div>
-            <div>
-              <span class="kpi-label">改造後預估風險</span>
-              <div class="score-big" id="sim-new-score" style="color:var(--secondary);">--</div>
-              <div style="margin-top:var(--space-xs);" id="sim-new-badge"></div>
-            </div>
-          </div>
-
-          <div class="delta-banner neutral" id="sim-delta-banner">
-            <span id="sim-delta-text">請勾選左側 CPTED 改造措施，觀察風險降幅。</span>
-          </div>
-
-          <div>
-            <h3 class="card-title">建議優先執行組合與公共管理洞察</h3>
-            <p id="sim-recommendation" style="margin:0 0 var(--space-md); font-size:0.9375rem; color:var(--on-surface-variant);"></p>
-          </div>
-
-          <div style="border-top:1px solid var(--outline-variant); padding-top:var(--space-md);">
-            <div class="field-group" style="margin-bottom:var(--space-sm);">
-              <label class="field-label" for="alumni-note">校友參訪方案備註（可留存並匯出）</label>
-              <input type="text" id="alumni-note" class="field-input" value="70周年校慶校友參訪建議：優先改善 Z03 宿舍區深夜照明">
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
-              <button type="button" class="btn btn-primary" onclick="saveScenario()">
-                <i data-lucide="bookmark-check" width="16" height="16" aria-hidden="true"></i>
-                儲存此改善提案
-              </button>
-              <button type="button" class="btn btn-secondary" onclick="exportDiagnosticCsv()">
-                <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
-                匯出 CSV 診斷報告
-              </button>
-            </div>
-            <div class="status-msg" id="sim-status-msg" role="status" aria-live="polite"></div>
-          </div>
-
-          <div class="saved-list" id="saved-scenarios-list" aria-label="已儲存的校友治理提案"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER / SOURCE NOTE -->
-    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-md); font-size:0.875rem; color:var(--on-surface-variant);">
+    <!-- FOOTER & GOVERNANCE ETHICS -->
+    <footer class="site-footer">
       <div>
-        <strong style="color:var(--on-surface);">銘傳大學公共事務與行政管理學系</strong>｜2027 銘傳大學 70 周年校慶「一院一特色」校友參訪互動特展
+        <h3 class="card-heading">公共事務與行政管理學系｜智慧治安與公共治理設計</h3>
+        <p style="margin: var(--space-xs) 0;">
+          <strong>展示倫理與隱私設計：</strong>本系統所有特徵皆為場域可觀測之「行為指標」（操作秒數、卡片張數、遮掩姿態、手機查看頻率與把風行為），不涉及生物特徵人臉辨識或個人金融帳戶機敏資訊，體現公共行政在智慧治安推動中兼顧效率與人權隱私的核心精神。
+        </p>
       </div>
-      <div>
-        資料來源：龜山校區周邊 CPTED 校園安全實地觀察資料集（mcu_taoyuan_cpted_300_v2.csv，N = 300）與環境風險歸因模型。
+      <div class="aside-box" style="margin: 0;">
+        <p class="aside-title">資料來源與展示版本說明</p>
+        <p style="margin: 0; font-size: 0.85rem;">
+          本互動展示網頁依據模擬觀測資料集 <code>atm_mule_simulation_200.csv</code>（共 200 筆：70 筆車手、130 筆一般民眾）及對應之隨機森林、羅吉斯迴歸（99.5% 準確率）與決策樹分析結果建置，專為「2027 銘傳大學 70 周年校慶『一院一特色』」公共事務與行政管理學系參訪展示打造。
+        </p>
       </div>
     </footer>
 
-  </main>
+  </div>
 
   <api-shim></api-shim>
   <script>
-    // Dictionary lookups for compact encoding of all 300 real observations
-    const ZONES = {
-      Z01: { code: `Z01`, name: `校門與德明路聯外路口`, short: `校門德明路口` },
-      Z02: { code: `Z02`, name: `山坡步道與後側坡道交界`, short: `山坡後側坡道` },
-      Z03: { code: `Z03`, name: `學生宿舍與校外租屋密集區`, short: `宿舍租屋密集區` },
-      Z04: { code: `Z04`, name: `學區鄰近公園與開放廣場`, short: `鄰近公園廣場` },
-      Z05: { code: `Z05`, name: `大同路通勤幹道與接駁動線`, short: `大同路接駁動線` }
-    };
-    const TIMES = [
-      `日間(07:00-17:00)`,
-      `傍晚尖峰(17:00-20:00)`,
-      `深夜時段(20:00-02:00)`
-    ];
-    const WEATHERS = [
-      `晴朗/多雲`,
-      `雨霧/濕滑`,
-      `夜間低照度`
-    ];
-    const LEVELS = [
-      `低風險路段(常態維護)`,
-      `中風險熱點(強化巡檢)`,
-      `高風險熱點(優先改造)`
-    ];
-    const STRATEGIES = [
-      `補齊監視盲區＋宿舍/租屋夜歸照明與通報點`,
-      `人車動線分隔＋臨停改善與視線淨空`,
-      `維持自然監視＋例行巡簽與環境維護`,
-      `智慧照明強化＋坡道植栽修剪與廣角鏡`
+    /* ============================================================
+       1. FEATURE DEFINITIONS & SOURCE DATASET (N = 200)
+       Tuple format:
+       [idNum, name, mask, back, multicard, cards, longtime, seconds,
+        phone, nobagcheck, nobuy, lookout, midnight, escape, label, score]
+       ============================================================ */
+    const FEATURES = [
+      { key: `phone`,      idx: 8,  group: `B`, weight: 10, name: `頻繁查看手機`,     desc: `操作途中多次低頭看通訊軟體指示、輸入轉帳金額或回報明細。` },
+      { key: `nobuy`,      idx: 10, group: `B`, weight: 5,  name: `進店不買東西`,     desc: `直奔 ATM 提款後立即離店，無一般超商購物或寄取件動線。` },
+      { key: `multicard`,  idx: 4,  group: `A`, weight: 15, name: `持有多張提款卡`,   desc: `一次持用 2 張以上非本人或不同銀行金融卡連續提領。` },
+      { key: `mask`,       idx: 2,  group: `A`, weight: 12, name: `過度遮掩`,         desc: `配戴全罩安全帽、壓低帽簷並搭配口罩墨鏡刻意遮蔽臉部輪廓。` },
+      { key: `longtime`,   idx: 6,  group: `A`, weight: 12, name: `長時間佔用機台`,   desc: `單次佔用 ATM 達 150 秒以上（車手組平均超過 200 秒）。` },
+      { key: `escape`,     idx: 13, group: `B`, weight: 5,  name: `易逃逸超商區位`,   desc: `位於主要幹道轉角、巷弄交會或鄰近交流道之高機動性超商。` },
+      { key: `back`,       idx: 3,  group: `A`, weight: 10, name: `刻意背對鏡頭`,     desc: `身體側轉或刻意背對超商及機台上方廣角監視器視角。` },
+      { key: `nobagcheck`, idx: 9,  group: `B`, weight: 8,  name: `未清點快速塞包`,   desc: `鈔票吐出後不核對金額與收據，直接塞入口袋或背包迅速離場。` },
+      { key: `midnight`,   idx: 12, group: `B`, weight: 8,  name: `跨日高風險時段`,   desc: `於 23:30–02:00 跨日提款上限重置前後進行密集提領。` },
+      { key: `lookout`,    idx: 11, group: `B`, weight: 15, name: `異常聯絡與把風`,   desc: `提款時頻繁張望門口、與店外同伴接頭或講電話回報現場狀況。` }
     ];
 
-    // Exact 300 rows from mcu_taoyuan_cpted_300_v2.csv:
-    // [num, zone, lat, lon, timeIdx, weatherIdx, slope, veg, lux, conflict, parking, trafficIdx, naturalSurv, dormVuln, camBlind, nightFog, score, levelIdx, stratIdx]
-    const RAW_ROWS = [
-      [1,`Z02`,24.990254,121.343472,1,0,1,0,86,0,0,33,0,0,1,0,30.5,0,0],
-      [2,`Z04`,24.988340,121.342606,2,1,1,1,57,0,1,58,0,1,0,1,54.7,1,1],
-      [3,`Z03`,24.987535,121.339460,2,2,0,0,44,0,0,26,0,1,1,1,36.1,0,0],
-      [4,`Z03`,24.987613,121.339506,0,1,0,0,65,1,0,39,0,1,1,1,46.3,1,1],
-      [5,`Z01`,24.988873,121.341292,0,2,0,1,73,1,1,85,0,0,1,1,47.9,1,1],
-      [6,`Z01`,24.989332,121.341059,2,0,0,0,15,1,0,69,1,0,0,1,41.3,1,1],
-      [7,`Z01`,24.989323,121.341090,0,0,0,0,74,0,1,24,0,0,0,0,13.7,0,1],
-      [8,`Z03`,24.987763,121.339627,1,0,1,1,55,1,1,73,0,1,0,0,69.1,2,1],
-      [9,`Z05`,24.986248,121.341628,0,0,0,1,81,0,0,43,0,0,0,0,11.4,0,2],
-      [10,`Z05`,24.986503,121.341720,2,2,0,0,63,0,0,45,1,1,1,1,44.7,1,0],
-      [11,`Z01`,24.988478,121.340900,2,1,1,0,20,0,1,22,0,0,0,1,39.4,0,3],
-      [12,`Z03`,24.987545,121.339363,0,0,0,0,43,0,1,27,0,1,0,0,33.3,0,1],
-      [13,`Z03`,24.987624,121.339551,0,1,0,0,85,0,0,39,1,1,0,1,28.7,0,0],
-      [14,`Z05`,24.986774,121.342299,2,2,0,1,62,0,0,37,1,1,0,1,40.8,1,0],
-      [15,`Z03`,24.987331,121.339290,1,1,0,1,63,0,0,43,1,0,0,1,26.7,0,2],
-      [16,`Z05`,24.986384,121.342010,1,2,0,0,84,1,1,67,1,0,1,1,49.9,1,1],
-      [17,`Z03`,24.987889,121.339948,1,2,0,0,66,1,0,45,0,1,1,1,46.1,1,1],
-      [18,`Z04`,24.988008,121.342400,0,0,0,0,68,0,0,51,1,1,0,0,31.8,0,0],
-      [19,`Z03`,24.987265,121.338894,0,0,0,1,84,1,1,63,0,1,1,0,59.9,1,1],
-      [20,`Z05`,24.986413,121.341625,1,0,1,0,72,0,0,10,0,1,0,0,35.0,0,0],
-      [21,`Z01`,24.988980,121.341099,2,2,0,0,56,1,1,54,0,0,0,1,30.9,0,1],
-      [22,`Z03`,24.987600,121.339258,1,0,0,1,100,1,0,78,1,0,0,0,34.0,0,1],
-      [23,`Z04`,24.988455,121.343235,1,0,0,0,84,0,1,26,0,1,1,0,37.9,0,1],
-      [24,`Z05`,24.986272,121.341621,2,2,1,0,94,1,1,61,0,1,1,1,66.1,2,1],
-      [25,`Z01`,24.988859,121.340988,1,1,0,0,59,1,0,90,1,1,0,1,47.4,1,1],
-      [26,`Z01`,24.988705,121.341431,1,0,0,0,66,1,1,82,0,0,1,0,41.1,1,1],
-      [27,`Z05`,24.986499,121.341853,2,2,0,1,68,0,0,10,0,0,0,1,13.8,0,2],
-      [28,`Z03`,24.987728,121.339477,1,2,1,0,84,1,0,78,1,1,0,1,58.9,1,1],
-      [29,`Z03`,24.987573,121.339421,0,1,1,0,79,0,0,22,1,0,1,1,43.8,1,0],
-      [30,`Z03`,24.987520,121.339299,2,1,0,0,67,0,1,27,1,1,0,1,40.9,1,1],
-      [31,`Z03`,24.987776,121.339593,2,0,1,1,40,0,1,40,0,1,0,1,57.8,1,3],
-      [32,`Z04`,24.987994,121.342942,0,0,0,1,91,0,0,33,1,0,1,0,33.6,0,0],
-      [33,`Z01`,24.989021,121.341007,1,0,0,1,66,0,1,45,1,0,0,0,35.1,0,1],
-      [34,`Z02`,24.990601,121.343362,1,2,0,0,80,0,0,10,1,1,0,1,29.6,0,0],
-      [35,`Z05`,24.986550,121.342074,2,2,1,0,79,1,0,74,1,0,1,1,57.8,1,1],
-      [36,`Z03`,24.987551,121.339484,2,2,1,0,52,0,0,14,0,1,1,1,50.6,1,3],
-      [37,`Z04`,24.987762,121.343065,2,2,1,1,43,0,0,71,1,1,1,1,72.3,2,3],
-      [38,`Z04`,24.987790,121.342745,1,0,0,1,61,0,0,48,1,1,0,0,41.0,1,0],
-      [39,`Z01`,24.988374,121.341348,0,1,0,0,87,1,0,71,0,0,1,1,28.3,0,1],
-      [40,`Z04`,24.988353,121.343002,0,0,0,1,82,0,0,36,1,1,0,0,37.2,0,0],
-      [41,`Z02`,24.990375,121.343543,2,0,1,1,24,0,0,10,1,0,0,1,49.7,1,3],
-      [42,`Z01`,24.988818,121.340958,0,0,1,1,85,0,0,11,1,0,1,0,50.7,1,0],
-      [43,`Z05`,24.986427,121.341646,1,2,1,1,67,0,0,53,1,0,0,1,41.9,1,2],
-      [44,`Z04`,24.988022,121.342487,0,0,1,0,60,0,1,49,0,0,1,0,44.2,1,1],
-      [45,`Z01`,24.989023,121.340842,1,1,0,0,49,1,0,45,0,1,1,1,49.2,1,1],
-      [46,`Z05`,24.986610,121.341806,0,0,1,1,93,0,0,69,0,1,0,0,39.3,0,0],
-      [47,`Z01`,24.988668,121.341255,0,0,1,0,79,0,1,39,0,0,0,0,28.8,0,1],
-      [48,`Z04`,24.988075,121.342723,0,0,0,1,79,0,0,32,1,0,1,0,35.8,0,0],
-      [49,`Z03`,24.987465,121.339818,2,2,1,0,73,1,0,67,1,1,0,1,60.9,1,1],
-      [50,`Z01`,24.989052,121.341318,0,0,0,1,78,0,0,32,0,0,1,0,24.0,0,0],
-      [51,`Z03`,24.987451,121.339242,1,0,1,0,99,1,1,27,1,1,1,0,77.2,2,1],
-      [52,`Z02`,24.990056,121.343378,2,2,1,1,37,1,0,61,0,1,0,1,63.3,1,3],
-      [53,`Z02`,24.990536,121.343724,0,0,1,0,67,0,0,39,1,0,1,0,45.9,1,0],
-      [54,`Z03`,24.987486,121.339710,1,1,1,1,79,1,1,76,0,0,1,1,62.8,1,1],
-      [55,`Z01`,24.988720,121.341066,1,0,0,1,64,1,0,92,1,1,0,0,54.5,1,1],
-      [56,`Z03`,24.987344,121.339850,0,0,0,0,100,0,1,36,1,1,0,0,35.0,0,1],
-      [57,`Z02`,24.990183,121.343244,0,0,1,1,70,0,0,31,0,0,1,0,41.4,1,0],
-      [58,`Z03`,24.987922,121.339387,1,2,1,1,61,1,1,73,0,1,0,1,68.0,2,1],
-      [59,`Z01`,24.988429,121.340979,2,2,1,1,55,0,0,47,1,1,0,1,58.1,1,0],
-      [60,`Z03`,24.987243,121.339520,0,0,0,1,63,0,1,48,0,1,1,0,49.7,1,1],
-      [61,`Z04`,24.988381,121.343018,0,0,0,0,81,0,0,36,1,1,1,0,41.4,1,0],
-      [62,`Z02`,24.990489,121.343418,2,2,1,0,47,0,0,32,1,0,1,1,49.5,1,3],
-      [63,`Z04`,24.987996,121.342558,2,0,1,1,75,0,0,53,1,0,0,1,40.5,1,2],
-      [64,`Z01`,24.988825,121.341170,0,0,1,0,64,1,0,38,0,0,0,0,36.5,0,1],
-      [65,`Z02`,24.990437,121.343510,2,1,1,0,43,1,1,54,0,1,0,1,63.3,1,3],
-      [66,`Z03`,24.987638,121.339695,1,2,1,1,90,1,1,52,1,1,1,1,86.8,2,1],
-      [67,`Z05`,24.986414,121.341813,2,2,1,1,40,1,1,76,1,0,0,1,69.8,2,3],
-      [68,`Z01`,24.988895,121.341478,1,1,1,0,95,0,0,37,0,0,1,1,28.9,0,0],
-      [69,`Z04`,24.987859,121.342760,1,0,1,1,81,1,1,65,0,0,1,0,62.4,1,1],
-      [70,`Z03`,24.987326,121.339757,2,2,1,0,43,0,1,30,0,1,0,1,49.3,1,3],
-      [71,`Z02`,24.990579,121.343535,2,1,1,1,53,1,0,76,1,0,0,1,58.5,1,3],
-      [72,`Z01`,24.988638,121.341270,0,0,1,0,100,1,1,55,0,1,0,0,53.0,1,1],
-      [73,`Z03`,24.987397,121.339430,1,0,1,1,47,0,1,32,1,1,0,0,68.5,2,3],
-      [74,`Z01`,24.989290,121.341234,2,0,1,0,44,1,0,42,0,0,0,1,40.1,1,3],
-      [75,`Z01`,24.988815,121.341316,0,0,0,1,87,1,1,76,1,1,0,0,59.3,1,1],
-      [76,`Z01`,24.989094,121.341386,0,0,0,0,93,1,1,75,0,0,0,0,24.3,0,1],
-      [77,`Z03`,24.987928,121.339338,1,1,1,0,56,1,1,53,1,1,1,1,84.9,2,1],
-      [78,`Z02`,24.990726,121.343235,1,1,1,1,77,0,1,58,1,0,0,1,49.1,1,1],
-      [79,`Z05`,24.986494,121.341810,0,1,1,1,87,1,1,63,0,1,1,1,75.3,2,1],
-      [80,`Z01`,24.988822,121.341107,2,2,1,0,68,1,0,65,1,1,0,1,61.8,1,1],
-      [81,`Z03`,24.987688,121.339488,2,1,1,1,36,0,1,29,1,0,0,1,56.5,1,3],
-      [82,`Z01`,24.989264,121.341130,0,0,1,0,66,1,0,75,1,1,0,0,62.1,1,1],
-      [83,`Z01`,24.988872,121.341085,2,2,0,0,71,1,1,68,0,0,0,1,28.2,0,1],
-      [84,`Z04`,24.988040,121.342575,2,2,1,0,56,1,1,30,0,0,1,1,58.9,1,1],
-      [85,`Z03`,24.987810,121.339564,1,0,0,1,62,1,1,52,0,1,1,0,63.8,1,1],
-      [86,`Z03`,24.987623,121.339301,0,1,1,1,77,0,0,41,0,0,1,1,40.1,1,0],
-      [87,`Z01`,24.988918,121.341210,2,2,0,1,47,1,0,81,0,1,0,1,45.5,1,1],
-      [88,`Z01`,24.989002,121.341149,0,1,0,0,79,0,1,42,0,0,0,1,12.8,0,1],
-      [89,`Z03`,24.987415,121.339584,0,0,1,1,55,0,0,39,0,0,1,0,44.1,1,0],
-      [90,`Z03`,24.987175,121.339700,0,0,0,0,100,0,0,53,0,1,1,0,26.0,0,0],
-      [91,`Z02`,24.990434,121.343183,1,2,1,1,67,0,0,12,0,1,0,1,43.9,1,0],
-      [92,`Z05`,24.986340,121.341319,2,2,1,0,73,0,1,31,1,0,0,1,41.9,1,1],
-      [93,`Z04`,24.988285,121.343058,2,2,1,0,45,0,0,10,0,1,0,1,39.9,0,3],
-      [94,`Z01`,24.989100,121.341036,1,0,1,1,73,1,0,51,0,1,0,0,56.9,1,1],
-      [95,`Z04`,24.988218,121.343022,2,0,0,0,59,1,0,48,0,0,0,1,21.4,0,1],
-      [96,`Z02`,24.990510,121.343642,2,2,1,1,42,0,0,46,1,1,1,1,72.4,2,3],
-      [97,`Z03`,24.987656,121.340073,2,1,1,0,44,0,1,32,1,1,0,1,61.1,1,3],
-      [98,`Z05`,24.986561,121.342058,0,1,1,1,55,0,0,36,1,1,0,1,58.1,1,0],
-      [99,`Z04`,24.988176,121.342458,2,2,0,1,57,0,0,20,1,1,0,1,41.7,1,0],
-      [100,`Z02`,24.990204,121.343234,0,0,1,1,63,1,0,67,0,1,0,0,58.7,1,1],
-      [101,`Z03`,24.987768,121.339525,1,2,1,0,78,0,0,22,1,1,0,1,46.0,1,0],
-      [102,`Z02`,24.990290,121.343595,1,0,1,1,72,1,1,73,1,0,0,0,64.0,1,1],
-      [103,`Z04`,24.987918,121.342818,2,1,0,1,46,0,1,13,0,0,0,1,26.7,0,1],
-      [104,`Z04`,24.988025,121.342810,2,2,0,1,52,0,1,42,0,1,1,1,51.6,1,1],
-      [105,`Z03`,24.987787,121.338853,0,0,0,0,64,1,0,78,0,0,0,0,20.5,0,1],
-      [106,`Z01`,24.988932,121.340830,1,1,0,0,73,0,0,61,0,0,0,1,4.9,0,2],
-      [107,`Z03`,24.987651,121.339757,2,2,1,0,37,0,0,46,1,1,0,1,53.3,1,3],
-      [108,`Z01`,24.989044,121.341104,2,2,1,0,47,1,0,51,1,0,0,1,51.5,1,3],
-      [109,`Z03`,24.987655,121.339501,2,2,0,1,51,0,1,24,0,1,0,1,39.8,0,1],
-      [110,`Z01`,24.989073,121.340726,1,0,1,0,40,0,0,16,1,0,0,0,38.8,0,3],
-      [111,`Z03`,24.987604,121.339410,1,2,0,0,48,1,1,91,0,1,1,1,58.4,1,1],
-      [112,`Z05`,24.986414,121.341734,1,2,0,0,79,0,1,20,1,0,0,1,24.8,0,1],
-      [113,`Z01`,24.988771,121.341455,1,0,1,1,52,1,0,69,0,0,0,0,46.6,1,3],
-      [114,`Z05`,24.986585,121.341896,0,0,0,0,97,0,1,67,0,1,1,0,35.5,0,1],
-      [115,`Z05`,24.986470,121.341899,1,2,0,0,41,1,0,77,1,0,1,1,48.6,1,1],
-      [116,`Z05`,24.986354,121.341825,0,2,1,0,84,1,0,100,1,0,0,1,44.9,1,1],
-      [117,`Z03`,24.987632,121.339484,0,0,1,0,100,0,1,60,1,0,1,0,49.0,1,1],
-      [118,`Z04`,24.988421,121.343010,2,2,1,0,36,0,1,32,1,1,1,1,74.5,2,3],
-      [119,`Z04`,24.988166,121.342821,2,2,1,1,23,0,0,22,1,0,0,1,49.9,1,3],
-      [120,`Z03`,24.987895,121.339519,0,0,1,0,81,0,1,32,0,1,1,0,54.4,1,1],
-      [121,`Z04`,24.988234,121.343155,2,1,0,1,49,0,0,24,1,0,0,1,29.2,0,2],
-      [122,`Z03`,24.987495,121.339055,0,0,0,0,97,0,0,27,0,1,1,0,26.5,0,0],
-      [123,`Z01`,24.988735,121.341192,1,2,1,0,78,1,1,37,0,1,0,1,57.0,1,1],
-      [124,`Z02`,24.990423,121.343542,1,0,1,1,86,0,1,34,1,0,0,0,47.5,1,1],
-      [125,`Z05`,24.986729,121.341630,2,2,0,0,62,1,0,65,0,0,1,1,32.8,0,1],
-      [126,`Z05`,24.986538,121.341828,0,1,0,0,80,0,0,43,1,0,0,1,15.6,0,2],
-      [127,`Z01`,24.988835,121.341057,1,2,0,1,46,0,1,39,1,0,0,1,38.7,0,1],
-      [128,`Z02`,24.990211,121.343691,2,2,1,1,45,1,1,55,1,0,0,1,68.9,2,3],
-      [129,`Z01`,24.988856,121.341228,1,0,0,0,66,1,1,84,1,1,0,0,55.1,1,1],
-      [130,`Z03`,24.987537,121.339745,2,2,1,1,29,0,0,42,0,1,1,1,62.8,1,3],
-      [131,`Z04`,24.988187,121.342988,0,0,1,1,94,0,0,48,0,0,0,0,25.1,0,2],
-      [132,`Z05`,24.986367,121.341779,2,0,0,1,38,1,1,79,0,0,1,1,54.2,1,1],
-      [133,`Z01`,24.989029,121.341170,2,2,1,0,71,0,1,53,1,0,0,1,42.2,1,1],
-      [134,`Z01`,24.988976,121.341284,0,0,1,0,89,0,0,43,0,1,1,0,44.0,1,0],
-      [135,`Z01`,24.988903,121.341408,2,2,1,0,46,1,0,72,1,0,1,1,63.7,1,3],
-      [136,`Z03`,24.987599,121.339182,1,0,0,1,35,0,0,61,0,1,1,0,45.7,1,0],
-      [137,`Z04`,24.988095,121.342888,1,2,1,0,62,0,0,31,1,1,0,1,48.8,1,0],
-      [138,`Z03`,24.987867,121.339421,0,1,0,1,84,1,1,54,0,0,0,1,33.9,0,1],
-      [139,`Z03`,24.987225,121.339712,1,1,0,1,56,1,0,87,0,1,0,1,43.9,1,1],
-      [140,`Z04`,24.988146,121.342669,0,0,1,1,82,0,0,48,1,0,1,0,51.2,1,0],
-      [141,`Z04`,24.988098,121.342328,2,0,0,0,46,1,0,65,1,1,1,1,61.7,1,1],
-      [142,`Z01`,24.988672,121.341101,2,0,1,1,37,0,0,59,1,0,1,1,59.3,1,3],
-      [143,`Z01`,24.988717,121.341156,2,2,1,0,56,0,0,31,0,0,0,1,23.9,0,2],
-      [144,`Z05`,24.986782,121.341902,0,1,1,0,85,1,1,64,0,1,0,1,55.7,1,1],
-      [145,`Z04`,24.988112,121.343235,2,0,0,1,47,0,0,38,1,1,0,1,43.5,1,0],
-      [146,`Z05`,24.986309,121.341907,1,1,1,1,66,0,0,21,1,1,0,1,56.1,1,0],
-      [147,`Z04`,24.988437,121.343239,2,2,1,1,45,0,1,46,1,0,1,1,66.9,2,3],
-      [148,`Z02`,24.990683,121.343637,1,2,1,0,74,1,1,70,1,0,1,1,67.7,2,1],
-      [149,`Z02`,24.990435,121.343025,2,2,0,0,46,0,1,73,1,0,0,1,30.7,0,1],
-      [150,`Z01`,24.988864,121.341047,2,0,0,0,34,0,1,52,1,0,0,1,32.9,0,1],
-      [151,`Z05`,24.986295,121.341691,0,1,0,0,81,0,0,19,1,0,0,1,15.4,0,2],
-      [152,`Z05`,24.986469,121.341829,1,0,0,0,96,1,0,65,0,1,0,0,28.7,0,1],
-      [153,`Z02`,24.990371,121.343802,1,0,0,0,51,1,0,58,0,1,1,0,48.8,1,1],
-      [154,`Z04`,24.988032,121.342861,2,0,1,0,44,0,0,42,0,0,1,1,38.1,0,3],
-      [155,`Z05`,24.986057,121.342048,1,2,0,0,66,1,0,92,0,0,0,1,20.1,0,1],
-      [156,`Z02`,24.990223,121.343523,1,0,1,0,50,1,0,61,1,0,0,0,51.0,1,3],
-      [157,`Z05`,24.986868,121.341592,0,0,1,0,80,1,0,64,0,0,0,0,33.6,0,1],
-      [158,`Z01`,24.988837,121.341384,2,2,1,0,38,0,0,13,0,1,0,1,41.2,1,3],
-      [159,`Z01`,24.988800,121.341053,0,0,0,1,79,1,1,87,0,0,1,0,46.8,1,1],
-      [160,`Z03`,24.987702,121.339422,0,0,0,1,100,1,1,70,0,0,1,0,43.0,1,1],
-      [161,`Z01`,24.989188,121.341294,2,2,0,0,51,1,1,74,1,0,1,1,55.8,1,1],
-      [162,`Z05`,24.986684,121.341617,2,0,0,0,38,1,0,52,0,0,1,1,37.2,0,1],
-      [163,`Z01`,24.988826,121.340955,0,1,0,0,80,1,0,73,0,0,0,1,17.6,0,1],
-      [164,`Z03`,24.987676,121.339276,0,0,0,0,66,0,1,28,1,1,1,0,53.1,1,1],
-      [165,`Z01`,24.988582,121.341369,2,0,1,0,69,0,0,61,1,0,1,1,45.6,1,0],
-      [166,`Z05`,24.986461,121.341867,2,2,1,0,60,0,0,14,0,1,0,1,37.2,0,0],
-      [167,`Z03`,24.987434,121.339305,1,2,1,0,75,0,0,51,1,0,1,1,44.5,1,0],
-      [168,`Z02`,24.990585,121.343322,1,0,1,0,88,1,0,91,0,0,1,0,44.2,1,1],
-      [169,`Z04`,24.988314,121.343017,2,0,1,1,67,1,1,54,0,0,1,1,64.9,1,1],
-      [170,`Z03`,24.987782,121.339020,2,2,1,1,41,1,0,64,1,1,0,1,74.6,2,3],
-      [171,`Z05`,24.986260,121.341705,0,0,0,0,83,0,1,64,1,0,0,0,24.1,0,1],
-      [172,`Z01`,24.988947,121.341197,2,1,0,0,43,0,1,42,1,1,0,1,45.3,1,1],
-      [173,`Z03`,24.987289,121.339026,2,2,1,0,29,0,0,45,0,1,1,1,54.8,1,3],
-      [174,`Z01`,24.988936,121.340898,0,0,1,0,100,0,0,48,0,1,0,0,30.0,0,0],
-      [175,`Z02`,24.990367,121.343819,0,1,1,0,89,0,0,32,0,0,0,1,18.0,0,2],
-      [176,`Z05`,24.986602,121.341594,1,0,1,1,49,1,1,66,1,0,1,0,80.2,2,3],
-      [177,`Z04`,24.988263,121.342568,1,2,1,0,67,0,0,45,0,1,0,1,35.9,0,0],
-      [178,`Z05`,24.986436,121.342010,2,2,1,0,27,1,0,67,0,1,0,1,57.1,1,3],
-      [179,`Z01`,24.988741,121.341360,1,2,1,1,74,1,1,64,1,0,0,1,63.7,1,1],
-      [180,`Z02`,24.990493,121.343813,2,0,1,0,48,0,0,13,1,0,0,1,37.4,0,3],
-      [181,`Z03`,24.987403,121.339588,2,1,1,1,51,0,1,42,1,1,0,1,67.8,2,3],
-      [182,`Z02`,24.990660,121.343692,0,1,1,0,81,0,0,24,1,0,1,1,43.4,1,0],
-      [183,`Z03`,24.987368,121.339697,1,0,1,1,75,1,0,60,1,1,1,0,80.5,2,1],
-      [184,`Z05`,24.986403,121.341515,2,0,1,1,65,1,0,45,0,1,0,1,58.3,1,1],
-      [185,`Z04`,24.988487,121.343296,0,0,1,1,89,0,1,50,1,0,0,0,47.0,1,1],
-      [186,`Z04`,24.988180,121.342181,0,0,1,1,63,0,0,58,0,0,0,0,30.7,0,2],
-      [187,`Z01`,24.989110,121.341454,1,2,1,0,83,0,0,22,1,1,0,1,45.1,1,0],
-      [188,`Z03`,24.987617,121.339418,2,2,1,0,70,1,1,88,1,1,0,1,70.4,2,1],
-      [189,`Z02`,24.990497,121.343225,1,2,1,0,77,1,0,48,1,0,1,1,58.1,1,1],
-      [190,`Z01`,24.988805,121.341058,0,0,1,0,94,1,1,59,0,1,0,0,54.1,1,1],
-      [191,`Z02`,24.990488,121.343585,1,0,0,1,15,0,0,10,1,1,1,0,61.3,1,0],
-      [192,`Z03`,24.987594,121.339778,2,1,1,1,54,0,0,48,0,1,1,1,58.3,1,3],
-      [193,`Z02`,24.990498,121.343894,0,0,0,1,71,1,1,71,0,1,1,0,62.2,1,1],
-      [194,`Z01`,24.988707,121.341069,1,2,1,1,66,1,0,82,0,0,1,1,56.1,1,1],
-      [195,`Z03`,24.987500,121.339697,1,1,1,0,75,0,1,21,0,1,0,1,43.5,1,1],
-      [196,`Z05`,24.986847,121.341817,2,2,1,0,31,0,0,77,1,1,1,1,66.4,2,3],
-      [197,`Z03`,24.987849,121.339811,1,0,1,0,69,1,0,43,1,0,1,0,59.6,1,1],
-      [198,`Z03`,24.987808,121.339506,0,0,0,0,85,0,1,21,0,0,0,0,11.7,0,1],
-      [199,`Z04`,24.988212,121.343058,0,0,1,1,100,1,0,57,1,0,1,0,62.0,1,1],
-      [200,`Z04`,24.988366,121.342864,0,1,1,0,45,1,1,43,0,0,0,1,48.9,1,3],
-      [201,`Z05`,24.986249,121.341650,1,0,1,0,60,1,0,63,0,1,0,0,51.2,1,1],
-      [202,`Z05`,24.986371,121.341643,0,0,1,0,85,1,1,82,0,0,0,0,41.7,1,1],
-      [203,`Z05`,24.986596,121.341788,1,0,0,0,78,1,0,26,0,0,1,0,30.0,0,1],
-      [204,`Z03`,24.987363,121.339381,2,0,0,0,16,1,1,51,0,1,1,1,64.1,1,1],
-      [205,`Z04`,24.988292,121.342936,2,2,0,0,32,0,0,35,0,0,0,1,12.2,0,2],
-      [206,`Z04`,24.988142,121.343041,0,2,0,1,77,0,0,13,1,1,1,1,50.1,1,0],
-      [207,`Z01`,24.988858,121.341294,1,0,1,0,48,1,1,93,1,0,0,0,60.4,1,3],
-      [208,`Z02`,24.990132,121.343675,0,0,1,1,89,0,0,58,0,0,0,0,26.0,0,2],
-      [209,`Z03`,24.987410,121.339397,1,2,0,1,60,1,1,71,0,0,0,1,38.2,0,1],
-      [210,`Z01`,24.988699,121.341029,2,0,1,0,26,1,0,36,0,0,0,1,43.3,1,3],
-      [211,`Z02`,24.990469,121.343661,1,0,1,1,61,1,1,87,1,0,1,0,78.0,2,1],
-      [212,`Z01`,24.988989,121.341165,0,1,0,0,87,0,0,25,0,1,1,1,28.3,0,0],
-      [213,`Z02`,24.990073,121.343965,1,2,0,0,49,1,1,73,0,0,0,1,32.2,0,1],
-      [214,`Z02`,24.990488,121.343093,0,1,1,0,59,1,0,61,1,0,1,1,61.4,1,1],
-      [215,`Z05`,24.986365,121.342009,0,0,1,0,97,1,0,84,0,1,0,0,44.5,1,1],
-      [216,`Z02`,24.990437,121.343244,2,1,1,0,50,0,0,39,1,0,0,1,37.0,0,3],
-      [217,`Z04`,24.988291,121.342620,1,0,0,0,70,0,0,10,1,0,0,0,17.4,0,2],
-      [218,`Z03`,24.986965,121.339409,1,0,0,0,51,1,0,60,0,1,1,0,48.8,1,1],
-      [219,`Z03`,24.987561,121.339592,2,2,1,0,65,0,1,37,1,1,0,1,57.3,1,1],
-      [220,`Z01`,24.988733,121.341119,2,2,0,1,45,0,0,49,1,1,0,1,43.9,1,0],
-      [221,`Z01`,24.988955,121.341453,1,1,1,1,73,1,1,67,1,0,0,1,63.9,1,1],
-      [222,`Z01`,24.988743,121.341331,1,0,0,1,75,1,1,68,1,1,0,0,61.5,1,1],
-      [223,`Z01`,24.988936,121.341118,1,0,0,0,86,1,1,81,0,1,0,0,39.5,0,1],
-      [224,`Z03`,24.987674,121.339473,0,0,0,1,81,0,1,64,0,0,1,0,32.4,0,1],
-      [225,`Z04`,24.988570,121.342915,2,1,0,1,19,0,1,38,1,1,1,1,69.6,2,1],
-      [226,`Z02`,24.990824,121.343893,2,2,1,1,47,0,1,60,1,0,0,1,54.5,1,3],
-      [227,`Z01`,24.988955,121.341463,2,2,0,0,55,1,1,61,1,1,0,1,57.1,1,1],
-      [228,`Z05`,24.986443,121.341671,1,1,1,1,46,1,1,65,0,1,0,1,70.7,2,3],
-      [229,`Z05`,24.986687,121.342128,0,0,0,0,85,0,0,17,1,1,1,0,40.7,1,0],
-      [230,`Z05`,24.986372,121.342245,2,0,0,0,41,0,0,10,0,0,1,1,22.6,0,0],
-      [231,`Z01`,24.988902,121.340804,2,2,1,0,47,0,0,53,1,0,0,1,37.5,0,3],
-      [232,`Z04`,24.987998,121.342835,2,1,0,0,42,0,0,56,1,0,0,1,22.4,0,2],
-      [233,`Z04`,24.988360,121.342784,1,2,0,0,60,0,0,14,0,0,1,1,19.2,0,0],
-      [234,`Z04`,24.988045,121.342794,2,0,1,1,63,0,1,34,1,0,0,1,51.7,1,1],
-      [235,`Z01`,24.988720,121.341116,1,0,1,0,72,1,1,59,0,0,1,0,56.0,1,1],
-      [236,`Z04`,24.988048,121.342623,2,0,0,1,37,0,1,34,1,1,0,1,54.3,1,1],
-      [237,`Z03`,24.987902,121.339126,0,0,1,0,83,0,0,72,1,0,1,0,43.1,1,0],
-      [238,`Z01`,24.988654,121.341187,1,2,0,1,69,1,0,71,1,1,0,1,53.6,1,1],
-      [239,`Z02`,24.990678,121.343849,1,1,1,0,71,0,1,43,0,0,1,1,42.2,1,1],
-      [240,`Z01`,24.988958,121.341120,2,0,0,0,45,1,0,48,0,0,1,1,35.9,0,1],
-      [241,`Z05`,24.986653,121.341749,1,0,0,0,79,1,0,32,1,1,1,0,55.8,1,1],
-      [242,`Z03`,24.987587,121.339415,2,2,0,0,73,0,0,53,0,0,0,1,4.9,0,2],
-      [243,`Z05`,24.986288,121.342281,2,2,0,1,72,0,0,42,1,1,0,1,39.0,0,0],
-      [244,`Z02`,24.990455,121.343315,1,1,1,0,69,0,0,40,1,1,1,1,59.6,1,0],
-      [245,`Z01`,24.988795,121.340779,1,1,1,1,51,0,0,35,0,0,1,1,44.8,1,3],
-      [246,`Z04`,24.988066,121.342322,2,1,0,1,70,0,0,16,1,0,0,1,25.4,0,2],
-      [247,`Z05`,24.986588,121.342418,0,0,0,0,100,1,0,55,1,0,0,0,26.0,0,1],
-      [248,`Z02`,24.990187,121.343384,0,0,0,0,72,0,0,32,1,1,0,0,31.0,0,0],
-      [249,`Z02`,24.990862,121.343277,0,0,1,0,63,0,0,31,0,1,0,0,36.7,0,0],
-      [250,`Z02`,24.990264,121.343549,0,1,1,1,96,0,0,66,0,1,0,1,38.7,0,0],
-      [251,`Z05`,24.986645,121.341943,2,2,0,0,47,1,0,87,1,0,0,1,35.5,0,1],
-      [252,`Z01`,24.988820,121.341014,2,2,1,0,23,1,0,55,1,0,0,1,55.9,1,3],
-      [253,`Z01`,24.989059,121.341112,2,0,0,0,19,1,1,83,0,1,0,1,51.6,1,1],
-      [254,`Z05`,24.986035,121.341765,2,2,0,0,25,1,0,60,1,0,0,1,39.5,0,1],
-      [255,`Z02`,24.990592,121.343533,0,0,0,0,90,0,0,73,1,0,0,0,13.8,0,2],
-      [256,`Z01`,24.988758,121.341287,1,2,0,0,65,1,0,54,0,1,0,1,34.3,0,1],
-      [257,`Z02`,24.990528,121.343641,2,2,1,1,54,0,0,16,1,1,1,1,70.3,2,3],
-      [258,`Z01`,24.989014,121.341121,2,1,0,0,29,1,0,69,1,0,0,1,38.8,0,1],
-      [259,`Z04`,24.987965,121.342670,0,1,0,0,67,0,0,10,0,1,1,1,31.9,0,0],
-      [260,`Z03`,24.987276,121.339420,2,0,1,1,63,0,0,48,1,1,1,1,68.7,2,0],
-      [261,`Z03`,24.987301,121.339389,1,2,0,1,68,0,1,37,0,1,0,1,36.8,0,1],
-      [262,`Z01`,24.988949,121.341519,2,1,1,0,24,1,1,53,1,1,0,1,78.7,2,3],
-      [263,`Z03`,24.987745,121.339613,2,1,0,0,52,0,1,36,1,1,0,1,43.6,1,1],
-      [264,`Z03`,24.987681,121.339741,1,0,0,1,68,0,0,61,0,1,0,0,27.8,0,0],
-      [265,`Z04`,24.987789,121.342894,0,1,0,0,68,0,1,47,1,0,0,1,26.8,0,1],
-      [266,`Z01`,24.988786,121.341343,2,2,1,0,60,0,1,39,0,0,0,1,32.2,0,1],
-      [267,`Z04`,24.988372,121.343077,0,0,0,1,79,0,0,32,0,0,1,0,23.8,0,0],
-      [268,`Z01`,24.989164,121.341060,1,0,1,1,58,1,1,60,0,0,0,0,54.6,1,1],
-      [269,`Z01`,24.988850,121.341425,2,2,0,1,49,0,0,10,1,1,0,1,43.2,1,0],
-      [270,`Z01`,24.988674,121.341197,2,2,1,0,41,0,1,38,1,1,0,1,61.6,1,3],
-      [271,`Z05`,24.986645,121.342110,1,0,0,0,66,0,0,40,0,0,1,0,18.1,0,0],
-      [272,`Z03`,24.987380,121.339516,0,0,0,0,62,0,0,23,0,1,0,0,20.8,0,0],
-      [273,`Z01`,24.989040,121.341287,0,0,0,0,85,1,1,45,0,0,0,0,25.7,0,1],
-      [274,`Z04`,24.988245,121.342565,1,1,0,0,53,0,0,26,1,1,0,1,34.5,0,0],
-      [275,`Z01`,24.988888,121.341238,1,2,0,0,72,1,1,56,1,0,1,1,52.0,1,1],
-      [276,`Z05`,24.986295,121.341827,1,1,1,0,94,0,0,22,1,0,1,1,41.1,1,0],
-      [277,`Z03`,24.987567,121.339731,2,0,1,1,42,1,1,69,1,1,0,1,83.4,2,3],
-      [278,`Z04`,24.988147,121.342640,0,1,0,1,80,0,0,37,1,0,0,1,23.6,0,2],
-      [279,`Z04`,24.988215,121.342817,0,0,1,1,68,0,0,49,1,0,1,0,53.8,1,0],
-      [280,`Z02`,24.990661,121.343620,0,1,0,0,77,0,0,10,0,0,1,1,16.1,0,0],
-      [281,`Z01`,24.988699,121.341255,0,0,0,0,100,1,1,57,1,0,0,0,35.0,0,1],
-      [282,`Z02`,24.990736,121.343157,1,2,1,1,64,0,0,31,1,1,0,1,56.5,1,0],
-      [283,`Z04`,24.988504,121.342456,1,0,1,0,82,0,0,21,0,0,1,0,31.2,0,0],
-      [284,`Z05`,24.986465,121.341650,2,0,1,1,34,1,0,63,0,1,0,1,63.9,1,3],
-      [285,`Z04`,24.987965,121.342929,0,0,0,1,82,1,0,51,1,0,1,0,49.2,1,1],
-      [286,`Z04`,24.988693,121.342686,2,1,1,1,30,1,0,56,1,0,0,1,62.6,1,3],
-      [287,`Z04`,24.988249,121.342962,2,0,0,0,60,0,1,10,1,0,1,1,40.2,1,1],
-      [288,`Z01`,24.989013,121.341526,0,1,0,0,74,1,1,63,0,1,1,1,53.7,1,1],
-      [289,`Z04`,24.987947,121.342791,1,1,1,1,70,1,0,67,0,0,1,1,55.4,1,1],
-      [290,`Z05`,24.986508,121.341902,0,1,1,1,90,1,0,52,0,0,0,1,39.8,0,1],
-      [291,`Z02`,24.990379,121.343777,2,2,1,0,48,1,0,50,1,1,0,1,65.4,2,3],
-      [292,`Z02`,24.990201,121.343630,2,2,1,1,49,1,0,68,0,1,0,1,61.2,1,3],
-      [293,`Z05`,24.986563,121.342052,2,2,1,0,39,1,1,83,0,1,0,1,64.0,1,3],
-      [294,`Z03`,24.987454,121.339516,2,2,1,0,56,0,0,34,1,0,1,1,47.9,1,0],
-      [295,`Z03`,24.987775,121.339536,0,1,0,0,65,0,1,14,0,1,0,1,29.3,0,1],
-      [296,`Z01`,24.989142,121.341275,0,0,0,1,82,1,1,47,0,0,1,0,46.2,1,1],
-      [297,`Z05`,24.986682,121.341816,2,2,1,1,44,0,1,36,1,1,1,1,81.1,2,3],
-      [298,`Z02`,24.990354,121.343328,2,1,1,1,66,0,0,66,0,1,1,1,56.1,1,0],
-      [299,`Z04`,24.987865,121.342371,0,1,0,1,91,0,1,28,0,0,0,1,18.6,0,1],
-      [300,`Z05`,24.986457,121.341849,1,0,1,0,85,1,1,79,1,0,0,0,53.7,1,1]
+    const GROUP_A_KEYS = [`multicard`, `mask`, `longtime`, `back`];
+    const GROUP_B_KEYS = [`lookout`, `phone`, `nobagcheck`, `midnight`, `nobuy`, `escape`];
+
+    const RAW_CASES = [
+      [1,`陳俊威`,0,0,0,1,0,38,0,1,0,0,0,1,0,13],
+      [2,`邱思威`,0,0,0,1,0,37,0,0,0,0,0,1,0,5],
+      [3,`鄭雅恩`,1,1,0,1,1,276,1,1,0,0,1,1,1,65],
+      [4,`郭思茹`,1,0,1,6,1,266,1,1,1,1,1,0,1,85],
+      [5,`楊豪萱`,0,0,0,1,0,55,0,0,1,0,0,0,0,5],
+      [6,`郭彥翔`,1,1,1,4,1,217,1,0,1,1,1,1,1,92],
+      [7,`謝穎雯`,0,0,0,1,0,46,0,0,0,0,0,0,0,0],
+      [8,`蔡怡華`,0,1,0,1,0,41,0,0,0,0,0,0,0,10],
+      [9,`曾妤萱`,0,0,1,7,0,66,0,0,1,0,0,0,0,20],
+      [10,`李偉安`,0,0,0,1,0,48,0,0,1,0,0,1,0,10],
+      [11,`洪偉珊`,0,0,0,1,0,56,0,0,0,0,0,0,0,0],
+      [12,`賴萱賢`,0,0,0,1,0,75,0,0,1,0,0,0,0,5],
+      [13,`賴心華`,0,0,0,1,0,42,0,0,1,0,0,0,0,5],
+      [14,`楊廷軒`,0,0,0,1,0,36,0,0,1,0,1,0,0,13],
+      [15,`林承志`,0,0,0,1,1,228,0,0,0,0,0,1,0,17],
+      [16,`楊俊倫`,0,0,0,1,0,60,0,0,0,0,0,0,0,0],
+      [17,`謝傑威`,0,0,0,1,0,23,0,0,1,0,0,0,0,5],
+      [18,`廖怡茹`,0,0,0,1,0,61,0,0,0,0,1,1,0,13],
+      [19,`許宏雯`,1,1,1,7,1,274,1,0,1,1,0,1,1,84],
+      [20,`劉雅琪`,0,0,0,1,0,65,0,0,1,0,0,0,0,5],
+      [21,`陳傑明`,1,1,0,1,1,250,1,1,1,1,1,1,1,85],
+      [22,`楊郁萱`,0,0,1,7,1,266,1,1,1,1,1,1,1,78],
+      [23,`陳雅宇`,1,1,1,2,1,287,1,1,1,1,0,1,1,92],
+      [24,`徐彥潔`,0,0,0,1,0,54,0,0,1,0,0,0,0,5],
+      [25,`黃俊琪`,0,0,0,1,0,49,0,0,0,0,0,0,0,0],
+      [26,`洪雅恩`,0,0,0,1,0,20,0,0,0,0,0,0,0,0],
+      [27,`郭君琪`,1,0,0,1,0,57,0,0,1,0,0,0,0,17],
+      [28,`鄭家婷`,0,0,1,3,0,43,0,0,0,0,0,0,0,15],
+      [29,`許宇茹`,0,0,1,4,0,67,0,0,0,0,1,0,0,23],
+      [30,`賴承宇`,1,1,1,3,1,332,1,1,1,0,1,1,1,85],
+      [31,`許廷雯`,1,0,1,6,1,159,1,1,1,1,1,1,1,90],
+      [32,`郭雅萱`,0,0,0,1,1,255,0,0,1,0,0,0,0,17],
+      [33,`許傑萱`,0,0,0,1,0,53,0,0,0,0,0,0,0,0],
+      [34,`劉柏軒`,1,0,0,1,1,239,1,1,1,1,0,1,1,67],
+      [35,`林思賢`,1,1,1,6,0,46,1,0,1,0,0,1,1,57],
+      [36,`吳彥潔`,0,0,0,1,0,80,0,0,0,0,1,0,0,8],
+      [37,`張穎宇`,0,0,0,1,0,57,0,0,0,0,0,1,0,5],
+      [38,`王妤明`,0,1,1,6,1,280,1,1,1,1,1,0,1,83],
+      [39,`許傑軒`,0,0,0,1,0,25,0,0,0,0,0,0,0,0],
+      [40,`張怡宇`,0,1,0,1,1,266,1,1,0,1,1,1,1,68],
+      [41,`曾宏萱`,1,0,0,1,0,66,0,0,0,0,0,0,0,12],
+      [42,`陳宗翔`,0,0,0,1,0,52,0,0,1,0,0,1,0,10],
+      [43,`鄭佳雯`,1,0,0,1,0,75,0,1,1,0,0,0,0,25],
+      [44,`許穎玲`,1,0,0,1,0,71,0,0,1,0,0,0,0,17],
+      [45,`王冠倫`,1,1,1,4,0,39,0,0,1,0,1,1,1,55],
+      [46,`鄭宗誠`,0,0,0,1,0,50,0,0,1,0,0,0,0,5],
+      [47,`陳宗安`,1,0,1,5,1,238,0,1,1,0,1,0,1,60],
+      [48,`吳俊潔`,0,0,0,1,0,37,0,0,1,0,0,1,0,10],
+      [49,`洪彥安`,1,0,0,1,0,31,1,0,0,0,0,1,0,27],
+      [50,`廖思琪`,1,1,1,8,1,209,1,1,0,1,1,0,1,90],
+      [51,`張豪威`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [52,`賴廷珊`,0,0,0,1,0,38,0,0,0,0,0,1,0,5],
+      [53,`李柏倫`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [54,`謝怡哲`,0,0,0,1,0,69,0,0,1,0,0,0,0,5],
+      [55,`謝思琪`,0,0,0,1,0,35,0,0,0,0,0,0,0,0],
+      [56,`吳郁婷`,0,0,0,1,0,33,0,0,1,0,0,0,0,5],
+      [57,`蔡俊倫`,0,0,0,1,1,333,1,1,1,0,1,0,1,43],
+      [58,`王豪萱`,0,0,0,1,0,50,0,0,0,0,0,0,0,0],
+      [59,`吳思安`,1,1,1,5,1,226,1,1,1,1,1,1,1,100],
+      [60,`洪宗豪`,0,0,0,1,0,55,0,0,0,0,0,0,0,0],
+      [61,`林柏華`,0,1,1,5,0,26,1,0,1,1,1,0,1,63],
+      [62,`邱思賢`,0,1,1,4,0,57,0,1,1,1,1,1,1,66],
+      [63,`楊豪志`,1,0,0,1,0,74,0,0,1,0,0,0,0,17],
+      [64,`曾彥宇`,0,0,0,1,0,61,0,0,1,0,0,1,0,10],
+      [65,`吳家哲`,0,0,0,1,0,32,1,0,1,0,0,0,0,15],
+      [66,`曾君翔`,0,0,0,1,0,105,0,0,0,1,0,0,0,15],
+      [67,`陳佳慈`,0,0,0,1,0,55,0,0,0,0,0,0,0,0],
+      [68,`謝翰茹`,1,0,0,1,0,20,0,0,0,0,1,0,0,20],
+      [69,`張柏潔`,0,0,0,1,0,56,0,0,0,0,0,0,0,0],
+      [70,`謝君明`,1,1,1,6,1,436,1,0,1,1,1,1,1,92],
+      [71,`李怡威`,0,0,0,1,0,56,0,0,0,0,0,0,0,0],
+      [72,`楊宗婷`,0,1,1,7,1,236,1,0,1,0,1,0,1,60],
+      [73,`許穎安`,1,1,1,3,1,201,1,0,0,1,0,0,1,74],
+      [74,`劉冠豪`,0,0,0,1,0,38,1,0,1,0,1,1,0,28],
+      [75,`王佳明`,0,1,0,1,0,42,0,0,0,0,0,1,0,15],
+      [76,`邱君宇`,0,0,0,1,0,41,0,0,1,0,0,0,0,5],
+      [77,`林偉雯`,0,0,0,1,0,84,0,0,1,0,0,1,0,10],
+      [78,`邱廷慈`,1,1,0,1,1,204,1,1,1,0,1,0,1,65],
+      [79,`陳廷軒`,1,0,1,8,0,57,0,1,1,0,0,0,0,40],
+      [80,`鄭怡雯`,0,0,0,1,0,63,0,0,0,1,0,0,0,15],
+      [81,`洪偉志`,0,1,1,4,1,217,1,0,1,1,1,1,1,80],
+      [82,`鄭家安`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [83,`楊怡明`,0,0,1,4,0,44,0,1,0,0,0,1,0,28],
+      [84,`蔡家玲`,0,0,0,1,0,49,0,0,0,0,0,1,0,5],
+      [85,`陳佳倫`,0,0,0,1,0,41,0,0,1,0,0,0,0,5],
+      [86,`王心慈`,0,0,0,1,0,48,0,0,0,0,0,0,0,0],
+      [87,`王雅威`,1,1,1,8,1,282,1,1,1,0,1,1,1,85],
+      [88,`蔡婷軒`,1,1,1,7,1,326,1,0,1,1,1,1,1,92],
+      [89,`張彥哲`,0,0,1,7,0,52,0,0,1,0,0,0,0,20],
+      [90,`陳佳華`,0,0,0,1,0,49,0,0,1,0,1,0,0,13],
+      [91,`郭柏慈`,0,0,0,1,0,54,0,0,0,0,1,0,0,8],
+      [92,`張傑潔`,0,0,1,7,0,53,0,1,0,0,1,0,0,31],
+      [93,`曾心雯`,1,0,0,1,0,52,1,0,0,0,0,0,0,22],
+      [94,`張心賢`,1,0,0,1,0,20,1,1,1,1,1,1,1,63],
+      [95,`邱俊華`,0,0,0,1,0,27,0,0,0,0,0,1,0,5],
+      [96,`楊宇婷`,0,0,0,1,0,22,0,1,0,0,0,0,0,8],
+      [97,`蔡彥珊`,1,1,1,3,1,170,1,1,1,1,1,1,1,100],
+      [98,`鄭冠翔`,1,0,1,5,0,20,1,0,1,1,1,0,1,65],
+      [99,`許宗志`,0,0,0,1,0,43,0,0,0,0,1,1,0,13],
+      [100,`吳廷雯`,0,0,0,1,0,30,0,0,0,0,0,0,0,0],
+      [101,`許思雯`,0,0,0,1,0,47,0,0,1,0,1,0,0,13],
+      [102,`林宇明`,1,0,0,1,0,69,1,0,0,0,0,0,0,22],
+      [103,`洪郁恩`,1,1,1,2,1,264,1,1,1,1,0,1,1,92],
+      [104,`吳思誠`,1,0,0,1,0,60,0,0,0,0,0,0,0,12],
+      [105,`劉家志`,0,0,0,1,0,26,0,0,0,0,0,0,0,0],
+      [106,`陳豪萱`,0,0,0,1,0,42,0,0,0,0,0,0,0,0],
+      [107,`洪翰恩`,1,0,0,1,0,51,0,0,1,0,0,1,0,22],
+      [108,`許承明`,1,1,1,5,0,68,1,1,1,0,1,1,1,73],
+      [109,`洪萱茹`,0,0,0,1,0,34,0,0,0,0,0,1,0,5],
+      [110,`廖佳翔`,0,0,0,1,0,23,0,0,0,0,0,1,0,5],
+      [111,`黃柏茹`,0,0,0,1,0,46,0,0,0,0,0,0,0,0],
+      [112,`鄭雅潔`,0,0,0,1,0,85,0,0,0,0,0,0,0,0],
+      [113,`許豪賢`,1,1,1,5,0,46,1,1,1,1,1,1,1,88],
+      [114,`謝家琪`,1,1,0,1,1,284,1,0,1,1,0,1,1,69],
+      [115,`陳怡軒`,0,0,0,1,0,73,0,0,0,0,0,0,0,0],
+      [116,`林怡恩`,0,0,0,1,0,49,0,0,1,0,0,1,0,10],
+      [117,`曾怡文`,0,0,0,1,0,39,0,0,1,0,0,0,0,5],
+      [118,`廖宏茹`,1,1,1,3,1,247,0,1,1,1,1,1,1,90],
+      [119,`李俊婷`,1,1,1,7,1,283,1,1,1,0,0,1,1,77],
+      [120,`郭穎哲`,0,0,0,1,0,39,1,0,1,0,0,1,0,20],
+      [121,`張郁文`,0,0,0,1,0,45,0,0,0,0,0,1,0,5],
+      [122,`蔡俊華`,0,0,0,1,0,60,0,0,0,0,0,0,0,0],
+      [123,`廖家軒`,0,1,0,1,0,46,0,0,1,0,0,0,0,15],
+      [124,`徐傑倫`,1,0,1,8,0,31,0,0,0,0,1,0,0,35],
+      [125,`楊傑志`,0,0,0,1,0,54,0,0,0,0,0,0,0,0],
+      [126,`曾宇志`,1,0,0,1,0,59,1,0,1,0,0,0,0,27],
+      [127,`賴怡賢`,0,1,1,3,1,246,1,1,1,1,0,1,1,80],
+      [128,`張怡文`,1,0,0,1,0,63,0,0,1,0,0,0,0,17],
+      [129,`鄭穎婷`,0,0,1,2,1,315,1,1,1,1,0,1,1,70],
+      [130,`蔡佳軒`,0,0,0,1,0,64,0,0,0,0,0,0,0,0],
+      [131,`郭廷軒`,1,1,1,5,0,37,1,1,1,0,1,0,1,68],
+      [132,`謝思哲`,1,1,1,6,1,249,1,1,1,1,1,0,1,95],
+      [133,`曾怡威`,1,0,1,8,1,286,1,0,1,1,1,1,1,82],
+      [134,`林豪宇`,0,0,0,1,0,40,0,0,0,0,0,1,0,5],
+      [135,`蔡婷雯`,1,1,1,3,1,260,1,1,1,0,1,1,1,85],
+      [136,`謝偉慈`,0,0,0,1,0,37,0,0,1,0,0,0,0,5],
+      [137,`洪郁茹`,1,0,1,6,1,314,1,1,1,1,1,1,1,90],
+      [138,`曾家華`,1,0,1,5,1,358,0,1,1,1,0,1,1,72],
+      [139,`邱婷珊`,0,1,1,5,1,238,0,1,1,0,1,1,1,63],
+      [140,`吳郁萱`,1,0,0,1,0,56,0,0,1,0,0,0,0,17],
+      [141,`王郁玲`,1,1,1,6,1,281,1,1,1,0,0,0,1,72],
+      [142,`張穎華`,1,0,1,7,1,207,1,1,1,0,1,1,1,75],
+      [143,`吳冠婷`,0,0,0,1,0,52,0,0,0,0,0,1,0,5],
+      [144,`林雅豪`,0,0,0,1,0,66,0,0,0,0,0,0,0,0],
+      [145,`謝冠玲`,0,0,0,1,0,57,1,0,0,0,1,1,0,23],
+      [146,`鄭承哲`,1,1,1,6,1,208,1,1,1,1,0,0,1,87],
+      [147,`王穎翔`,0,0,0,1,0,47,0,0,0,0,0,0,0,0],
+      [148,`賴彥哲`,0,1,0,1,0,68,1,0,1,0,0,0,0,25],
+      [149,`劉妤賢`,0,1,0,1,1,153,0,0,1,0,0,1,0,32],
+      [150,`劉心明`,0,0,0,1,0,31,0,0,0,0,1,0,0,8],
+      [151,`曾怡志`,1,0,1,6,1,250,1,1,0,1,0,1,1,77],
+      [152,`曾偉賢`,1,0,1,6,1,160,0,1,1,0,0,1,1,57],
+      [153,`蔡穎誠`,0,0,0,1,0,35,0,0,1,0,0,0,0,5],
+      [154,`曾承賢`,0,0,0,1,0,59,0,0,1,0,0,0,0,5],
+      [155,`張冠華`,1,1,1,8,1,300,1,1,1,0,0,0,1,72],
+      [156,`張俊潔`,0,0,0,1,0,66,0,0,0,0,0,0,0,0],
+      [157,`黃思華`,0,0,0,1,0,51,1,0,0,1,0,0,0,25],
+      [158,`郭怡恩`,0,0,0,1,0,47,0,0,1,0,0,0,0,5],
+      [159,`林君明`,1,0,1,2,1,290,1,1,1,1,1,1,1,90],
+      [160,`黃廷茹`,1,0,1,6,0,59,0,1,1,1,1,1,1,68],
+      [161,`林廷華`,1,1,1,8,1,264,1,1,1,1,1,0,1,95],
+      [162,`吳傑宇`,1,0,0,1,1,278,0,0,0,0,0,0,0,24],
+      [163,`謝豪翔`,0,0,0,1,0,48,0,0,1,0,0,0,0,5],
+      [164,`徐俊華`,1,0,1,4,1,272,0,1,0,1,1,1,1,75],
+      [165,`吳廷明`,1,1,1,8,1,246,1,1,1,0,1,1,1,85],
+      [166,`黃豪慈`,1,1,0,1,1,340,1,1,1,1,1,1,1,85],
+      [167,`黃豪珊`,0,0,0,1,0,44,0,0,1,0,0,0,0,5],
+      [168,`蔡怡翔`,0,0,0,1,1,327,1,0,0,0,0,0,0,22],
+      [169,`謝傑宇`,0,0,1,8,0,47,1,0,0,0,0,0,0,25],
+      [170,`楊柏慈`,0,0,0,1,0,53,0,0,0,0,0,1,0,5],
+      [171,`李俊萱`,0,0,0,1,0,36,0,0,1,1,0,0,0,20],
+      [172,`賴萱珊`,1,0,1,7,1,231,1,1,0,1,0,1,1,77],
+      [173,`曾君軒`,0,0,0,1,0,49,1,0,0,0,0,1,0,15],
+      [174,`邱妤安`,1,1,1,7,0,44,1,0,1,0,1,1,1,65],
+      [175,`徐承威`,0,1,1,2,1,323,1,0,1,1,0,1,1,72],
+      [176,`吳宗婷`,0,0,0,1,0,39,0,0,0,0,0,0,0,0],
+      [177,`謝俊豪`,1,1,1,3,0,35,1,1,1,1,1,0,1,83],
+      [178,`徐穎珊`,1,1,1,2,1,233,1,0,1,1,1,1,1,92],
+      [179,`謝郁玲`,0,1,1,3,1,237,1,0,1,1,0,1,1,72],
+      [180,`郭郁志`,1,1,1,2,1,274,1,0,1,0,1,1,1,77],
+      [181,`吳心賢`,0,0,0,1,0,46,0,1,1,0,0,1,0,18],
+      [182,`洪翰宇`,0,0,0,1,0,20,0,0,1,0,0,1,0,10],
+      [183,`賴冠豪`,0,0,0,1,0,50,0,0,1,0,0,0,0,5],
+      [184,`張俊軒`,0,0,0,1,0,39,1,0,0,0,0,1,0,15],
+      [185,`徐傑賢`,0,0,0,1,0,40,0,0,0,0,1,0,0,8],
+      [186,`賴承珊`,1,1,1,3,1,275,1,0,0,0,1,0,1,67],
+      [187,`曾宏翔`,1,1,1,3,0,54,1,1,1,1,1,1,1,88],
+      [188,`王俊茹`,0,0,0,1,0,83,0,0,1,0,0,0,0,5],
+      [189,`洪君婷`,0,0,0,1,1,208,0,0,0,0,1,1,0,25],
+      [190,`洪家雯`,1,0,0,1,1,343,1,1,1,0,1,1,1,60],
+      [191,`陳冠珊`,0,0,0,1,0,54,0,0,0,0,0,0,0,0],
+      [192,`徐萱恩`,0,0,0,1,0,44,0,0,0,0,0,0,0,0],
+      [193,`劉宗志`,0,0,0,1,0,55,0,0,0,0,0,1,0,5],
+      [194,`廖傑賢`,1,1,0,1,0,77,1,1,0,1,1,1,1,68],
+      [195,`鄭雅婷`,0,0,0,1,0,63,0,0,0,0,0,0,0,0],
+      [196,`郭柏志`,0,0,0,1,0,65,0,0,0,0,0,1,0,5],
+      [197,`張彥威`,0,0,0,1,0,46,1,0,0,0,0,0,0,10],
+      [198,`洪婷潔`,1,1,1,8,1,231,1,0,1,1,0,1,1,84],
+      [199,`李怡志`,0,0,0,1,0,55,1,0,1,0,0,1,0,20],
+      [200,`陳思翔`,0,1,1,3,1,243,1,1,1,1,1,1,1,88]
     ];
 
-    const DATA = RAW_ROWS.map(r => ({
-      id: `CPT-` + String(r[0]).padStart(3, `0`),
-      zone: r[1],
-      lat: r[2],
-      lon: r[3],
-      time: TIMES[r[4]],
-      weather: WEATHERS[r[5]],
-      slope: r[6],
-      veg: r[7],
-      lux: r[8],
-      conflict: r[9],
-      parking: r[10],
-      trafficIdx: r[11],
-      naturalSurv: r[12],
-      dormVuln: r[13],
-      camBlind: r[14],
-      nightFog: r[15],
-      score: r[16],
-      level: LEVELS[r[17]],
-      levelIdx: r[17],
-      strategy: STRATEGIES[r[18]]
-    }));
-
-    const FACTOR_DEFS = [
-      { key: `slope`, name: `山坡／坡道死角`, desc: `龜山校區特有的階梯與彎道高差，容易產生視線遮蔽與反應盲點。`, advice: `加裝坡道廣角凸面鏡、轉角警示反光條與高流明感應燈具。` },
-      { key: `dormVuln`, name: `宿舍／租屋安全脆弱`, desc: `校外租屋巷弄門禁、外牆照明與深夜進出防護缺口。`, advice: `推動校外賃居安全認證、聯防愛心商店與夜歸通報點。` },
-      { key: `conflict`, name: `人車交織衝突`, desc: `接駁車、機車與行人共用窄道或路口未分隔，造成碰撞風險。`, advice: `劃設實體人行保護緣、標線型人行道與尖峰時段分流導引。` },
-      { key: `camBlind`, name: `監視器覆蓋盲區`, desc: `既有監視系統死角導致事後追查與即時嚇阻能力下降。`, advice: `於盲區補齊廣角攝影機並串聯校安中心 AI 影像異常偵測。` },
-      { key: `parking`, name: `臨停視線干擾`, desc: `汽機車違規臨時停靠遮蔽路口視距，特別影響轉彎安全。`, advice: `加強路口 10 公尺紅線執法、設置防撞軟柱與接送臨停專區。` },
-      { key: `naturalSurv`, name: `自然監視不足`, desc: `沿街缺少商店或透空視線，孤立感高且缺乏鄰里守望。`, advice: `改造圍牆穿透度、引入夜間明亮櫥窗與定期校警巡簽。` },
-      { key: `veg`, name: `植栽視線遮蔽`, desc: `濃密灌木與樹冠未定期修剪，阻擋路燈照明與行進視線。`, advice: `落實 CPTED「3–7 原則」：灌木低於 90 公分、樹冠高於 210 公分。` },
-      { key: `nightFog`, name: `夜間／雨霧風險放大`, desc: `桃園龜山多雨霧與深夜低照度環境，使路面濕滑與能見度銳減。`, advice: `導入防眩光暖白智慧路燈（隨天候自動調光）與防滑鋪面。` }
-    ];
-
-    let campusMap = null;
-    let markersLayer = null;
-    let timeWeatherChart = null;
-    let factorsChart = null;
-    let activeFactorKey = `slope`;
-    let savedScenarios = [];
-
-    function avg(arr) {
-      if (!arr.length) return 0;
-      return arr.reduce((s, v) => s + v, 0) / arr.length;
+    function padId(n) {
+      return `OBS-` + String(n).padStart(3, `0`);
     }
 
-    function riskClass(score) {
-      if (score >= 65) return { cls: `risk-high`, label: `高風險熱點(優先改造)`, color: `#b84a39` };
-      if (score >= 40) return { cls: `risk-mid`, label: `中風險熱點(強化巡檢)`, color: `#d99000` };
-      return { cls: `risk-low`, label: `低風險路段(常態維護)`, color: `#2b6e52` };
+    function getRiskText(score) {
+      if (score >= 70) return `高風險(警報)`;
+      if (score >= 40) return `中風險(關注)`;
+      return `低風險(正常)`;
     }
 
-    function initHeroKPIs() {
-      const meanAll = avg(DATA.map(d => d.score));
-      const highCount = DATA.filter(d => d.levelIdx === 2).length;
-      const dayMean = avg(DATA.filter(d => d.time === TIMES[0]).map(d => d.score));
-      const nightMean = avg(DATA.filter(d => d.time === TIMES[2]).map(d => d.score));
-      const lift = nightMean - dayMean;
+    const CASES = RAW_CASES.map(function (r) {
+      return {
+        idNum: r[0],
+        id: padId(r[0]),
+        name: r[1],
+        mask: r[2],
+        back: r[3],
+        multicard: r[4],
+        cards: r[5],
+        longtime: r[6],
+        seconds: r[7],
+        phone: r[8],
+        nobagcheck: r[9],
+        nobuy: r[10],
+        lookout: r[11],
+        midnight: r[12],
+        escape: r[13],
+        label: r[14],
+        score: r[15],
+        risk: getRiskText(r[15])
+      };
+    });
 
-      const elMean = document.getElementById(`kpi-mean-score`);
-      const elHigh = document.getElementById(`kpi-high-count`);
-      const elShare = document.getElementById(`kpi-high-share`);
-      const elLift = document.getElementById(`kpi-night-lift`);
-      if (elMean) elMean.textContent = meanAll.toFixed(1);
-      if (elHigh) elHigh.textContent = `${highCount} 筆`;
-      if (elShare) elShare.textContent = `佔全區樣本 ${((highCount / DATA.length) * 100).toFixed(1)}%（門檻 ≥ 65 分）`;
-      if (elLift) elLift.textContent = `+${lift.toFixed(1)} 分`;
-    }
-
-    function renderZoneCards(selectedZone) {
-      const container = document.getElementById(`zone-cards-container`);
-      if (!container) return;
-      const order = [`Z03`, `Z02`, `Z05`, `Z01`, `Z04`];
-      container.innerHTML = order.map(code => {
-        const rows = DATA.filter(d => d.zone === code);
-        const meanScore = avg(rows.map(r => r.score));
-        const highN = rows.filter(r => r.levelIdx === 2).length;
-        const rc = riskClass(meanScore);
-        const isActive = selectedZone === code ? `active` : ``;
-        return `
-          <button type="button" class="zone-card ${isActive}" onclick="selectZoneCard('${code}')">
-            <span class="zone-code">${code}｜${rows.length} 筆觀測</span>
-            <div class="zone-name">${ZONES[code].name}</div>
-            <div class="zone-score-row">
-              <span class="zone-score">${meanScore.toFixed(1)}</span>
-              <span class="risk-tag ${rc.cls}">高風險 ${highN} 筆</span>
-            </div>
-          </button>
-        `;
-      }).join(``);
-    }
-
-    function selectZoneCard(code) {
-      const sel = document.getElementById(`filter-zone`);
-      if (!sel) return;
-      sel.value = sel.value === code ? `ALL` : code;
-      applyExplorerFilters();
-    }
-
-    function resetExplorerFilters() {
-      const fz = document.getElementById(`filter-zone`);
-      const ft = document.getElementById(`filter-time`);
-      const fw = document.getElementById(`filter-weather`);
-      if (fz) fz.value = `ALL`;
-      if (ft) ft.value = `ALL`;
-      if (fw) fw.value = `ALL`;
-      applyExplorerFilters();
-    }
-
-    function initMap() {
-      const mapEl = document.getElementById(`campus-map`);
-      if (!mapEl || typeof L === `undefined`) return;
-      campusMap = L.map(`campus-map`, {
-        center: [24.9883, 121.3415],
-        zoom: 16,
-        minZoom: 15,
-        maxZoom: 18,
-        scrollWheelZoom: false
-      });
-      campusMap.attributionControl.setPrefix(false);
-      campusMap.attributionControl.addAttribution(`龜山校區實地空間座標示意（無圖磚幾何模式）`);
-
-      // Draw schematic zone boundary rings
-      Object.keys(ZONES).forEach(code => {
-        const pts = DATA.filter(d => d.zone === code);
-        const cLat = avg(pts.map(p => p.lat));
-        const cLon = avg(pts.map(p => p.lon));
-        L.circle([cLat, cLon], {
-          radius: 75,
-          color: `#1f4e5f`,
-          weight: 1.5,
-          dashArray: `5 4`,
-          fillColor: `#1f4e5f`,
-          fillOpacity: 0.06
-        }).addTo(campusMap).bindTooltip(`${code} ${ZONES[code].short}`, {
-          permanent: true,
-          direction: `top`,
-          offset: [0, -10]
-        });
-      });
-
-      markersLayer = L.layerGroup().addTo(campusMap);
-    }
-
-    function updateMapPoints(filtered) {
-      if (!campusMap || !markersLayer) return;
-      markersLayer.clearLayers();
-      filtered.forEach(d => {
-        const rc = riskClass(d.score);
-        L.circleMarker([d.lat, d.lon], {
-          radius: d.levelIdx === 2 ? 7.5 : 5.5,
-          color: `#17181a`,
-          weight: d.levelIdx === 2 ? 1.5 : 0.8,
-          fillColor: rc.color,
-          fillOpacity: 0.85
-        }).bindPopup(`
-          <div style="font-family:var(--font-body); min-width:210px;">
-            <strong style="font-size:0.95rem;">${d.id}｜${ZONES[d.zone].name}</strong><br>
-            <span style="color:#56585c; font-size:0.82rem;">${d.time} ・ ${d.weather}</span><br>
-            <div style="margin:6px 0; font-weight:700;">風險分數：${d.score.toFixed(1)}（${d.level}）</div>
-            <div style="font-size:0.8rem;">照度指數：${d.lux} ｜ 交通衝突：${d.trafficIdx}</div>
-            <div style="font-size:0.8rem; margin-top:4px; color:#1f4e5f;">建議：${d.strategy}</div>
-          </div>
-        `).addTo(markersLayer);
-      });
-      if (filtered.length > 0 && filtered.length < 300) {
-        const bounds = L.latLngBounds(filtered.map(d => [d.lat, d.lon]));
-        campusMap.fitBounds(bounds, { padding: [35, 35], maxZoom: 17 });
-      } else if (filtered.length === 300) {
-        campusMap.setView([24.9883, 121.3415], 16);
+    /* ============================================================
+       2. DECISION TREE RULES & LOGISTIC REGRESSION CALIBRATION
+       ============================================================ */
+    const TREE_RULES = [
+      {
+        id: `branch-1`,
+        code: `分支 01`,
+        title: `頻繁看手機 ＋ 遮掩/背對/長時間佔用（總分 ≥ 43）`,
+        conditionText: `頻繁查看手機 = 1 且 (過度遮掩 = 1 或 刻意背對鏡頭 = 1 或 長時間佔用機台 = 1) 且 AI 風險總分 ≥ 43`,
+        verdict: `判定：高機率車手`,
+        verdictClass: `danger`,
+        desc: `這是最核心的車手行為組合：一面依照手機通訊軟體指令操作，一面以遮掩姿態或超長操作時間領款。系統藉此捕捉絕大多數典型與中風險車手。`,
+        sampleIds: [3, 4, 6, 19],
+        matchFn: function (c) {
+          return c.phone === 1 && (c.mask === 1 || c.back === 1 || c.longtime === 1) && c.score >= 43;
+        }
+      },
+      {
+        id: `branch-2`,
+        code: `分支 02`,
+        title: `無頻繁看手機，但「多張卡 ＋ 遮掩 ＋ 佔用/把風」`,
+        conditionText: `頻繁查看手機 = 0 且 持有多張提款卡 = 1 且 過度遮掩 = 1 且 (長時間佔用 = 1 或 異常聯絡把風 = 1)`,
+        verdict: `判定：高機率車手`,
+        verdictClass: `danger`,
+        desc: `針對「事先已記下指令、不低頭看手機」的熟手型車手：只要同時手持多張卡、刻意遮掩且長時間操作或有人把風，模型仍能精準攔截。`,
+        sampleIds: [47, 118, 138, 152, 160, 164],
+        matchFn: function (c) {
+          return c.phone === 0 && c.multicard === 1 && c.mask === 1 && (c.longtime === 1 || c.lookout === 1);
+        }
+      },
+      {
+        id: `branch-3`,
+        code: `分支 03`,
+        title: `刻意背對鏡頭 ＋ 多張提款卡 ＋ 跨日高風險/把風（總分 ≥ 55）`,
+        conditionText: `刻意背對鏡頭 = 1 且 持有多張提款卡 = 1 且 (跨日高風險時段 = 1 或 異常聯絡與把風 = 1) 且 總分 ≥ 55`,
+        verdict: `判定：高機率車手`,
+        verdictClass: `danger`,
+        desc: `針對刻意躲避超商與機台上方監視器的行為群聚，結合跨日提款限額重置時段或店外接頭把風，呈現極高的犯案指向性。`,
+        sampleIds: [45, 61, 62, 139],
+        matchFn: function (c) {
+          return c.back === 1 && c.multicard === 1 && (c.midnight === 1 || c.lookout === 1) && c.score >= 55;
+        }
+      },
+      {
+        id: `branch-4`,
+        code: `分支 04`,
+        title: `高度邊界觀察：過度遮掩 ＋ 多張卡（無手機回報與把風）`,
+        conditionText: `過度遮掩 = 1 且 持有多張提款卡 = 1 且 頻繁看手機 = 0 且 異常聯絡把風 = 0 且 長時間佔用 = 0`,
+        verdict: `判定：邊界觀察個案（需人工複核）`,
+        verdictClass: `warning`,
+        desc: `例如 OBS-079 陳廷軒（幫家人代領 8 張卡）即落於此處。公共行政 AI 治理強調「不單憑單一高風險條件直接定罪」，須提示邊界複核。`,
+        sampleIds: [45, 79, 124],
+        matchFn: function (c) {
+          return c.mask === 1 && c.multicard === 1 && c.phone === 0 && c.lookout === 0 && c.longtime === 0;
+        }
+      },
+      {
+        id: `branch-5`,
+        code: `分支 05`,
+        title: `其餘單一或偶發行為（總分 < 40）`,
+        conditionText: `未觸發以上複合高風險群聚且 AI 風險總分 < 40（例如單純進店不買東西、偶爾查看手機或夜間領款）`,
+        verdict: `判定：一般民眾`,
+        verdictClass: `positive`,
+        desc: `包含佔用機台但純屬操作不熟、或僅戴口罩進店直接領款的正常民眾，有效維持低誤報率。`,
+        sampleIds: [1, 9, 15, 168],
+        matchFn: function (c) {
+          const hitHigh = (c.phone === 1 && (c.mask === 1 || c.back === 1 || c.longtime === 1) && c.score >= 43) ||
+                          (c.phone === 0 && c.multicard === 1 && c.mask === 1 && (c.longtime === 1 || c.lookout === 1)) ||
+                          (c.back === 1 && c.multicard === 1 && (c.midnight === 1 || c.lookout === 1) && c.score >= 55);
+          return !hitHigh && c.score < 40;
+        }
       }
-      setTimeout(() => { if (campusMap) campusMap.invalidateSize(); }, 50);
-    }
+    ];
 
-    function updateTimeWeatherChart(zoneVal) {
-      const canvas = document.getElementById(`timeWeatherChart`);
-      if (!canvas || typeof Chart === `undefined`) return;
-      const subset = zoneVal === `ALL` ? DATA : DATA.filter(d => d.zone === zoneVal);
+    /* Calibrate Logistic Regression parameters in real time on the 200 cases */
+    let lrWeights = { bias: -4.2, features: [] };
 
-      const datasets = WEATHERS.map((w, idx) => {
-        const colors = [`#1f4e5f`, `#d99000`, `#b84a39`];
-        return {
-          label: w,
-          backgroundColor: colors[idx],
-          borderRadius: 3,
-          data: TIMES.map(t => {
-            const cells = subset.filter(d => d.time === t && d.weather === w);
-            return cells.length ? Number(avg(cells.map(c => c.score)).toFixed(1)) : 0;
-          })
-        };
-      });
+    function calibrateLogisticRegression() {
+      const dim = 12; // 10 binary features + scaled seconds + scaled cards
+      const w = new Array(dim).fill(0);
+      let b = -2.5;
+      const lr = 0.35;
+      const reg = 0.65;
+      const n = CASES.length;
 
-      if (timeWeatherChart) {
-        timeWeatherChart.data.datasets = datasets;
-        timeWeatherChart.update();
-      } else {
-        timeWeatherChart = new Chart(canvas.getContext(`2d`), {
-          type: `bar`,
-          data: {
-            labels: [`日間 (07–17)`, `傍晚尖峰 (17–20)`, `深夜 (20–02)`],
-            datasets: datasets
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 12 } } }
-            },
-            scales: {
-              y: { beginAtZero: true, max: 85, title: { display: true, text: `平均 CPTED 風險分數` } }
-            }
+      function extractX(c) {
+        return [
+          c.mask, c.back, c.multicard, c.longtime, c.phone,
+          c.nobagcheck, c.nobuy, c.lookout, c.midnight, c.escape,
+          (c.seconds - 115) / 100,
+          (c.cards - 2.4) / 2.2
+        ];
+      }
+
+      for (let iter = 0; iter < 180; iter++) {
+        const gradW = new Array(dim).fill(0);
+        let gradB = 0;
+        for (let i = 0; i < n; i++) {
+          const c = CASES[i];
+          const x = extractX(c);
+          let z = b;
+          for (let j = 0; j < dim; j++) z += w[j] * x[j];
+          const p = 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, z))));
+          const err = p - c.label;
+          gradB += err;
+          for (let j = 0; j < dim; j++) {
+            gradW[j] += err * x[j];
           }
-        });
-      }
-    }
-
-    function applyExplorerFilters() {
-      const fz = document.getElementById(`filter-zone`);
-      const ft = document.getElementById(`filter-time`);
-      const fw = document.getElementById(`filter-weather`);
-      const zoneVal = fz ? fz.value : `ALL`;
-      const timeVal = ft ? ft.value : `ALL`;
-      const weatherVal = fw ? fw.value : `ALL`;
-
-      renderZoneCards(zoneVal);
-
-      const filtered = DATA.filter(d => {
-        if (zoneVal !== `ALL` && d.zone !== zoneVal) return false;
-        if (timeVal !== `ALL` && d.time !== timeVal) return false;
-        if (weatherVal !== `ALL` && d.weather !== weatherVal) return false;
-        return true;
-      });
-
-      const badge = document.getElementById(`explorer-count-badge`);
-      if (badge) badge.textContent = `目前顯示：${filtered.length} / 300 筆`;
-      const tablePill = document.getElementById(`table-count-pill`);
-      if (tablePill) tablePill.textContent = `${filtered.length} 筆符合`;
-
-      updateMapPoints(filtered);
-      updateTimeWeatherChart(zoneVal);
-
-      // Insight box
-      const box = document.getElementById(`explorer-insight-box`);
-      if (box) {
-        if (!filtered.length) {
-          box.innerHTML = `<strong>無符合樣本</strong>：請放寬時段或天候篩選條件以檢視實測紀錄。`;
-        } else {
-          const m = avg(filtered.map(d => d.score));
-          const h = filtered.filter(d => d.levelIdx === 2).length;
-          const topStrat = filtered[0].strategy;
-          const title = zoneVal === `ALL` ? `全區篩選樣本` : `${zoneVal} ${ZONES[zoneVal].name}`;
-          box.innerHTML = `<strong>${title}（N = ${filtered.length}）</strong>：平均風險 <strong>${m.toFixed(1)}</strong> 分，高風險優先改造佔 <strong>${h} 筆</strong>。首要常見對策包含「${topStrat}」。`;
+        }
+        b -= lr * (gradB / n);
+        for (let j = 0; j < dim; j++) {
+          w[j] -= lr * ((gradW[j] + reg * w[j]) / n);
         }
       }
-
-      // Update sample table (top 15 highest risk)
-      const tbody = document.getElementById(`sample-table-body`);
-      if (tbody) {
-        const sorted = [...filtered].sort((a, b) => b.score - a.score).slice(0, 15);
-        tbody.innerHTML = sorted.map(d => {
-          const rc = riskClass(d.score);
-          return `
-            <tr>
-              <td style="font-family:var(--font-label); font-weight:600;">${d.id}</td>
-              <td>${d.zone} ${ZONES[d.zone].short}</td>
-              <td>${d.time.split(`(`)[0]}</td>
-              <td>${d.weather}</td>
-              <td>${d.lux}</td>
-              <td>${d.trafficIdx}</td>
-              <td style="font-weight:700;">${d.score.toFixed(1)}</td>
-              <td><span class="risk-tag ${rc.cls}">${d.level.split(`(`)[0]}</span></td>
-              <td>${d.strategy}</td>
-            </tr>
-          `;
-        }).join(``);
-      }
+      lrWeights = { bias: b, features: w };
     }
 
-    function computeFactorStats() {
-      return FACTOR_DEFS.map(f => {
-        const withF = DATA.filter(d => d[f.key] === 1);
-        const withoutF = DATA.filter(d => d[f.key] === 0);
-        const mean1 = avg(withF.map(d => d.score));
-        const mean0 = avg(withoutF.map(d => d.score));
-        const lift = mean1 - mean0;
-        const rate = (withF.length / DATA.length) * 100;
-        return { ...f, count: withF.length, rate, mean1, mean0, lift };
-      }).sort((a, b) => b.lift - a.lift);
+    function predictLogisticProb(stateObj) {
+      const x = [
+        stateObj.mask, stateObj.back, stateObj.multicard, stateObj.longtime, stateObj.phone,
+        stateObj.nobagcheck, stateObj.nobuy, stateObj.lookout, stateObj.midnight, stateObj.escape,
+        (stateObj.seconds - 115) / 100,
+        (stateObj.cards - 2.4) / 2.2
+      ];
+      let z = lrWeights.bias;
+      for (let j = 0; j < x.length; j++) {
+        z += (lrWeights.features[j] || 0) * x[j];
+      }
+      return 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, z))));
     }
 
-    function initFactorsSection() {
-      const stats = computeFactorStats();
-      const maxLift = Math.max(...stats.map(s => s.lift), 1);
+    /* ============================================================
+       3. APP STATE
+       ============================================================ */
+    let activeFeatureKey = `phone`;
+    let activeRuleId = `branch-1`;
+    let selectedDetailId = 79;
 
-      const listEl = document.getElementById(`factor-list-container`);
-      if (listEl) {
-        listEl.innerHTML = stats.map(s => {
-          const pct = Math.max(8, (s.lift / maxLift) * 100);
-          const isActive = s.key === activeFactorKey ? `active` : ``;
-          return `
-            <button type="button" class="factor-item ${isActive}" onclick="selectFactor('${s.key}')">
-              <div class="factor-head">
-                <span>${s.name}（出現率 ${s.rate.toFixed(0)}%）</span>
-                <span class="factor-lift">+${s.lift.toFixed(1)} 分</span>
-              </div>
-              <div class="factor-bar-track"><div class="factor-bar-fill" style="width:${pct.toFixed(0)}%;"></div></div>
-            </button>
-          `;
-        }).join(``);
-      }
+    const simState = {
+      labelContext: `自訂模擬情境`,
+      seconds: 48,
+      cards: 1,
+      mask: 0,
+      back: 0,
+      multicard: 0,
+      longtime: 0,
+      phone: 0,
+      nobagcheck: 0,
+      nobuy: 1,
+      lookout: 0,
+      midnight: 0,
+      escape: 0
+    };
 
-      const canvas = document.getElementById(`factorsChart`);
-      if (canvas && typeof Chart !== `undefined`) {
-        const labels = stats.map(s => s.name);
-        const lifts = stats.map(s => Number(s.lift.toFixed(2)));
-        const colors = stats.map(s => s.key === activeFactorKey ? `#d99000` : `#1f4e5f`);
+    let savedLogs = [];
+    let filteredCases = CASES.slice();
+    let currentPage = 1;
+    const PAGE_SIZE = 15;
 
-        if (factorsChart) {
-          factorsChart.data.labels = labels;
-          factorsChart.data.datasets[0].data = lifts;
-          factorsChart.data.datasets[0].backgroundColor = colors;
-          factorsChart.update();
-        } else {
-          factorsChart = new Chart(canvas.getContext(`2d`), {
-            type: `bar`,
-            data: {
-              labels,
-              datasets: [{
-                label: `存在該缺陷時之平均風險推升幅 (ΔScore)`,
-                data: lifts,
-                backgroundColor: colors,
-                borderRadius: 3
-              }]
-            },
-            options: {
-              indexAxis: `y`,
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { display: false } },
-              scales: {
-                x: { beginAtZero: true, title: { display: true, text: `CPTED 風險分數平均增加量 (Δ 分)` } }
-              }
-            }
-          });
-        }
-      }
-
-      const current = stats.find(s => s.key === activeFactorKey) || stats[0];
-      const detailEl = document.getElementById(`factor-detail-box`);
-      if (detailEl && current) {
-        const zoneCounts = Object.keys(ZONES).map(z => {
-          const zRows = DATA.filter(d => d.zone === z);
-          const pct = (zRows.filter(d => d[current.key] === 1).length / zRows.length) * 100;
-          return { z, pct };
-        }).sort((a, b) => b.pct - a.pct);
-        const topZ = zoneCounts[0];
-        detailEl.innerHTML = `
-          <strong>${current.name}</strong>：全區出現 ${current.count} 次（平均風險 ${current.mean1.toFixed(1)} vs. 無缺失 ${current.mean0.toFixed(1)} 分）。<br>
-          <span style="color:var(--on-surface-variant); font-size:0.875rem;">
-            ${current.desc} 最集中於 <strong>${topZ.z} ${ZONES[topZ.z].short}</strong>（發生率 ${topZ.pct.toFixed(0)}%）。治理建議：${current.advice}
-          </span>
-        `;
-      }
-    }
-
-    function selectFactor(key) {
-      activeFactorKey = key;
-      initFactorsSection();
-    }
-
-    // Dual-input slider/number sync
-    function syncLuxFromSlider(val) {
-      const numEl = document.getElementById(`sim-lux-num`);
-      if (numEl) numEl.value = val;
-      updateSimulation();
-    }
-    function syncLuxFromNumber(val) {
-      const clamped = Math.max(10, Math.min(100, Number(val) || 10));
-      const sliderEl = document.getElementById(`sim-lux-slider`);
-      if (sliderEl) sliderEl.value = clamped;
-      updateSimulation();
-    }
-
-    function getSimControls() {
-      return {
-        zone: document.getElementById(`sim-zone`)?.value || `Z03`,
-        time: document.getElementById(`sim-time`)?.value || TIMES[2],
-        weather: document.getElementById(`sim-weather`)?.value || WEATHERS[2],
-        targetLux: Number(document.getElementById(`sim-lux-slider`)?.value || 75),
-        lighting: Boolean(document.getElementById(`strat-lighting`)?.checked),
-        traffic: Boolean(document.getElementById(`strat-traffic`)?.checked),
-        cctv: Boolean(document.getElementById(`strat-cctv`)?.checked),
-        dorm: Boolean(document.getElementById(`strat-dorm`)?.checked)
-      };
-    }
-
-    function computeSimulationMetrics(cfg) {
-      // Find matching real observations; fallback to zone + time if exact weather combo is sparse
-      let basis = DATA.filter(d => d.zone === cfg.zone && d.time === cfg.time && d.weather === cfg.weather);
-      if (basis.length < 3) {
-        basis = DATA.filter(d => d.zone === cfg.zone && d.time === cfg.time);
-      }
-      if (basis.length === 0) {
-        basis = DATA.filter(d => d.zone === cfg.zone);
-      }
-      const baseScore = avg(basis.map(d => d.score));
-      const baseLux = avg(basis.map(d => d.lux));
-      const slopeRate = avg(basis.map(d => d.slope));
-      const vegRate = avg(basis.map(d => d.veg));
-      const conflictRate = avg(basis.map(d => d.conflict));
-      const parkRate = avg(basis.map(d => d.parking));
-      const camRate = avg(basis.map(d => d.camBlind));
-      const dormRate = avg(basis.map(d => d.dormVuln));
-      const survRate = avg(basis.map(d => d.naturalSurv));
-
-      // Empirical reduction grounded in factor lift weights from the 300-row dataset
-      let reduction = 0;
-      if (cfg.targetLux > baseLux) {
-        reduction += Math.min(8.5, (cfg.targetLux - baseLux) * 0.14);
-      }
-      if (cfg.lighting) {
-        reduction += 12.5 * slopeRate + 6.5 * vegRate + 4.0;
-      }
-      if (cfg.traffic) {
-        reduction += 10.5 * conflictRate + 7.5 * parkRate + 2.5;
-      }
-      if (cfg.cctv) {
-        reduction += 9.5 * camRate + 3.0;
-      }
-      if (cfg.dorm) {
-        reduction += 11.0 * dormRate + 6.5 * survRate + 2.0;
-      }
-
-      const newScore = Math.max(8.0, Math.min(baseScore, baseScore - reduction));
-      return {
-        basisCount: basis.length,
-        baseScore,
-        baseLux,
-        newScore,
-        drop: baseScore - newScore
-      };
-    }
-
-    function updateSimulation() {
-      const cfg = getSimControls();
-      const res = computeSimulationMetrics(cfg);
-
-      const basisEl = document.getElementById(`sim-sample-basis`);
-      const baseScoreEl = document.getElementById(`sim-base-score`);
-      const newScoreEl = document.getElementById(`sim-new-score`);
-      const baseBadgeEl = document.getElementById(`sim-base-badge`);
-      const newBadgeEl = document.getElementById(`sim-new-badge`);
-      const bannerEl = document.getElementById(`sim-delta-banner`);
-      const deltaTextEl = document.getElementById(`sim-delta-text`);
-      const recEl = document.getElementById(`sim-recommendation`);
-
-      const baseRc = riskClass(res.baseScore);
-      const newRc = riskClass(res.newScore);
-
-      if (basisEl) basisEl.textContent = `依據 ${res.basisCount} 筆現場實測情境推估（基準照度 ${res.baseLux.toFixed(0)}）`;
-      if (baseScoreEl) baseScoreEl.textContent = res.baseScore.toFixed(1);
-      if (newScoreEl) newScoreEl.textContent = res.newScore.toFixed(1);
-      if (baseBadgeEl) baseBadgeEl.innerHTML = `<span class="risk-tag ${baseRc.cls}">${baseRc.label}</span>`;
-      if (newBadgeEl) newBadgeEl.innerHTML = `<span class="risk-tag ${newRc.cls}">${newRc.label}</span>`;
-
-      if (bannerEl && deltaTextEl) {
-        if (res.drop > 0.5) {
-          bannerEl.classList.remove(`neutral`);
-          const pctDrop = ((res.drop / res.baseScore) * 100).toFixed(0);
-          deltaTextEl.textContent = `預估風險下降 ${res.drop.toFixed(1)} 分（降幅 ${pctDrop}%）`;
-        } else {
-          bannerEl.classList.add(`neutral`);
-          deltaTextEl.textContent = `尚未套用額外改造措施，目前維持基準風險評估。`;
-        }
-      }
-
-      if (recEl) {
-        const picked = [];
-        if (cfg.lighting) picked.push(`智慧照明與坡道廣角鏡`);
-        if (cfg.traffic) picked.push(`人車動線分隔與臨停淨空`);
-        if (cfg.cctv) picked.push(`監視盲區補齊`);
-        if (cfg.dorm) picked.push(`宿舍夜歸聯防`);
-        if (picked.length === 0) {
-          recEl.textContent = `針對 ${cfg.zone}（${ZONES[cfg.zone].name}）在「${cfg.time}・${cfg.weather}」情境下，建議至少勾選「智慧照明」或「人車分隔」來測試對高風險因子的抑制效果。`;
-        } else {
-          recEl.textContent = `結合「${picked.join(`＋`)}」並將環境照度提升至 ${cfg.targetLux}，可將 ${ZONES[cfg.zone].short} 的複合風險由 ${res.baseScore.toFixed(1)} 分降至 ${res.newScore.toFixed(1)} 分（${newRc.label.split(`(`)[0]}），展現公共行政與精準警政的資源配置效益。`;
-        }
-      }
-    }
-
-    function applyBestPreset() {
-      const s1 = document.getElementById(`strat-lighting`);
-      const s2 = document.getElementById(`strat-traffic`);
-      const s3 = document.getElementById(`strat-cctv`);
-      const s4 = document.getElementById(`strat-dorm`);
-      const luxS = document.getElementById(`sim-lux-slider`);
-      const luxN = document.getElementById(`sim-lux-num`);
-      if (s1) s1.checked = true;
-      if (s2) s2.checked = true;
-      if (s3) s3.checked = true;
-      if (s4) s4.checked = true;
-      if (luxS) luxS.value = 90;
-      if (luxN) luxN.value = 90;
-      updateSimulation();
-    }
-
-    function clearStrategies() {
-      const s1 = document.getElementById(`strat-lighting`);
-      const s2 = document.getElementById(`strat-traffic`);
-      const s3 = document.getElementById(`strat-cctv`);
-      const s4 = document.getElementById(`strat-dorm`);
-      if (s1) s1.checked = false;
-      if (s2) s2.checked = false;
-      if (s3) s3.checked = false;
-      if (s4) s4.checked = false;
-      updateSimulation();
-    }
-
-    function renderSavedScenarios() {
-      const listEl = document.getElementById(`saved-scenarios-list`);
-      if (!listEl) return;
-      if (savedScenarios.length === 0) {
-        listEl.innerHTML = `<div style="font-size:0.85rem; color:var(--on-surface-variant); padding-top:var(--space-xs);">尚無已儲存提案。調整左側改造措施後點擊「儲存此改善提案」，即可保存您的校慶參訪治理紀錄。</div>`;
-        return;
-      }
-      listEl.innerHTML = savedScenarios.map((item, idx) => `
-        <div class="saved-item">
-          <div>
-            <strong>${item.zone} ${ZONES[item.zone].short}</strong>（${item.time.split(`(`)[0]}・${item.weather}）<br>
-            <span style="font-size:0.8rem; color:var(--on-surface-variant);">${item.note}</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:var(--space-sm);">
-            <span class="chip-gold">${item.baseScore.toFixed(1)} → ${item.newScore.toFixed(1)} 分</span>
-            <button type="button" class="btn btn-secondary" style="min-height:36px; padding:0 0.6rem; font-size:0.8rem;" onclick="removeSavedScenario(${idx})">移除</button>
-          </div>
-        </div>
-      `).join(``);
-    }
-
+    /* ============================================================
+       4. PERSISTENCE HELPERS (notebookAppApi)
+       ============================================================ */
     async function persistState() {
-      const cfg = getSimControls();
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try {
           await window.notebookAppApi.setAppState({
-            savedScenarios,
-            lastSimConfig: cfg
+            savedLogs: savedLogs,
+            simState: simState,
+            selectedDetailId: selectedDetailId
           });
         } catch (err) {
-          // Ignore storage error gracefully
+          /* ignore transient host errors */
         }
       }
     }
 
-    async function saveScenario() {
-      const cfg = getSimControls();
-      const res = computeSimulationMetrics(cfg);
-      const noteEl = document.getElementById(`alumni-note`);
-      const note = (noteEl && noteEl.value.trim()) ? noteEl.value.trim() : `校友參訪 CPTED 改善模擬`;
-      savedScenarios.unshift({
-        zone: cfg.zone,
-        time: cfg.time,
-        weather: cfg.weather,
-        baseScore: res.baseScore,
-        newScore: res.newScore,
-        note
+    /* ============================================================
+       5. SECTION 01 RENDER: FEATURE BARS & SCATTER PLOT
+       ============================================================ */
+    function computeFeatureStats(feat) {
+      const mules = CASES.filter(function (c) { return c.label === 1; });
+      const citizens = CASES.filter(function (c) { return c.label === 0; });
+      const mCnt = mules.filter(function (c) { return c[feat.key] === 1; }).length;
+      const cCnt = citizens.filter(function (c) { return c[feat.key] === 1; }).length;
+      const mPct = (mCnt / mules.length) * 100;
+      const cPct = (cCnt / citizens.length) * 100;
+      const lift = cPct > 0 ? (mPct / cPct) : 0;
+      return { mCnt: mCnt, cCnt: cCnt, mPct: mPct, cPct: cPct, lift: lift };
+    }
+
+    function renderFeatureBars() {
+      const container = document.getElementById(`feature-bars-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      FEATURES.forEach(function (feat) {
+        const st = computeFeatureStats(feat);
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `feature-row-btn` + (feat.key === activeFeatureKey ? ` is-active` : ``);
+        btn.setAttribute(`role`, `option`);
+        btn.setAttribute(`aria-selected`, feat.key === activeFeatureKey ? `true` : `false`);
+        btn.onclick = function () { selectFeature(feat.key); };
+
+        btn.innerHTML =
+          `<div class="feat-name-wrap">` +
+            `<span class="feat-name">${feat.name}</span>` +
+            `<span class="feat-weight">權重 +${feat.weight} 分</span>` +
+          `</div>` +
+          `<div class="feat-bars">` +
+            `<div class="bar-track-row">` +
+              `<div class="bar-track"><div class="bar-fill-mule" style="width: ${st.mPct.toFixed(1)}%"></div></div>` +
+              `<span class="bar-pct">${st.mPct.toFixed(1)}%</span>` +
+            `</div>` +
+            `<div class="bar-track-row">` +
+              `<div class="bar-track"><div class="bar-fill-citizen" style="width: ${st.cPct.toFixed(1)}%"></div></div>` +
+              `<span class="bar-pct">${st.cPct.toFixed(1)}%</span>` +
+            `</div>` +
+          `</div>` +
+          `<span class="feat-lift">${st.lift.toFixed(1)}x 倍數差</span>`;
+
+        container.appendChild(btn);
       });
-      if (savedScenarios.length > 5) savedScenarios = savedScenarios.slice(0, 5);
-      renderSavedScenarios();
-      await persistState();
-      const msgEl = document.getElementById(`sim-status-msg`);
-      if (msgEl) msgEl.textContent = `已儲存至您的參訪治理提案清單！`;
     }
 
-    async function removeSavedScenario(idx) {
-      savedScenarios.splice(idx, 1);
-      renderSavedScenarios();
-      await persistState();
+    function selectFeature(key) {
+      activeFeatureKey = key;
+      renderFeatureBars();
+      const feat = FEATURES.find(function (f) { return f.key === key; });
+      if (!feat) return;
+      const st = computeFeatureStats(feat);
+
+      const elTitle = document.getElementById(`insp-feat-title`);
+      const elWeight = document.getElementById(`insp-feat-weight`);
+      const elDesc = document.getElementById(`insp-feat-desc`);
+      const elMPct = document.getElementById(`insp-feat-mule-pct`);
+      const elMCnt = document.getElementById(`insp-feat-mule-cnt`);
+      const elCPct = document.getElementById(`insp-feat-cit-pct`);
+      const elCCnt = document.getElementById(`insp-feat-cit-cnt`);
+      const elLift = document.getElementById(`insp-feat-lift-note`);
+
+      if (elTitle) elTitle.textContent = feat.name;
+      if (elWeight) elWeight.textContent = `風險權重 +${feat.weight} 分`;
+      if (elDesc) elDesc.textContent = feat.desc;
+      if (elMPct) elMPct.textContent = `${st.mPct.toFixed(1)}%`;
+      if (elMCnt) elMCnt.textContent = `(${st.mCnt} / 70 筆)`;
+      if (elCPct) elCPct.textContent = `${st.cPct.toFixed(1)}%`;
+      if (elCCnt) elCCnt.textContent = `(${st.cCnt} / 130 筆)`;
+      if (elLift) elLift.textContent = `車手出現此特徵的機率為一般民眾的 ${st.lift.toFixed(1)} 倍。`;
     }
 
-    function exportDiagnosticCsv() {
-      const cfg = getSimControls();
-      const res = computeSimulationMetrics(cfg);
-      const rows = [
-        [`點位代碼`, `點位名稱`, `時段`, `天候`, `基準風險分數`, `模擬改造後分數`, `風險降幅`, `目標照度`],
-        [cfg.zone, ZONES[cfg.zone].name, cfg.time, cfg.weather, res.baseScore.toFixed(1), res.newScore.toFixed(1), res.drop.toFixed(1), cfg.targetLux]
-      ];
-      const csvContent = `\uFEFF` + rows.map(r => r.join(`,`)).join(`\n`);
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: csvContent,
-          contentType: `text/csv`,
-          encoding: `UTF-8`,
-          filename: `MCU_PA_CPTED_Simulation_${cfg.zone}.csv`
+    function renderScatterPlot() {
+      const svg = document.getElementById(`scatter-svg`);
+      if (!svg) return;
+      const W = 460, H = 250;
+      const padL = 36, padR = 16, padT = 18, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      function xPos(sec) { return padL + (Math.min(450, Math.max(0, sec)) / 450) * plotW; }
+      function yPos(cards, idNum) {
+        const jitter = ((idNum % 7) - 3) * 1.6;
+        return padT + plotH - ((cards - 0.5) / 8.2) * plotH + jitter;
+      }
+
+      let out = ``;
+      // Grid lines
+      [0, 150, 300, 450].forEach(function (sec) {
+        const x = xPos(sec).toFixed(1);
+        const isThresh = sec === 150;
+        out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="${isThresh ? `var(--data-2)` : `var(--outline-variant)`}" stroke-width="${isThresh ? `1.5` : `1`}" stroke-dasharray="${isThresh ? `4 3` : `2 3`}" />`;
+        out += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${sec}s</text>`;
+      });
+
+      [1, 2, 4, 6, 8].forEach(function (crd) {
+        const y = (padT + plotH - ((crd - 0.5) / 8.2) * plotH).toFixed(1);
+        const isThresh = crd === 2;
+        out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isThresh ? `var(--data-2)` : `var(--outline-variant)`}" stroke-width="${isThresh ? `1.5` : `1`}" stroke-dasharray="${isThresh ? `4 3` : `2 3`}" />`;
+        out += `<text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${crd}張</text>`;
+      });
+
+      // Threshold labels
+      out += `<text x="${xPos(150) + 4}" y="${padT + 10}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="600">≥150s</text>`;
+      out += `<text x="${W - padR - 4}" y="${(padT + plotH - ((2 - 0.5) / 8.2) * plotH - 5).toFixed(1)}" text-anchor="end" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="600">≥2張卡</text>`;
+
+      // Points (citizens first, then mules, then OBS-079 highlight)
+      CASES.forEach(function (c) {
+        const cx = xPos(c.seconds).toFixed(1);
+        const cy = yPos(c.cards, c.idNum).toFixed(1);
+        const fill = c.label === 1 ? `var(--data-4)` : `var(--data-1)`;
+        const r = c.idNum === 79 ? 5.5 : 3.4;
+        const opacity = c.idNum === 79 ? 1 : 0.78;
+        const stroke = c.idNum === 79 ? `var(--on-surface)` : `none`;
+        const strokeW = c.idNum === 79 ? 2 : 0;
+        out += `<circle class="scatter-dot" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeW}" onclick="inspectCaseFromScatter(${c.idNum})"><title>${c.id} ${c.name}｜${c.cards}張 / ${c.seconds}秒｜總分 ${c.score}</title></circle>`;
+      });
+
+      // Annotation for OBS-079
+      const ox = xPos(57);
+      const oy = yPos(8, 79);
+      out += `<line x1="${ox + 5}" y1="${oy + 2}" x2="${ox + 44}" y2="${oy + 12}" stroke="var(--on-surface)" stroke-width="1" />`;
+      out += `<text x="${ox + 47}" y="${oy + 16}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">OBS-079 陳廷軒 (民眾·8張/57s)</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    function inspectCaseFromScatter(idNum) {
+      selectDetailCase(idNum);
+      const sec = document.getElementById(`sec-explorer`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    /* ============================================================
+       6. SECTION 02 RENDER: DECISION TREE RULES
+       ============================================================ */
+    function renderTreeRules() {
+      const list = document.getElementById(`tree-rules-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      TREE_RULES.forEach(function (rule) {
+        const hits = CASES.filter(rule.matchFn);
+        const mules = hits.filter(function (c) { return c.label === 1; }).length;
+        const citizens = hits.length - mules;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `rule-btn` + (rule.id === activeRuleId ? ` is-active` : ``);
+        btn.setAttribute(`role`, `option`);
+        btn.setAttribute(`aria-selected`, rule.id === activeRuleId ? `true` : `false`);
+        btn.onclick = function () { selectTreeRule(rule.id); };
+
+        btn.innerHTML =
+          `<div class="rule-btn-head">` +
+            `<span class="rule-btn-title">${rule.code}｜${rule.title}</span>` +
+            `<span class="tag-chip slate">${hits.length} 筆（車手 ${mules} / 民眾 ${citizens}）</span>` +
+          `</div>` +
+          `<div class="rule-btn-cond">${rule.conditionText}</div>`;
+
+        list.appendChild(btn);
+      });
+    }
+
+    function selectTreeRule(ruleId) {
+      activeRuleId = ruleId;
+      renderTreeRules();
+      const rule = TREE_RULES.find(function (r) { return r.id === ruleId; });
+      if (!rule) return;
+
+      const hits = CASES.filter(rule.matchFn);
+      const mules = hits.filter(function (c) { return c.label === 1; }).length;
+      const citizens = hits.length - mules;
+      const purity = hits.length > 0 ? Math.round((Math.max(mules, citizens) / hits.length) * 100) : 0;
+
+      const elTitle = document.getElementById(`rule-insp-title`);
+      const elDesc = document.getElementById(`rule-insp-desc`);
+      const elBadge = document.getElementById(`rule-verdict-badge`);
+      const elHits = document.getElementById(`rule-insp-hits`);
+      const elSplit = document.getElementById(`rule-insp-split`);
+      const elPurity = document.getElementById(`rule-insp-purity`);
+      const elNote = document.getElementById(`rule-insp-note`);
+      const elChips = document.getElementById(`rule-sample-chips`);
+
+      if (elTitle) elTitle.textContent = `${rule.code}｜${rule.title}`;
+      if (elDesc) elDesc.textContent = rule.desc;
+      if (elBadge) {
+        elBadge.textContent = rule.verdict;
+        elBadge.className = `tag-chip ${rule.verdictClass}`;
+      }
+      if (elHits) elHits.textContent = `${hits.length} 筆`;
+      if (elSplit) elSplit.textContent = `(${mules} 車手 / ${citizens} 民眾)`;
+      if (elPurity) elPurity.textContent = `${purity}%`;
+      if (elNote) {
+        elNote.textContent = rule.id === `branch-4` ? `人工複核邊界帶` : (rule.id === `branch-5` ? `安全正常通行` : `零誤報核心規則`);
+      }
+      if (elChips) {
+        elChips.innerHTML = ``;
+        rule.sampleIds.forEach(function (idNum) {
+          const c = CASES.find(function (item) { return item.idNum === idNum; });
+          if (!c) return;
+          const b = document.createElement(`button`);
+          b.type = `button`;
+          b.className = `case-jump-btn`;
+          b.textContent = `${c.id} ${c.name} (${c.score}分)`;
+          b.onclick = function () { loadCaseToSimulator(c.idNum, true); };
+          elChips.appendChild(b);
         });
       }
-      const msgEl = document.getElementById(`sim-status-msg`);
-      if (msgEl) msgEl.textContent = `已產生 CPTED 診斷試算 CSV 報告。`;
     }
 
-    async function bootApp() {
-      if (typeof lucide !== `undefined`) {
-        lucide.createIcons();
-      }
-      initHeroKPIs();
-      initMap();
-      applyExplorerFilters();
-      initFactorsSection();
+    /* ============================================================
+       7. SECTION 03: INTERACTIVE AI RISK SIMULATOR
+       ============================================================ */
+    function renderSimulatorToggles() {
+      const containerA = document.getElementById(`toggle-group-a`);
+      const containerB = document.getElementById(`toggle-group-b`);
+      if (!containerA || !containerB) return;
 
-      // Restore persisted state if available
+      function buildGroup(keys, target) {
+        target.innerHTML = ``;
+        keys.forEach(function (key) {
+          const feat = FEATURES.find(function (f) { return f.key === key; });
+          if (!feat) return;
+          const isOn = simState[key] === 1;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `toggle-card` + (isOn ? ` is-on` : ``);
+          btn.setAttribute(`aria-pressed`, isOn ? `true` : `false`);
+          btn.onclick = function () { toggleSimFeature(key); };
+          btn.innerHTML =
+            `<div class="toggle-card-top">` +
+              `<span class="toggle-card-name">${feat.name}</span>` +
+              `<span class="toggle-card-pts">+${feat.weight}</span>` +
+            `</div>` +
+            `<span class="toggle-card-desc">${feat.desc}</span>`;
+          target.appendChild(btn);
+        });
+      }
+
+      buildGroup(GROUP_A_KEYS, containerA);
+      buildGroup(GROUP_B_KEYS, containerB);
+    }
+
+    function syncSecondsFromSlider(val) {
+      const num = Math.max(15, Math.min(450, Number(val) || 15));
+      const numEl = document.getElementById(`input-seconds-num`);
+      if (numEl) numEl.value = num;
+      simState.seconds = num;
+      simState.longtime = num >= 150 ? 1 : 0;
+      simState.labelContext = `自訂模擬情境`;
+      renderSimulatorToggles();
+      updateSimulatorDiagnostic();
+    }
+
+    function syncSecondsFromNumber(val) {
+      const num = Math.max(15, Math.min(450, Number(val) || 15));
+      const sliderEl = document.getElementById(`slider-seconds`);
+      if (sliderEl) sliderEl.value = num;
+      simState.seconds = num;
+      simState.longtime = num >= 150 ? 1 : 0;
+      simState.labelContext = `自訂模擬情境`;
+      renderSimulatorToggles();
+      updateSimulatorDiagnostic();
+    }
+
+    function syncCardsFromSlider(val) {
+      const num = Math.max(1, Math.min(8, Number(val) || 1));
+      const numEl = document.getElementById(`input-cards-num`);
+      if (numEl) numEl.value = num;
+      simState.cards = num;
+      simState.multicard = num >= 2 ? 1 : 0;
+      simState.labelContext = `自訂模擬情境`;
+      renderSimulatorToggles();
+      updateSimulatorDiagnostic();
+    }
+
+    function syncCardsFromNumber(val) {
+      const num = Math.max(1, Math.min(8, Number(val) || 1));
+      const sliderEl = document.getElementById(`slider-cards`);
+      if (sliderEl) sliderEl.value = num;
+      simState.cards = num;
+      simState.multicard = num >= 2 ? 1 : 0;
+      simState.labelContext = `自訂模擬情境`;
+      renderSimulatorToggles();
+      updateSimulatorDiagnostic();
+    }
+
+    function toggleSimFeature(key) {
+      simState[key] = simState[key] === 1 ? 0 : 1;
+      if (key === `longtime`) {
+        simState.seconds = simState.longtime === 1 ? Math.max(155, simState.seconds) : Math.min(60, simState.seconds);
+        const sEl = document.getElementById(`slider-seconds`);
+        const nEl = document.getElementById(`input-seconds-num`);
+        if (sEl) sEl.value = simState.seconds;
+        if (nEl) nEl.value = simState.seconds;
+      }
+      if (key === `multicard`) {
+        simState.cards = simState.multicard === 1 ? Math.max(3, simState.cards) : 1;
+        const sEl = document.getElementById(`slider-cards`);
+        const nEl = document.getElementById(`input-cards-num`);
+        if (sEl) sEl.value = simState.cards;
+        if (nEl) nEl.value = simState.cards;
+      }
+      simState.labelContext = `自訂模擬情境`;
+      renderSimulatorToggles();
+      updateSimulatorDiagnostic();
+    }
+
+    function computeSimScore() {
+      let total = 0;
+      FEATURES.forEach(function (f) {
+        if (simState[f.key] === 1) total += f.weight;
+      });
+      return total;
+    }
+
+    function evaluateDecisionTreeForSim(score) {
+      const c = {
+        mask: simState.mask,
+        back: simState.back,
+        multicard: simState.multicard,
+        longtime: simState.longtime,
+        phone: simState.phone,
+        nobagcheck: simState.nobagcheck,
+        nobuy: simState.nobuy,
+        lookout: simState.lookout,
+        midnight: simState.midnight,
+        escape: simState.escape,
+        score: score
+      };
+      if (TREE_RULES[0].matchFn(c)) {
+        return { verdict: `判定為高機率車手（分支 01）`, reason: `頻繁查看手機並伴隨遮掩、背對或長時間佔用，且總分 ≥ 43。`, colorClass: `var(--error)` };
+      }
+      if (TREE_RULES[1].matchFn(c)) {
+        return { verdict: `判定為高機率車手（分支 02）`, reason: `雖無頻繁看手機，但同時符合多張卡＋過度遮掩＋長時間佔用或把風。`, colorClass: `var(--error)` };
+      }
+      if (TREE_RULES[2].matchFn(c)) {
+        return { verdict: `判定為高機率車手（分支 03）`, reason: `刻意背對鏡頭＋多張提款卡＋跨日高風險時段或把風，且總分 ≥ 55。`, colorClass: `var(--error)` };
+      }
+      if (TREE_RULES[3].matchFn(c)) {
+        return { verdict: `邊界觀察個案（分支 04｜建議人工複核）`, reason: `出現遮掩與多張提款卡，但無手機指揮與把風行為（類似 OBS-079 代領情境）。`, colorClass: `var(--warning)` };
+      }
+      if (score >= 40) {
+        return { verdict: `中風險關注（未達確定車手複合門檻）`, reason: `總分介於 40–69，建議結合行員現場關懷提問確認。`, colorClass: `var(--warning)` };
+      }
+      return { verdict: `判定為一般民眾（分支 05）`, reason: `僅含偶發單一行為，未達車手行為群聚門檻。`, colorClass: `var(--positive)` };
+    }
+
+    function updateSimulatorDiagnostic() {
+      const score = computeSimScore();
+      const prob = predictLogisticProb(simState) * 100;
+      const treeRes = evaluateDecisionTreeForSim(score);
+
+      const elCtx = document.getElementById(`sim-context-badge`);
+      const elScore = document.getElementById(`sim-total-score`);
+      const elBadge = document.getElementById(`sim-risk-badge`);
+      const elGauge = document.getElementById(`sim-gauge-fill`);
+      const elProb = document.getElementById(`sim-lr-prob`);
+      const elProbFill = document.getElementById(`sim-lr-fill`);
+      const elVerdict = document.getElementById(`sim-tree-verdict`);
+      const elReason = document.getElementById(`sim-tree-reason`);
+      const elChips = document.getElementById(`sim-triggered-chips`);
+
+      if (elCtx) elCtx.textContent = simState.labelContext;
+      if (elScore) elScore.textContent = String(score);
+
+      if (elBadge && elGauge) {
+        if (score >= 70) {
+          elBadge.textContent = `高風險(警報)`;
+          elBadge.className = `tag-chip danger`;
+          elGauge.className = `gauge-fill tier-high`;
+        } else if (score >= 40) {
+          elBadge.textContent = `中風險(關注)`;
+          elBadge.className = `tag-chip warning`;
+          elGauge.className = `gauge-fill tier-mid`;
+        } else {
+          elBadge.textContent = `低風險(正常)`;
+          elBadge.className = `tag-chip positive`;
+          elGauge.className = `gauge-fill tier-low`;
+        }
+        elGauge.style.width = `${score}%`;
+      }
+
+      if (elProb) elProb.textContent = `${prob.toFixed(1)}%`;
+      if (elProbFill) elProbFill.style.width = `${Math.min(100, Math.max(1, prob)).toFixed(1)}%`;
+
+      if (elVerdict) {
+        elVerdict.textContent = treeRes.verdict;
+        elVerdict.style.color = treeRes.colorClass;
+      }
+      if (elReason) elReason.textContent = treeRes.reason;
+
+      if (elChips) {
+        elChips.innerHTML = ``;
+        const activeFeats = FEATURES.filter(function (f) { return simState[f.key] === 1; });
+        if (activeFeats.length === 0) {
+          elChips.innerHTML = `<span class="tag-chip neutral">無異常行為特徵觸發（0 分）</span>`;
+        } else {
+          activeFeats.forEach(function (f) {
+            const sp = document.createElement(`span`);
+            sp.className = `tag-chip`;
+            sp.textContent = `${f.name} +${f.weight}`;
+            elChips.appendChild(sp);
+          });
+        }
+      }
+    }
+
+    function applyPreset(name) {
+      if (name === `normal`) {
+        simState.labelContext = `一般上班族領錢`;
+        simState.seconds = 48;
+        simState.cards = 1;
+        FEATURES.forEach(function (f) { simState[f.key] = 0; });
+        simState.nobuy = 1;
+      }
+      syncSimulatorInputsFromState();
+      const msg = document.getElementById(`sim-status-msg`);
+      if (msg) msg.textContent = ``;
+    }
+
+    function syncSimulatorInputsFromState() {
+      const sSec = document.getElementById(`slider-seconds`);
+      const nSec = document.getElementById(`input-seconds-num`);
+      const sCrd = document.getElementById(`slider-cards`);
+      const nCrd = document.getElementById(`input-cards-num`);
+      if (sSec) sSec.value = simState.seconds;
+      if (nSec) nSec.value = simState.seconds;
+      if (sCrd) sCrd.value = simState.cards;
+      if (nCrd) nCrd.value = simState.cards;
+      renderSimulatorToggles();
+      updateSimulatorDiagnostic();
+    }
+
+    function loadCaseToSimulator(idNum, shouldScroll) {
+      const c = CASES.find(function (item) { return item.idNum === idNum; });
+      if (!c) return;
+      simState.labelContext = `實測個案 ${c.id} ${c.name} (${c.label === 1 ? `真實車手` : `一般民眾`})`;
+      simState.seconds = c.seconds;
+      simState.cards = c.cards;
+      FEATURES.forEach(function (f) { simState[f.key] = c[f.key]; });
+      syncSimulatorInputsFromState();
+      const msg = document.getElementById(`sim-status-msg`);
+      if (msg) msg.textContent = `已載入 ${c.id} ${c.name} 之現場觀測特徵。`;
+      if (shouldScroll !== false) {
+        const el = document.getElementById(`sec-simulator`);
+        if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function loadRandomCase() {
+      const randIdx = Math.floor(Math.random() * CASES.length);
+      loadCaseToSimulator(CASES[randIdx].idNum, false);
+    }
+
+    /* Saved guest simulation logs */
+    function saveCurrentSimulation() {
+      const score = computeSimScore();
+      const prob = (predictLogisticProb(simState) * 100).toFixed(1);
+      const hitCount = FEATURES.filter(function (f) { return simState[f.key] === 1; }).length;
+      const entry = {
+        uid: Date.now(),
+        title: simState.labelContext,
+        score: score,
+        risk: getRiskText(score),
+        prob: prob,
+        hitCount: hitCount,
+        snapshot: Object.assign({}, simState)
+      };
+      savedLogs.unshift(entry);
+      if (savedLogs.length > 12) savedLogs.pop();
+      renderSavedLogs();
+      persistState();
+      const msg = document.getElementById(`sim-status-msg`);
+      if (msg) msg.textContent = `已儲存至下方「來賓測試紀錄」（總分 ${score} 分）。`;
+    }
+
+    function loadLogToSimulator(uid) {
+      const found = savedLogs.find(function (l) { return l.uid === uid; });
+      if (!found || !found.snapshot) return;
+      Object.assign(simState, found.snapshot);
+      syncSimulatorInputsFromState();
+    }
+
+    function clearSavedLogs(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清除`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `清除紀錄`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清除紀錄`;
+      savedLogs = [];
+      renderSavedLogs();
+      persistState();
+    }
+
+    function renderSavedLogs() {
+      const container = document.getElementById(`saved-logs-container`);
+      const clearBtn = document.getElementById(`btn-clear-logs`);
+      if (!container) return;
+
+      if (savedLogs.length === 0) {
+        if (clearBtn) clearBtn.style.display = `none`;
+        container.innerHTML =
+          `<div class="log-empty">` +
+            `<span>尚無儲存紀錄。調整上方特徵後按下「儲存本次模擬至展示紀錄」即可留存比較。</span>` +
+            `<button type="button" class="btn btn-secondary btn-sm" onclick="saveCurrentSimulation()">立即儲存目前情境</button>` +
+          `</div>`;
+        return;
+      }
+
+      if (clearBtn) clearBtn.style.display = `inline-flex`;
+      const grid = document.createElement(`div`);
+      grid.className = `log-list`;
+
+      savedLogs.forEach(function (item) {
+        const card = document.createElement(`div`);
+        card.className = `log-item`;
+        const tagCls = item.score >= 70 ? `danger` : (item.score >= 40 ? `warning` : `positive`);
+        card.innerHTML =
+          `<div class="log-item-top">` +
+            `<strong style="font-size: 0.875rem;">${item.title}</strong>` +
+            `<span class="tag-chip ${tagCls}">${item.score} 分</span>` +
+          `</div>` +
+          `<div style="font-size: 0.8125rem; color: var(--on-surface-variant);">` +
+            `${item.risk}｜迴歸機率 ${item.prob}%｜觸發 ${item.hitCount} 項特徵` +
+          `</div>` +
+          `<div style="margin-top: auto; padding-top: var(--space-xs);">` +
+            `<button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" onclick="loadLogToSimulator(${item.uid})">載入此紀錄</button>` +
+          `</div>`;
+        grid.appendChild(card);
+      });
+      container.innerHTML = ``;
+      container.appendChild(grid);
+    }
+
+    /* ============================================================
+       8. SECTION 04: 200-CASE EXPLORER & EXPORT
+       ============================================================ */
+    function applyExplorerFilters() {
+      const qEl = document.getElementById(`filter-search`);
+      const rEl = document.getElementById(`filter-risk`);
+      const lEl = document.getElementById(`filter-label`);
+      const sEl = document.getElementById(`filter-special`);
+
+      const q = qEl ? qEl.value.trim().toLowerCase() : ``;
+      const r = rEl ? rEl.value : `all`;
+      const l = lEl ? lEl.value : `all`;
+      const s = sEl ? sEl.value : `none`;
+
+      filteredCases = CASES.filter(function (c) {
+        if (q && c.id.toLowerCase().indexOf(q) === -1 && c.name.toLowerCase().indexOf(q) === -1) return false;
+        if (r === `high` && c.score < 70) return false;
+        if (r === `mid` && (c.score < 40 || c.score >= 70)) return false;
+        if (r === `low` && c.score >= 40) return false;
+        if (l !== `all` && String(c.label) !== l) return false;
+        if (s === `boundary` && !((c.label === 0 && c.score >= 30) || (c.label === 1 && c.score <= 55) || c.idNum === 79)) return false;
+        if (s === `citizen_multicard` && !(c.label === 0 && c.multicard === 1)) return false;
+        if (s === `citizen_longtime` && !(c.label === 0 && c.longtime === 1)) return false;
+        if (s === `has_lookout` && c.lookout !== 1) return false;
+        return true;
+      });
+
+      currentPage = 1;
+      renderExplorerTable();
+    }
+
+    function changeExplorerPage(delta) {
+      const totalPages = Math.max(1, Math.ceil(filteredCases.length / PAGE_SIZE));
+      currentPage = Math.max(1, Math.min(totalPages, currentPage + delta));
+      renderExplorerTable();
+    }
+
+    function renderExplorerTable() {
+      const tbody = document.getElementById(`explorer-tbody`);
+      const countLabel = document.getElementById(`explorer-count-label`);
+      const pageInfo = document.getElementById(`explorer-page-info`);
+      const prevBtn = document.getElementById(`btn-prev-page`);
+      const nextBtn = document.getElementById(`btn-next-page`);
+      if (!tbody) return;
+
+      const total = filteredCases.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageSlice = filteredCases.slice(startIdx, startIdx + PAGE_SIZE);
+
+      tbody.innerHTML = ``;
+      if (pageSlice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">無符合篩選條件的模擬紀錄，請放寬搜尋或篩選條件。</td></tr>`;
+      } else {
+        pageSlice.forEach(function (c) {
+          const tr = document.createElement(`tr`);
+          if (c.idNum === selectedDetailId) tr.className = `is-selected`;
+          tr.onclick = function () { selectDetailCase(c.idNum); };
+          const riskCls = c.score >= 70 ? `danger` : (c.score >= 40 ? `warning` : `positive`);
+          const lblText = c.label === 1 ? `車手 (1)` : `一般民眾 (0)`;
+          tr.innerHTML =
+            `<td class="num-cell"><strong>${c.id}</strong></td>` +
+            `<td>${c.name}</td>` +
+            `<td class="num-cell">${c.cards} 張</td>` +
+            `<td class="num-cell">${c.seconds} 秒</td>` +
+            `<td class="num-cell"><strong>${c.score}</strong></td>` +
+            `<td><span class="tag-chip ${riskCls}">${c.risk}</span></td>` +
+            `<td>${lblText}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      if (countLabel) {
+        if (total === 0) {
+          countLabel.textContent = `共 0 筆符合`;
+        } else {
+          countLabel.textContent = `顯示第 ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, total)} 筆，共 ${total} 筆符合`;
+        }
+      }
+      if (pageInfo) pageInfo.textContent = `${currentPage} / ${totalPages}`;
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    function selectDetailCase(idNum) {
+      selectedDetailId = idNum;
+      renderExplorerTable();
+      const c = CASES.find(function (item) { return item.idNum === idNum; });
+      if (!c) return;
+
+      const elId = document.getElementById(`detail-case-id`);
+      const elRisk = document.getElementById(`detail-risk-tag`);
+      const elName = document.getElementById(`detail-case-name`);
+      const elActual = document.getElementById(`detail-actual-label`);
+      const elScore = document.getElementById(`detail-score`);
+      const elCardsSec = document.getElementById(`detail-cards-sec`);
+      const elList = document.getElementById(`detail-features-list`);
+
+      if (elId) elId.textContent = c.id;
+      if (elRisk) {
+        elRisk.textContent = c.risk;
+        elRisk.className = `tag-chip ` + (c.score >= 70 ? `danger` : (c.score >= 40 ? `warning` : `positive`));
+      }
+      if (elName) elName.textContent = c.name;
+      if (elActual) elActual.textContent = `實際標籤：${c.label === 1 ? `詐騙車手 (1)` : `一般民眾 (0)`}`;
+      if (elScore) elScore.textContent = `${c.score} / 100`;
+      if (elCardsSec) elCardsSec.textContent = `${c.cards} 張 / ${c.seconds} 秒`;
+
+      if (elList) {
+        elList.innerHTML = ``;
+        const orderKeys = [`lookout`, `multicard`, `mask`, `longtime`, `back`, `phone`, `nobagcheck`, `midnight`, `nobuy`, `escape`];
+        orderKeys.forEach(function (k) {
+          const f = FEATURES.find(function (item) { return item.key === k; });
+          if (!f) return;
+          const hit = c[k] === 1;
+          const row = document.createElement(`div`);
+          row.className = `detail-feat-item` + (hit ? ` is-hit` : ``);
+          row.innerHTML = `<span>${f.name}</span><span>${hit ? `+` + f.weight : `0`}</span>`;
+          elList.appendChild(row);
+        });
+      }
+    }
+
+    function loadSelectedDetailToSim() {
+      loadCaseToSimulator(selectedDetailId, true);
+    }
+
+    function exportFilteredCsv() {
+      const headers = [`編號`, `模擬姓名`, `過度遮掩`, `刻意背對鏡頭`, `持有多張提款卡`, `操作卡片張數`, `長時間佔用機台`, `操作時間(秒)`, `頻繁查看手機`, `未清點快速塞包`, `進店不買東西`, `異常聯絡與把風`, `跨日高風險時段`, `易逃逸超商區位`, `實際標籤`, `AI風險總分`, `風險等級判定`];
+      const rows = [headers.join(`,`)];
+      filteredCases.forEach(function (c) {
+        rows.push([
+          c.id, c.name, c.mask, c.back, c.multicard, c.cards, c.longtime, c.seconds,
+          c.phone, c.nobagcheck, c.nobuy, c.lookout, c.midnight, c.escape,
+          c.label, c.score, c.risk
+        ].join(`,`));
+      });
+      const csvStr = `\uFEFF` + rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvStr,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `mcu_pa_atm_mule_filtered_${filteredCases.length}.csv`
+        });
+      }
+    }
+
+    /* ============================================================
+       9. DYNAMIC SUMMARY STATS & SCROLL REVEAL
+       ============================================================ */
+    function updateHeaderStatsFromData() {
+      const mules = CASES.filter(function (c) { return c.label === 1; });
+      const citizens = CASES.filter(function (c) { return c.label === 0; });
+      const avgMuleSec = Math.round(mules.reduce(function (s, c) { return s + c.seconds; }, 0) / mules.length);
+      const avgCitSec = Math.round(citizens.reduce(function (s, c) { return s + c.seconds; }, 0) / citizens.length);
+      const avgMuleCards = (mules.reduce(function (s, c) { return s + c.cards; }, 0) / mules.length).toFixed(1);
+      const avgCitCards = (citizens.reduce(function (s, c) { return s + c.cards; }, 0) / citizens.length).toFixed(1);
+
+      const highCases = CASES.filter(function (c) { return c.score >= 70; });
+      const highMules = highCases.filter(function (c) { return c.label === 1; }).length;
+      const highPrec = highCases.length > 0 ? Math.round((highMules / highCases.length) * 100) : 100;
+
+      const elTime = document.getElementById(`kpi-avg-time`);
+      const elCards = document.getElementById(`kpi-avg-cards`);
+      const elPrec = document.getElementById(`kpi-high-precision`);
+      const elHighSub = document.getElementById(`kpi-high-sub`);
+
+      if (elTime) elTime.textContent = `${avgMuleSec}s vs. ${avgCitSec}s`;
+      if (elCards) elCards.textContent = `車手平均操作卡片 ${avgMuleCards} 張 · 一般民眾平均 ${avgCitCards} 張`;
+      if (elPrec) elPrec.textContent = `${highPrec}%`;
+      if (elHighSub) elHighSub.textContent = `${highCases.length} 筆高風險警報案例中 ${highMules} 筆為真實車手，零誤報`;
+    }
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) return;
+      sections.forEach(function (sec) { sec.classList.add(`is-pending`); });
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-pending`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    /* ============================================================
+       10. INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      calibrateLogisticRegression();
+      updateHeaderStatsFromData();
+      selectFeature(`phone`);
+      renderScatterPlot();
+      selectTreeRule(`branch-1`);
+      applyPreset(`normal`);
+      applyExplorerFilters();
+      selectDetailCase(79);
+      initScrollReveal();
+
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
-          const state = await window.notebookAppApi.getAppState();
-          if (state) {
-            if (Array.isArray(state.savedScenarios)) {
-              savedScenarios = state.savedScenarios;
-            }
-            if (state.lastSimConfig) {
-              const c = state.lastSimConfig;
-              const sz = document.getElementById(`sim-zone`);
-              const st = document.getElementById(`sim-time`);
-              const sw = document.getElementById(`sim-weather`);
-              const sl = document.getElementById(`sim-lux-slider`);
-              const sn = document.getElementById(`sim-lux-num`);
-              if (sz && c.zone) sz.value = c.zone;
-              if (st && c.time) st.value = c.time;
-              if (sw && c.weather) sw.value = c.weather;
-              if (sl && c.targetLux) sl.value = c.targetLux;
-              if (sn && c.targetLux) sn.value = c.targetLux;
-              const c1 = document.getElementById(`strat-lighting`);
-              const c2 = document.getElementById(`strat-traffic`);
-              const c3 = document.getElementById(`strat-cctv`);
-              const c4 = document.getElementById(`strat-dorm`);
-              if (c1) c1.checked = Boolean(c.lighting);
-              if (c2) c2.checked = Boolean(c.traffic);
-              if (c3) c3.checked = Boolean(c.cctv);
-              if (c4) c4.checked = Boolean(c.dorm);
-            }
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (Array.isArray(saved.savedLogs)) savedLogs = saved.savedLogs;
+            if (saved.simState) Object.assign(simState, saved.simState);
+            if (typeof saved.selectedDetailId === `number`) selectedDetailId = saved.selectedDetailId;
+            syncSimulatorInputsFromState();
+            selectDetailCase(selectedDetailId);
           }
         } catch (err) {
-          // Proceed with defaults
+          /* start fresh on host error */
         }
       }
 
-      renderSavedScenarios();
-      updateSimulation();
+      renderSavedLogs();
 
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, bootApp);
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
